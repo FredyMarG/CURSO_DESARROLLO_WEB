@@ -10,67 +10,151 @@ Al terminar podrás configurar y validar un puerto, comprobar la respuesta de sa
 
 ## 1. Desarrollo vs Producción
 
-El código que funciona en tu portátil (`localhost:3000`) necesita ajustes clave antes de recibir usuarios reales en internet:
+El código que funciona en tu portátil (`localhost:3000`) necesita ajustes clave antes de recibir usuarios reales en internet. El contrato de práctica solo admite los hosts 127.0.0.1 y 0.0.0.0 y los valores development/test/production de NODE_ENV; otros hosts y entornos legítimos pueden necesitar otro contrato. Nunca hagas pública una API por cambiar el host:
 - **Puertos dinámicos:** La plataforma en la nube asigna el puerto mediante `process.env.PORT`.
 - **Host de escucha:** Para practicar en tu equipo usa `127.0.0.1`. En un contenedor o entorno autorizado, configura `0.0.0.0` si la plataforma necesita recibir tráfico por interfaces externas. Escuchar en todas las interfaces no publica por sí solo el servicio de forma segura: el firewall, el proxy y la red deciden quién puede llegar.
 - **Secretos fuera del código:** Usa variables de entorno (`--env-file=.env` en local; panel de secretos en la nube). Nunca subas `.env` a Git (`.gitignore`).
 
 ```js
-const PORT = Number(process.env.PORT ?? 3000);
-const HOST = process.env.HOST ?? '127.0.0.1';
-const NODE_ENV = process.env.NODE_ENV ?? 'development';
+// Contrato local de este laboratorio: no presupone bases de datos ni JWT.
+function validarConfig(env) {
+  const texto = env.PORT ?? '3000'; // Conserva texto para evitar coerciones como Number('').
+  if (typeof texto !== 'string' || !/^[0-9]+$/.test(texto)) {
+    return { ok: false, error: 'PORT debe contener dígitos' }; // No imprime entradas ni secretos.
+  }
+  const puerto = Number(texto); // Convierte solo después de validar el formato decimal.
+  if (!Number.isSafeInteger(puerto) || puerto > 65535) {
+    return { ok: false, error: 'PORT fuera de rango (0–65535)' }; // 0 delega puerto al sistema.
+  }
+  const host = env.HOST ?? '127.0.0.1'; // En local no escucha todas las interfaces por defecto.
+  if (!['127.0.0.1', '0.0.0.0'].includes(host)) {
+    return { ok: false, error: 'HOST fuera del contrato local' }; // No acepta un host vacío.
+  }
+  const entorno = env.NODE_ENV ?? 'development'; // Variable convencional, no modo automático de Node.
+  if (!['development', 'test', 'production'].includes(entorno)) {
+    return { ok: false, error: 'NODE_ENV fuera del contrato local' }; // Valores de esta práctica.
+  }
+  return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales.
+}
+
+const config = validarConfig(process.env); // Lee valores de la terminal o del archivo .env.
+if (!config.ok) throw new RangeError(config.error); // Rechaza antes de iniciar cualquier servicio.
+console.log(config); // Resultado público de esta práctica, sin credenciales.
 ```
+
+**Prueba de configuración:** guarda el ejemplo anterior como `config.mjs` en una carpeta vacía. En Git Bash ejecuta `node config.mjs` (con PORT, HOST y NODE_ENV sin definir: puerto 3000, host 127.0.0.1), `PORT=0 node config.mjs` (puerto 0) y `PORT=65536 node config.mjs` (error, código distinto de 0). Prueba `PORT=abc`, `PORT=''` y `HOST=''` por separado. No se requiere DATABASE_URL ni JWT_SECRET: cada proyecto solo valida las variables que emplea. Si usas base de datos o autenticación después de aprender sus fundamentos, verifica explícitamente su configuración sin registrar sus valores.
+
+Para ensayar el archivo de entorno con valores no secretos, crea `.env` en esa carpeta y ejecuta:
+
+```bash
+printf 'PORT=8080\nHOST=127.0.0.1\n' > .env
+node --env-file=.env config.mjs
+PORT=8081 node --env-file=.env config.mjs
+```
+
+En el primer comando Node carga el puerto 8080 (si no existe variable heredada); en el segundo el entorno del proceso tiene prioridad: 8081. El ejemplo no lee ni imprime otros valores. `.gitignore` evita añadir archivos no rastreados accidentalmente; no borra un secreto ya registrado ni cifra su contenido.
 
 ## 2. Healthcheck (`/health`) y Graceful Shutdown
 
 Los balanceadores de carga y plataformas pueden configurarse para verificar la salud del proceso. Un orquestador puede enviar `SIGTERM` al reiniciar o actualizar el servicio. No todos comprueban el mismo endpoint de forma predeterminada. Guarda el siguiente programa autosuficiente como `servidor.mjs` dentro de una carpeta de práctica. No necesita paquetes externos.
 
 ```js
-import http from 'node:http'; // Usa HTTP nativo, sin instalar un framework.
+import http from 'node:http'; // API nativa de HTTP, no necesita paquetes.
 
-const textoPuerto = process.env.PORT ?? '3000'; // Conserva la entrada de entorno para validarla.
-const PORT = Number(textoPuerto); // Node recibe un número, no el texto original.
-const HOST = process.env.HOST ?? '127.0.0.1'; // Limita por defecto el laboratorio al equipo local.
-if (!/^[0-9]+$/.test(textoPuerto) || !Number.isInteger(PORT) || PORT > 65535) {
-  throw new RangeError('PORT debe ser un entero entre 0 y 65535'); // Rechaza errores antes de abrir un puerto.
+// Contrato local de este laboratorio: no presupone bases de datos ni JWT.
+function validarConfig(env) {
+  const texto = env.PORT ?? '3000'; // Conserva texto para evitar coerciones como Number('').
+  if (typeof texto !== 'string' || !/^[0-9]+$/.test(texto)) {
+    return { ok: false, error: 'PORT debe contener dígitos' }; // No imprime entradas ni secretos.
+  }
+  const puerto = Number(texto); // Convierte solo después de validar el formato decimal.
+  if (!Number.isSafeInteger(puerto) || puerto > 65535) {
+    return { ok: false, error: 'PORT fuera de rango (0–65535)' }; // 0 delega puerto al sistema.
+  }
+  const host = env.HOST ?? '127.0.0.1'; // En local no escucha todas las interfaces por defecto.
+  if (!['127.0.0.1', '0.0.0.0'].includes(host)) {
+    return { ok: false, error: 'HOST fuera del contrato local' }; // No acepta un host vacío.
+  }
+  const entorno = env.NODE_ENV ?? 'development'; // Variable convencional, no modo automático de Node.
+  if (!['development', 'test', 'production'].includes(entorno)) {
+    return { ok: false, error: 'NODE_ENV fuera del contrato local' }; // Valores de esta práctica.
+  }
+  return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales.
 }
+const config = validarConfig(process.env); // Recoge la configuración del proceso.
+if (!config.ok) throw new RangeError(config.error); // No abre puertos con configuración inválida.
+const { puerto, host } = config; // Limita por defecto la escucha a loopback.
 
 const server = http.createServer((req, res) => {
-  if (req.url === '/health') { // La ruta comprueba que este proceso responde.
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    return res.end(JSON.stringify({ ok: true, uptime: process.uptime() })); // No consulta una base de datos.
+  let ruta; // Separa el recurso de los parámetros de consulta.
+  try { ruta = new URL(req.url, 'http://localhost').pathname; }
+  catch {
+    res.writeHead(400); // No se pudo interpretar la URL.
+    return res.end('Solicitud inválida');
   }
-  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('API activa'); // Termina la respuesta del ejemplo.
+  if (ruta !== '/health' && ruta !== '/') {
+    res.writeHead(404); // No confunde una ruta inexistente con un proceso saludable.
+    return res.end('Ruta no encontrada');
+  }
+  if (req.method !== 'GET') {
+    res.writeHead(405, { Allow: 'GET' }); // Recurso conocido, pero método no admitido.
+    return res.end('Método no permitido');
+  }
+  if (ruta === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ ok: true, uptime: process.uptime() })); // Solo vida del proceso.
+  }
+  // Simula una petición ya admitida sin bloquear el event loop ni usar datos reales.
+  console.log('Trabajo en curso');
+  setTimeout(() => {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('API activa'); // La respuesta en curso puede terminar durante el cierre.
+    console.log('Trabajo terminado');
+  }, 1200); // Retardo artificial exclusivo de la práctica.
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`Escuchando en ${HOST}:${server.address().port}`); // Muestra también el puerto asignado si PORT=0.
+server.on('error', error => {
+  console.error('No se pudo iniciar el servidor:', error.code); // No imprime datos de entorno.
+  process.exitCode = 1; // EADDRINUSE, por ejemplo, no es una publicación exitosa.
 });
 
-let cerrando = false; // Evita iniciar un segundo cierre ante otra señal.
+let cerrando = false; // Evita iniciar otro cierre si llega una segunda señal.
 function apagar(signal) {
-  if (cerrando) return; // El primer cierre continúa siendo responsable del resultado.
+  if (cerrando) return; // El primer cierre es responsable del resultado.
   cerrando = true;
   console.log(`Recibida señal ${signal}, cerrando servidor...`);
-  server.close((error) => { // Deja de aceptar conexiones y espera el cierre de las peticiones en curso.
+  server.close(error => { // Deja de aceptar conexiones nuevas y espera las activas.
     if (error) {
-      console.error(error.message);
-      process.exitCode = 1; // Comunica el fallo sin cortar de inmediato la salida.
+      console.error('Fallo al cerrar:', error.code);
+      process.exitCode = 1; // Conserva la información de fallo y permite vaciar la salida.
       return;
     }
     console.log('Servidor HTTP cerrado limpiamente.');
-    process.exitCode = 0; // Permite que Node termine cuando no queden recursos activos.
+    process.exitCode = 0; // No fuerza process.exit: Node termina si no quedan recursos activos.
   });
 }
 
-process.on('SIGTERM', () => apagar('SIGTERM')); // Ensaya la señal de terminación.
-process.on('SIGINT', () => apagar('SIGINT')); // Permite Ctrl+C en la terminal.
+process.on('SIGTERM', () => apagar('SIGTERM')); // Señal de terminación en sistemas POSIX.
+process.on('SIGINT', () => apagar('SIGINT')); // Ctrl+C en la terminal, también en Windows.
+server.listen(puerto, host, () => {
+  console.log(`Escuchando en ${host}:${server.address().port}`); // Puerto real incluso si PORT=0.
+});
 ```
 
-**Ejecución nativa:** en Git Bash ejecuta `node servidor.mjs`. En otra terminal consulta `curl -i http://127.0.0.1:3000/health`: espera 200 y `ok: true`. Detén con Ctrl+C y verifica el mensaje de cierre. Prueba `PORT=abc node servidor.mjs`: debe terminar con error sin abrir un puerto. `PORT=0` permite que el sistema elija un puerto para pruebas; usa el puerto asignado que imprime el programa, no 0 como dirección del cliente. En un despliegue utiliza el puerto que indique la plataforma.
+**Ejecución nativa:** en Git Bash ejecuta `PORT=0 node servidor.mjs`, mantén la terminal abierta y copia el puerto de la línea Escuchando. En otra terminal usa las instrucciones siguientes, sustituyendo 3000 por ese puerto real:
 
-El ejemplo solo cierra HTTP; no tiene una base de datos ni una cola. Si tu aplicación posee esos recursos, deja de recibir trabajo nuevo, espera el trabajo pendiente con un plazo definido y cierra cada recurso antes de finalizar. Un proceso vivo puede seguir indisponible para recibir trabajo. La señal de `/health` no demuestra disponibilidad ni confirma que el cierre vaya a completarse dentro de un plazo.
+```bash
+curl -i http://127.0.0.1:3000/health
+curl -i -X POST http://127.0.0.1:3000/health
+curl -i http://127.0.0.1:3000/no-existe
+curl -i http://127.0.0.1:3000/
+```
+
+Espera respectivamente 200 con JSON (ok true y uptime), 405 con Allow: GET, 404 y 200 con API activa. La última petición tiene un retardo ficticio de 1,2 segundos. Si pulsas Ctrl+C en la terminal del servidor mientras la petición ya está en curso, el cierre espera esa respuesta. Comprueba las líneas Trabajo en curso, Recibida señal, Trabajo terminado y Servidor HTTP cerrado limpiamente siempre que hayas interrumpido durante el retardo. Basta con observar el cierre después de una petición si no consigues coincidir con ese intervalo. Prueba `PORT=abc node servidor.mjs`: debe terminar con error sin escuchar. `PORT=0` solo solicita un puerto; no se usa como destino de curl. Una plataforma real indica el puerto de escucha. Si otro proceso ocupa el puerto, revisa EADDRINUSE o usa otro puerto sin detener procesos ajenos.
+
+En Linux/macOS, `SIGTERM` real puede activar el mismo cierre; **en Windows utiliza Ctrl+C (SIGINT)** en Git Bash. El envío programático de SIGTERM a un proceso Windows puede finalizarlo sin ejecutar el listener. No confundas una prueba de invocación de la rutina de cierre con evidencia de una señal real. El listener no demuestra un límite de tiempo; cuando la operación no termina se requiere una política de drenaje con plazo y, si procede, cierre forzado que puede perder trabajo.
+
+El ejemplo solo cierra HTTP; no tiene una base de datos ni una cola. Desde Node 19, server.close también cierra conexiones HTTP ociosas; conexiones activas o actualizadas a otros protocolos necesitan tratamiento según su caso. Una llamada forzada a closeAllConnections puede interrumpir peticiones y no sustituye el drenaje. Si tu aplicación posee esos recursos, deja de recibir trabajo nuevo, espera el trabajo pendiente con un plazo definido y cierra cada recurso antes de finalizar. Un proceso vivo puede seguir indisponible para recibir trabajo. La señal de `/health` no demuestra disponibilidad ni confirma que el cierre vaya a completarse dentro de un plazo.
 
 **Analogía:** un restaurante puede tener las luces encendidas (proceso vivo) pero la cocina cerrada a nuevos pedidos (servicio no disponible). Antes de cerrar, termina las comidas ya iniciadas; después apaga equipos. En un servidor, la vida del proceso, la aceptación de trabajo y el cierre de sus recursos son decisiones diferentes.
 
@@ -89,21 +173,37 @@ La flecha de disponibilidad representa una decisión operativa, no una función 
 
 ## 3. Contenedores con Docker (ampliación complementaria)
 
-Docker puede empaquetar dependencias y fijar un entorno base, mejorando la reproducibilidad. No garantiza un comportamiento idéntico entre máquinas: la arquitectura, los recursos, la red, las configuraciones y los servicios externos pueden variar. Este ejemplo supone Docker instalado, una aplicación en `src/index.js` y un `package-lock.json` compatible. No necesitas Docker para realizar el laboratorio nativo.
+Docker puede empaquetar dependencias y fijar un entorno base, mejorando la reproducibilidad. No garantiza un comportamiento idéntico entre máquinas: la arquitectura, los recursos, la red, las configuraciones y los servicios externos pueden variar. Este ejemplo supone Docker instalado, una aplicación en `src/index.js`, con package.json y package-lock.json compatibles. Usa Node 24, versión de las prácticas; Node 22 es otra base si el proyecto ha sido validado con ella. El tag no fija inmutabilidad y debe actualizarse con validación. No necesitas Docker para realizar el laboratorio nativo.
 
 ```dockerfile
-FROM node:22-alpine
+# Imagen base de la versión de Node probada por el proyecto.
+FROM node:24-alpine
 WORKDIR /app
-COPY package*.json ./
+# Usa el manifiesto y un lockfile existente; falla si son inconsistentes.
+COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
-COPY . .
+# Copia solo el código de la aplicación; excluye secretos en .dockerignore.
+COPY src/ ./src/
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
+ENV PORT=3000
+# Documenta el puerto interno; no lo publica al equipo anfitrión.
 EXPOSE 3000
+USER node
+# Forma exec: Node recibe las señales del contenedor directamente.
 CMD ["node", "src/index.js"]
 ```
 
-Antes de construir la imagen, excluye en `.dockerignore` al menos `.env`, otros archivos de secretos, `node_modules` y `.git`. `.gitignore` no controla qué copia Docker. Usa un puerto de publicación autorizado y no incluyas credenciales reales en la imagen.
+Antes de construir la imagen, excluye en `.dockerignore` al menos `.env`, `.env.*`, otros archivos de secretos, `node_modules` y `.git`. `.gitignore` no controla qué copia Docker. EXPOSE documenta un puerto, no lo publica. USER node evita ejecutar el servicio como root; las rutas que deban ser escribibles necesitan permisos específicos. En aplicaciones compiladas prepara primero los artefactos en una fase que tenga dependencias de desarrollo. No uses esta receta sin adaptar el punto de entrada.
+
+**Ensayo opcional, no requerido:** con Docker disponible y conexión para descargar una imagen si no está almacenada, prepara una carpeta nueva, guarda el servidor del apartado 2 como src/index.js, establece un paquete ESM con npm init -y y npm pkg set type=module, genera un lockfile con npm install --package-lock-only y guarda el Dockerfile y .dockerignore. En Git Bash ejecuta:
+
+```bash
+docker build -t aula-node17 .
+docker run --rm -p 127.0.0.1:3000:3000 aula-node17
+```
+
+Desde tu equipo consulta GET /health mediante curl. Usa Ctrl+C para detener; no abras el puerto públicamente. Cambiar la imagen o ejecutar una base real no forma parte del dominio nativo. La reproducibilidad del Dockerfile depende del motor, versión de imagen y lockfile; registra la ejecución opcional si la realizas.
 
 ## 4. Logging, Seguridad HTTP y Monitoreo
 
@@ -194,7 +294,7 @@ Realiza las pruebas en una carpeta de práctica sin datos reales y con Node inst
 - **Semiguiado:** salud conserva 200; disponibilidad cambia de 200 a 503. Los códigos 404 y 405 representan ruta inexistente y método no permitido según el contrato del laboratorio. Ese 503 anuncia indisponibilidad, no bloquea por sí solo toda ruta de negocio.
 - **Autónomo:** registra SHA, predicción, estado de salud, disponibilidad y lectura de prueba. Suspende nuevos trabajos según la política del servicio. Solo recupera la versión anterior si puede trabajar con los datos y el esquema actuales; no sobrescribas escrituras posteriores. Si no existe reversión compatible, conserva la evidencia y plantea una migración segura.
 
-**Evaluación:** acredita 1) rechazo de configuración y arranque válido, 2) resultados del laboratorio con explicación de estados, 3) diferencia entre indisponibilidad y cierre y 4) decisión de reversión justificada sin pérdida de datos. No se exige publicar en Internet ni utilizar servicios externos. El registro de pruebas es evidencia técnica; el dominio se valida explicando y reconstruyendo el ejemplo.
+**Evaluación:** acredita 1) rechazo de configuración y arranque válido, 2) resultados de 200/405/404 y laboratorio de disponibilidad con explicación de estados, 3) diferencia entre indisponibilidad y cierre (justifica si ensayaste Ctrl+C, SIGTERM POSIX o rutina simulada) y 4) decisión de reversión justificada sin pérdida de datos. No se exige publicar en Internet ni utilizar servicios externos. El registro de pruebas es evidencia técnica; el dominio se valida explicando y reconstruyendo el ejemplo.
 
 ## Hoja de referencia y resumen técnico
 
@@ -241,4 +341,7 @@ Estas fuentes complementan el material local; no se requiere conexión para leer
 
 - [API Process: señales y códigos de salida](https://nodejs.org/docs/latest-v24.x/api/process.html)
 - [Variables de entorno](https://nodejs.org/docs/latest-v24.x/api/environment_variables.html)
+- [HTTP: cierre de servidor](https://nodejs.org/docs/latest-v24.x/api/http.html#serverclosecallback)
+- [Docker: prácticas de construcción](https://docs.docker.com/build/building/best-practices/)
+- [npm ci y lockfile](https://docs.npmjs.com/cli/v11/commands/npm-ci)
 - [Evitar bloquear el Event Loop y el Worker Pool](https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop)

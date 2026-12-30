@@ -61,6 +61,25 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
         check('Node: guía asociada visible ' + name, guide.getAttribute('aria-expanded') === 'true' && !!doc.querySelector('#jrMdToc button'));
         guide.click();
         check('Node: cierre accesible del lector ' + name, guide.getAttribute('aria-expanded') === 'false');
+        if (name === '17. DespliegueProduccion') {
+            // M17 incorpora ejemplos largos y una nueva lámina de transferencia; comprobar cada una, no solo portada.
+            check('Node M17: doce láminas e índice completo', panes.length === 12 && choices.length === 12);
+            for (let n = 1; n < panes.length; n++) {
+                frame.style.width = '1366px';
+                await waitFor('Node M17 viewport índice', () => browser().innerWidth === 1366);
+                indexButton.focus();
+                indexButton.click();
+                choices[n].click();
+                await waitFor('Node M17 índice y foco ' + (n + 1), () => !index.open && doc.activeElement === indexButton);
+                check('Node M17: lámina e inercia ' + (n + 1), current() === n && accessibleState(n) && choices[n].getAttribute('aria-current') === 'step');
+                for (const width of [320,375,390,768,1024,1366,1920]) {
+                    frame.style.width = width + 'px';
+                    await waitFor('Node M17 lámina ' + (n + 1) + ' viewport ' + width, () => browser().innerWidth === width);
+                    check('Node M17: lámina ' + (n + 1) + ' sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+                }
+            }
+            frame.style.width = '1366px';
+        }
         if (name === '06. Modulos') {
             // Entrada de texto inocua con marcado y caracteres que antes rompían el ejemplo.
             const input = doc.getElementById('nodeModArg');

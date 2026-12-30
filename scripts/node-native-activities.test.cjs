@@ -1586,3 +1586,167 @@ test('M16: preset y editor iguales; inspección UTF-8 sin insertar HTML ni auten
     vm.runInNewContext(script.replace('Ana Gómez','李明 <img>'), {...context});
     assert.match(out.textContent, /NO verificado.*李明 <img>/);
 });
+
+// M17: conserva una única fuente pedagógica verificando guía, presentación y simulación.
+function fuentesDespliegue17() {
+    const pagina = leerLF(path.join(__dirname, '../NODE/Avanzado/17. DespliegueProduccion/index.html'));
+    const guia = leerLF(path.join(apuntes, 'DESPLIEGUE Y PRODUCCION.md'));
+    const codigo = n => {
+        const seccion = pagina.match(new RegExp('<section[^>]*data-slide="' + n + '"[\\s\\S]*?</section>'))?.[0];
+        assert.ok(seccion, 'Diapositiva M17 ' + n);
+        return bloques(seccion)[0];
+    };
+    const programas = [...guia.matchAll(/```js\n([\s\S]*?)\n```/g)].map(m => m[1]);
+    return { pagina, guia, codigo, programas };
+}
+function entornoDespliegue17() {
+    const env = entornoAislado();
+    for (const clave of Object.keys(env)) {
+        if (['HOST', 'DATABASE_URL', 'JWT_SECRET', 'NODE_TEST_CONTEXT'].includes(clave.toUpperCase())) delete env[clave];
+    }
+    return env;
+}
+test('M17: configuración literal, ausencia de dependencias, límites y precedencia .env', t => {
+    const { codigo, programas } = fuentesDespliegue17();
+    const dir = temporal(t);
+    assert.ok(programas.includes(codigo(3)));
+    fs.writeFileSync(path.join(dir, 'config.mjs'), codigo(3));
+    const base = entornoDespliegue17();
+    const correr = (env = {}, args = []) => {
+        const r = spawnSync(process.execPath, [...args, 'config.mjs'], {
+            cwd: dir, env: { ...base, ...env }, encoding: 'utf8', timeout: 10000
+        });
+        assert.ifError(r.error);
+        return r;
+    };
+    for (const [env, esperado] of [[{}, 3000], [{ PORT: '0' }, 0], [{ PORT: '65535' }, 65535]]) {
+        const r = correr(env);
+        assert.equal(r.status, 0, r.stderr);
+        assert.match(r.stdout, new RegExp('puerto: ' + esperado + ','));
+        assert.match(r.stdout, /host: '127\.0\.0\.1'/);
+    }
+    for (const env of [{ PORT: '' }, { PORT: 'abc' }, { PORT: '65536' }, { PORT: '1e3' },
+        { PORT: '-1' }, { PORT: ' ' }, { HOST: '' }, { HOST: 'otro' }, { NODE_ENV: 'otro' }]) {
+        const r = correr(env);
+        assert.equal(r.status, 1, JSON.stringify(env));
+        assert.match(r.stderr, /RangeError/);
+        assert.equal(r.stdout, '');
+    }
+    const valores = correr({ PORT: '8080', HOST: '0.0.0.0', NODE_ENV: 'production',
+        DATABASE_URL: 'valor-ficticio-no-publicar', JWT_SECRET: 'otro-valor-ficticio-no-publicar' });
+    assert.equal(valores.status, 0, valores.stderr);
+    assert.match(valores.stdout, /host: '0\.0\.0\.0'/);
+    assert.doesNotMatch(valores.stdout + valores.stderr, /ficticio-no-publicar/);
+    fs.writeFileSync(path.join(dir, '.env'), 'PORT=8080\nHOST=127.0.0.1\n');
+    assert.match(correr({}, ['--env-file=.env']).stdout, /puerto: 8080,/);
+    assert.match(correr({ PORT: '8081' }, ['--env-file=.env']).stdout, /puerto: 8081,/);
+});
+test('M17: preset/editor reproducen el validador nativo sin exponer credenciales', () => {
+    const { pagina, codigo } = fuentesDespliegue17();
+    const decode = s => s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&');
+    const preset = decode(pagina.match(/data-code="([\s\S]*?)">Ejemplo Práctico/)[1]);
+    const editor = decode(pagina.match(/<textarea id="labEditor"[^>]*>([\s\S]*?)<\/textarea>/)[1]);
+    assert.equal(preset, editor);
+    const script = preset.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const core = script.match(/function validarConfig\(env\) \{[\s\S]*?\n\}/)[0];
+    assert.ok(codigo(3).includes(core));
+    assert.ok(codigo(4).includes(core));
+    const out = { set innerHTML(_) { throw new Error('No insertar HTML'); } };
+    vm.runInNewContext(script, { document:{getElementById: () => out} });
+    const escenarios = JSON.parse(out.textContent);
+    assert.deepEqual(escenarios.map(e => e.resultado.ok), [true,true,false,false,false,true]);
+    assert.deepEqual(escenarios.filter(e => e.resultado.ok).map(e => e.resultado.puerto), [3000,0,8080]);
+    assert.doesNotMatch(out.textContent, /DATABASE_URL|JWT_SECRET/);
+});
+async function observarM17(condicion, descripcion) {
+    // Plazo solo del corredor: no se usa como garantía operativa del servicio.
+    const fin = Date.now() + 10000;
+    while (!condicion()) {
+        assert.ok(Date.now() < fin, descripcion);
+        await new Promise(resolve => setTimeout(resolve, 20));
+    }
+}
+test('M17: HTTP literal con 200/405/404 y cierre durante trabajo admitido', async t => {
+    const { codigo, programas } = fuentesDespliegue17();
+    const dir = temporal(t);
+    const source = codigo(4);
+    assert.ok(programas.includes(source));
+    assert.ok(source.includes(codigo(5))); // La rutina explicada pertenece al programa reproducido.
+    fs.writeFileSync(path.join(dir, 'servidor.mjs'), source);
+    // En Windows no fingimos que process.kill(SIGTERM) entrega una señal POSIX.
+    const windows = process.platform === 'win32';
+    const wrapper = "import './servidor.mjs';\nprocess.on('message', m => { if (m === 'cerrar') { process.emit('SIGINT'); process.emit('SIGINT'); process.disconnect(); } });";
+    if (windows) fs.writeFileSync(path.join(dir, 'wrapper.mjs'), wrapper);
+    const { spawn } = require('node:child_process');
+    const child = spawn(process.execPath, [windows ? 'wrapper.mjs' : 'servidor.mjs'], {
+        cwd: dir, env: { ...entornoDespliegue17(), PORT: '0' },
+        stdio: windows ? ['ignore', 'pipe', 'pipe', 'ipc'] : ['ignore', 'pipe', 'pipe']
+    });
+    let log = '', error = '', resultado, spawnError;
+    child.stdout.on('data', d => log += d);
+    child.stderr.on('data', d => error += d);
+    child.on('error', e => { spawnError = e; });
+    child.on('close', (code, signal) => { resultado = { code, signal }; });
+    t.after(async () => {
+        if (!resultado && !spawnError) {
+            child.kill(); // Solo el proceso efímero creado por esta prueba.
+            await observarM17(() => resultado || spawnError, 'El proceso temporal no terminó');
+        }
+    });
+    await observarM17(() => /Escuchando en 127\.0\.0\.1:\d+/.test(log) || resultado || spawnError, 'No inició el servidor local');
+    assert.ifError(spawnError);
+    const puerto = log.match(/Escuchando en 127\.0\.0\.1:(\d+)/)?.[1];
+    assert.ok(puerto, log + error);
+    const url = 'http://127.0.0.1:' + puerto;
+    const salud = await fetch(url + '/health?prueba=1', { signal: AbortSignal.timeout(5000) });
+    assert.equal(salud.status, 200);
+    assert.match(salud.headers.get('content-type'), /application\/json/);
+    const datos = await salud.json();
+    assert.equal(datos.ok, true);
+    assert.ok(Number.isFinite(datos.uptime) && datos.uptime >= 0);
+    const metodo = await fetch(url + '/health', { method:'POST', signal: AbortSignal.timeout(5000) });
+    assert.equal(metodo.status, 405);
+    assert.equal(metodo.headers.get('allow'), 'GET');
+    await metodo.text();
+    const desconocida = await fetch(url + '/no-existe', { signal: AbortSignal.timeout(5000) });
+    assert.equal(desconocida.status, 404);
+    await desconocida.text();
+    const trabajo = fetch(url + '/', { signal: AbortSignal.timeout(7000) });
+    await observarM17(() => log.includes('Trabajo en curso'), 'No se admitió la petición');
+    if (windows) child.send('cerrar'); // Invocación del listener, no prueba de la consola Windows.
+    else child.kill('SIGTERM'); // Señal real al proceso de esta prueba en POSIX.
+    const res = await trabajo;
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), 'API activa');
+    await observarM17(() => resultado || spawnError, 'No terminó después de responder');
+    assert.deepEqual(resultado, { code: 0, signal: null }, log + error);
+    assert.match(log, /Trabajo en curso[\s\S]*Recibida señal (?:SIGTERM|SIGINT)[\s\S]*Trabajo terminado[\s\S]*Servidor HTTP cerrado limpiamente/);
+    assert.equal((log.match(/Recibida señal/g) || []).length, 1);
+});
+test('M17: arranque inválido y puerto ocupado no se confunden con éxito', async t => {
+    const { codigo } = fuentesDespliegue17();
+    const dir = temporal(t);
+    fs.writeFileSync(path.join(dir, 'servidor.mjs'), codigo(4));
+    const env = entornoDespliegue17();
+    const correr = puerto => {
+        const r = spawnSync(process.execPath, ['servidor.mjs'], {
+            cwd: dir, env: { ...env, PORT: puerto }, encoding: 'utf8', timeout: 10000
+        });
+        assert.ifError(r.error);
+        return r;
+    };
+    const invalido = correr('abc');
+    assert.equal(invalido.status, 1);
+    assert.match(invalido.stderr, /PORT debe contener dígitos/);
+    assert.doesNotMatch(invalido.stdout, /Escuchando/);
+    const reserva = require('node:http').createServer();
+    await new Promise((resolve, reject) => {
+        reserva.once('error', reject);
+        reserva.listen(0, '127.0.0.1', resolve);
+    });
+    t.after(() => new Promise(resolve => reserva.close(resolve)));
+    const ocupado = correr(String(reserva.address().port));
+    assert.equal(ocupado.status, 1);
+    assert.match(ocupado.stderr, /EADDRINUSE/);
+    assert.doesNotMatch(ocupado.stdout, /Escuchando/);
+});

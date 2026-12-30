@@ -595,9 +595,66 @@ const authBlocks = new Map([
     ]
 ]);
 
+// Equivalencias específicas M17: configuración nativa, contrato HTTP y cierre reproducibles.
+const deployBlocks = new Map([
+    [
+        "Empaqueta tu app con node:22-alpine y npm ci --omit=dev.",
+        "Práctica complementaria: empaqueta con node:24-alpine y npm ci --omit=dev tras validar el proyecto."
+    ],
+    [
+        "Guarda claves API, DATABASE_URL y JWT_SECRET en variables de entorno. Añade .env a .gitignore y comparte solo un archivo plantilla .env.example:",
+        "Si tu aplicación utiliza claves API, DATABASE_URL o JWT_SECRET, custódialos fuera de Git; solo comparte .env.example sin valores reales. El laboratorio nativo usa PORT, HOST y NODE_ENV, sin bases de datos ni JWT."
+    ],
+    [
+        "// En local con Node 20.6+: // node --env-file=.env src/index.js const PORT = Number(process.env.PORT ?? 3000); const HOST = process.env.HOST ?? '0.0.0.0';",
+        "// Contrato local de este laboratorio: no presupone bases de datos ni JWT. function validarConfig(env) { const texto = env.PORT ?? '3000'; // Conserva texto para evitar coerciones como Number(''). if (typeof texto !== 'string' || !/^[0-9]+$/.test(texto)) { return { ok: false, error: 'PORT debe contener dígitos' }; // No imprime entradas ni secretos. } const puerto = Number(texto); // Convierte solo después de validar el formato decimal. if (!Number.isSafeInteger(puerto) || puerto &gt; 65535) { return { ok: false, error: 'PORT fuera de rango (0–65535)' }; // 0 delega puerto al sistema. } const host = env.HOST ?? '127.0.0.1'; // En local no escucha todas las interfaces por defecto. if (!['127.0.0.1', '0.0.0.0'].includes(host)) { return { ok: false, error: 'HOST fuera del contrato local' }; // No acepta un host vacío. } const entorno = env.NODE_ENV ?? 'development'; // Variable convencional, no modo automático de Node. if (!['development', 'test', 'production'].includes(entorno)) { return { ok: false, error: 'NODE_ENV fuera del contrato local' }; // Valores de esta práctica. } return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales. } const config = validarConfig(process.env); // Lee valores de la terminal o del archivo .env. if (!config.ok) throw new RangeError(config.error); // Rechaza antes de iniciar cualquier servicio. console.log(config); // Resultado público de esta práctica, sin credenciales."
+    ],
+    [
+        "Las plataformas cloud consultan periódicamente GET /health para comprobar que el proceso responde antes de enviarle usuarios:",
+        "Un orquestador puede configurar GET /health para observar vida del proceso. No equivale a comprobar disponibilidad para tráfico nuevo; comprueba ruta y método. El programa nativo completo se ejecuta sin dependencias."
+    ],
+    [
+        "if (req.url === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: true, uptime: Math.round(process.uptime()) })); }",
+        "import http from 'node:http'; // API nativa de HTTP, no necesita paquetes. // Contrato local de este laboratorio: no presupone bases de datos ni JWT. function validarConfig(env) { const texto = env.PORT ?? '3000'; // Conserva texto para evitar coerciones como Number(''). if (typeof texto !== 'string' || !/^[0-9]+$/.test(texto)) { return { ok: false, error: 'PORT debe contener dígitos' }; // No imprime entradas ni secretos. } const puerto = Number(texto); // Convierte solo después de validar el formato decimal. if (!Number.isSafeInteger(puerto) || puerto &gt; 65535) { return { ok: false, error: 'PORT fuera de rango (0–65535)' }; // 0 delega puerto al sistema. } const host = env.HOST ?? '127.0.0.1'; // En local no escucha todas las interfaces por defecto. if (!['127.0.0.1', '0.0.0.0'].includes(host)) { return { ok: false, error: 'HOST fuera del contrato local' }; // No acepta un host vacío. } const entorno = env.NODE_ENV ?? 'development'; // Variable convencional, no modo automático de Node. if (!['development', 'test', 'production'].includes(entorno)) { return { ok: false, error: 'NODE_ENV fuera del contrato local' }; // Valores de esta práctica. } return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales. } const config = validarConfig(process.env); // Recoge la configuración del proceso. if (!config.ok) throw new RangeError(config.error); // No abre puertos con configuración inválida. const { puerto, host } = config; // Limita por defecto la escucha a loopback. const server = http.createServer((req, res) =&gt; { let ruta; // Separa el recurso de los parámetros de consulta. try { ruta = new URL(req.url, 'http://localhost').pathname; } catch { res.writeHead(400); // No se pudo interpretar la URL. return res.end('Solicitud inválida'); } if (ruta !== '/health' &amp;&amp; ruta !== '/') { res.writeHead(404); // No confunde una ruta inexistente con un proceso saludable. return res.end('Ruta no encontrada'); } if (req.method !== 'GET') { res.writeHead(405, { Allow: 'GET' }); // Recurso conocido, pero método no admitido. return res.end('Método no permitido'); } if (ruta === '/health') { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); return res.end(JSON.stringify({ ok: true, uptime: process.uptime() })); // Solo vida del proceso. } // Simula una petición ya admitida sin bloquear el event loop ni usar datos reales. console.log('Trabajo en curso'); setTimeout(() =&gt; { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('API activa'); // La respuesta en curso puede terminar durante el cierre. console.log('Trabajo terminado'); }, 1200); // Retardo artificial exclusivo de la práctica. }); server.on('error', error =&gt; { console.error('No se pudo iniciar el servidor:', error.code); // No imprime datos de entorno. process.exitCode = 1; // EADDRINUSE, por ejemplo, no es una publicación exitosa. }); let cerrando = false; // Evita iniciar otro cierre si llega una segunda señal. function apagar(signal) { if (cerrando) return; // El primer cierre es responsable del resultado. cerrando = true; console.log(`Recibida señal ${signal}, cerrando servidor...`); server.close(error =&gt; { // Deja de aceptar conexiones nuevas y espera las activas. if (error) { console.error('Fallo al cerrar:', error.code); process.exitCode = 1; // Conserva la información de fallo y permite vaciar la salida. return; } console.log('Servidor HTTP cerrado limpiamente.'); process.exitCode = 0; // No fuerza process.exit: Node termina si no quedan recursos activos. }); } process.on('SIGTERM', () =&gt; apagar('SIGTERM')); // Señal de terminación en sistemas POSIX. process.on('SIGINT', () =&gt; apagar('SIGINT')); // Ctrl+C en la terminal, también en Windows. server.listen(puerto, host, () =&gt; { console.log(`Escuchando en ${host}:${server.address().port}`); // Puerto real incluso si PORT=0. });"
+    ],
+    [
+        "Al desplegar una nueva versión, el sistema envía SIGTERM. Cierra el servidor para dejar terminar las peticiones en curso antes de salir:",
+        "Una plataforma puede pedir un cierre con SIGTERM. En Windows ensaya Ctrl+C (SIGINT), no el envío programático de SIGTERM. El siguiente bloque es la rutina del programa completo de la diapositiva 4, no un archivo independiente."
+    ],
+    [
+        "function apagar(signal) { console.log(`Señal ${signal} recibida, cerrando...`); server.close(() => process.exit(0)); } process.on('SIGTERM', () => apagar('SIGTERM')); process.on('SIGINT', () => apagar('SIGINT'));",
+        "let cerrando = false; // Evita iniciar otro cierre si llega una segunda señal. function apagar(signal) { if (cerrando) return; // El primer cierre es responsable del resultado. cerrando = true; console.log(`Recibida señal ${signal}, cerrando servidor...`); server.close(error =&gt; { // Deja de aceptar conexiones nuevas y espera las activas. if (error) { console.error('Fallo al cerrar:', error.code); process.exitCode = 1; // Conserva la información de fallo y permite vaciar la salida. return; } console.log('Servidor HTTP cerrado limpiamente.'); process.exitCode = 0; // No fuerza process.exit: Node termina si no quedan recursos activos. }); } process.on('SIGTERM', () =&gt; apagar('SIGTERM')); // Señal de terminación en sistemas POSIX. process.on('SIGINT', () =&gt; apagar('SIGINT'));"
+    ],
+    [
+        "FROM node:22-alpine WORKDIR /app COPY package*.json ./ RUN npm ci --omit=dev COPY . . ENV NODE_ENV=production EXPOSE 3000 CMD [\"node\", \"src/index.js\"]",
+        "# Imagen base de la versión de Node probada por el proyecto. FROM node:24-alpine WORKDIR /app # Usa el manifiesto y un lockfile existente; falla si son inconsistentes. COPY package.json package-lock.json ./ RUN npm ci --omit=dev # Copia solo el código de la aplicación; excluye secretos en .dockerignore. COPY src/ ./src/ ENV NODE_ENV=production ENV HOST=0.0.0.0 ENV PORT=3000 # Documenta el puerto interno; no lo publica al equipo anfitrión. EXPOSE 3000 USER node # Forma exec: Node recibe las señales del contenedor directamente. CMD [\"node\", \"src/index.js\"]"
+    ],
+    [
+        "Ejecuta npm ci --omit=dev para instalar versiones exactas del lockfile sin dependencias de desarrollo.",
+        "Si tu proyecto usa npm y tiene manifiesto y lockfile coherentes, npm ci --omit=dev instala las dependencias de ejecución bloqueadas. Compila antes si necesita herramientas de desarrollo."
+    ],
+    [
+        "npm test pasa al 100% y npm audit sin alertas críticas.",
+        "Ejecuta node --test o el script npm test si existe; revisa hallazgos de npm audit si hay dependencias. Ninguno sustituye la validación de disponibilidad y datos."
+    ],
+    [
+        "package.json incluye \"start\" y \"engines\": { \"node\": \"&gt;=20\" }.",
+        "Si existe package.json, declara start y engines con la versión realmente compatible. Un programa .mjs nativo puede iniciarse directamente con Node."
+    ],
+    [
+        "Con HTML/CSS, JavaScript y los 17 módulos de Node.js ya tienes la base completa para diseñar, programar, probar, asegurar y desplegar aplicaciones web Full Stack de principio a fin.",
+        "Con HTML/CSS, JavaScript y los 17 módulos de Node.js tienes una ruta para integrar aplicaciones Full Stack. Acredita el dominio en ejercicios, proyectos, laboratorios y evaluaciones; visitar módulos o probar un servidor local no acredita un despliegue público ni seguridad completa."
+    ],
+    [
+        "&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt; &lt;script&gt; // Validador rápido de variables de entorno requeridas al arrancar function validarConfig(env) { const req = ['PORT', 'DATABASE_URL', 'JWT_SECRET']; const faltan = req.filter(k =&gt; !env[k]); return faltan.length ? { ok: false, faltan } : { ok: true, puerto: Number(env.PORT) }; } document.getElementById('out').textContent = JSON.stringify( validarConfig({ PORT: '8080', DATABASE_URL: 'postgres://...', JWT_SECRET: 'secreto' }), null, 2 ); &lt;/script&gt;",
+        "&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt; &lt;script&gt; // Contrato local de este laboratorio: no presupone bases de datos ni JWT. function validarConfig(env) { const texto = env.PORT ?? &#x27;3000&#x27;; // Conserva texto para evitar coerciones como Number(&#x27;&#x27;). if (typeof texto !== &#x27;string&#x27; || !/^[0-9]+$/.test(texto)) { return { ok: false, error: &#x27;PORT debe contener dígitos&#x27; }; // No imprime entradas ni secretos. } const puerto = Number(texto); // Convierte solo después de validar el formato decimal. if (!Number.isSafeInteger(puerto) || puerto &gt; 65535) { return { ok: false, error: &#x27;PORT fuera de rango (0–65535)&#x27; }; // 0 delega puerto al sistema. } const host = env.HOST ?? &#x27;127.0.0.1&#x27;; // En local no escucha todas las interfaces por defecto. if (![&#x27;127.0.0.1&#x27;, &#x27;0.0.0.0&#x27;].includes(host)) { return { ok: false, error: &#x27;HOST fuera del contrato local&#x27; }; // No acepta un host vacío. } const entorno = env.NODE_ENV ?? &#x27;development&#x27;; // Variable convencional, no modo automático de Node. if (![&#x27;development&#x27;, &#x27;test&#x27;, &#x27;production&#x27;].includes(entorno)) { return { ok: false, error: &#x27;NODE_ENV fuera del contrato local&#x27; }; // Valores de esta práctica. } return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales. } // Simula valores de entorno, no inicia Node ni solicita credenciales. const escenarios = [{}, { PORT: &#x27;0&#x27; }, { PORT: &#x27;abc&#x27; }, { PORT: &#x27;65536&#x27; }, { HOST: &#x27;&#x27; }, { PORT: &#x27;8080&#x27;, HOST: &#x27;127.0.0.1&#x27; }]; const resultados = escenarios.map(env =&gt; ({ entrada: env, resultado: validarConfig(env) })); document.getElementById(&#x27;out&#x27;).textContent = JSON.stringify(resultados, null, 2); &lt;/script&gt;"
+    ]
+]);
+
 const digest = source => require('node:crypto').createHash('sha256').update(source).digest('hex');
 // Solo se sustituyen los conceptos incorrectos identificados, conservando los bloques restantes.
 function correctHistoricalBlock(name, text) {
+    if (name === '17. DespliegueProduccion') return deployBlocks.get(text) || text;
     if (name === '16. AutenticacionJWT') return authBlocks.get(text) || text;
     if (name === '11. Process') return processBlocks.get(text) || text;
     if (nativeBlocks.has(name)) return nativeBlocks.get(name).get(text) || text;
@@ -650,6 +707,13 @@ for (const [i, name] of NAMES.entries()) {
                     text.includes('fs.writeFileSync') && text.includes('fs.appendFileSync') && text.includes('fs.unlinkSync')));
             }
             assert.equal(replacements.size, {'10. ArchivosNativos':13,'09. Asincronia':10,'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+        }
+        if (name === '17. DespliegueProduccion') {
+            for (const [from,to] of deployBlocks) {
+                assert.ok(blocks(old).includes(from), 'Equivalencia M17 sin fuente histórica');
+                assert.ok(available.has(to), 'Equivalencia M17 sin destino corregido');
+            }
+            assert.equal(deployBlocks.size, 13);
         }
         if (name === '16. AutenticacionJWT') {
             for (const [from,to] of authBlocks) {

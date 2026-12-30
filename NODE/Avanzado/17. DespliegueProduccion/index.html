@@ -31,7 +31,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 12</div>
         </div>
         <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
@@ -40,14 +40,14 @@
         <section class="slide active" data-slide="1" data-title="Inicio: Despliegue y Producción">
             <div class="hero-slide">
                 <div class="hero-badges">
-                    <span class="badge badge-emerald">Módulo 17 · Producción</span><span class="badge badge-cyan">0.0.0.0:PORT · /health</span><span class="badge badge-purple">SIGTERM · Docker · Logs</span>
+                    <span class="badge badge-emerald">Módulo 17 · Producción</span><span class="badge badge-cyan">127.0.0.1:PORT · /health</span><span class="badge badge-purple">SIGTERM · Docker · Logs</span>
                 </div>
                 <h1 class="hero-title">Despliegue y<br /><span class="gradient-text">Producción</span></h1>
                 <p class="hero-subtitle">Prepara tus aplicaciones Node.js para el mundo real: configuración por variables de entorno, endpoints /health, apagado elegante (SIGTERM), Docker y buenas prácticas de seguridad.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">⚙️</div><h3>1. Config 12-Factor</h3><p>Puerto dinámico process.env.PORT y secretos fuera de Git.</p></div>
                     <div class="hero-card" data-jump="4"><div class="hero-card-icon">💓</div><h3>2. Health & SIGTERM</h3><p>Monitoreo /health y cierre limpio de conexiones activas.</p></div>
-                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🐳</div><h3>3. Docker Mínimo</h3><p>Empaqueta tu app con node:22-alpine y npm ci --omit=dev.</p></div>
+                    <div class="hero-card" data-jump="6"><div class="hero-card-icon">🐳</div><h3>3. Docker Mínimo</h3><p>Práctica complementaria: empaqueta con node:24-alpine y npm ci --omit=dev tras validar el proyecto.</p></div>
                     <div class="hero-card" data-jump="11"><div class="hero-card-icon">🧪</div><h3>4. Quiz y Lab</h3><p>Valida configuración y checklist pre-despliegue.</p></div>
                 </div>
             </div>
@@ -61,7 +61,7 @@
             </div>
             <div class="glass-card"><table class="compare-table"><thead><tr><th>Aspecto</th><th>Desarrollo Local</th><th>Producción</th></tr></thead><tbody>
         <tr><td>Puerto</td><td>Fijo (ej. <code>3000</code>)</td><td>Dinámico: <code>process.env.PORT ?? 3000</code></td></tr>
-        <tr><td>Host</td><td><code>localhost</code> (127.0.0.1)</td><td><code>0.0.0.0</code> (acepta tráfico externo)</td></tr>
+        <tr><td>Host</td><td><code>localhost</code> (127.0.0.1)</td><td><code>0.0.0.0</code> si el despliegue autorizado requiere escuchar interfaces externas; no abre el firewall</td></tr>
         <tr><td>Errores</td><td>Stack trace detallado en consola</td><td>Mensaje genérico al cliente + log interno</td></tr>
         </tbody></table></div>
         </section>
@@ -72,11 +72,32 @@
                 <span class="slide-kicker">DIAPOSITIVA 3 · GESTIÓN DE SECRETOS</span>
                 <h2 class="slide-title">Variables de Entorno (.env y --env-file)</h2>
             </div>
-            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Guarda claves API, <code>DATABASE_URL</code> y <code>JWT_SECRET</code> en variables de entorno. Añade <code>.env</code> a <code>.gitignore</code> y comparte solo un archivo plantilla <code>.env.example</code>:</p>
-        <pre class="code-block"><code>// En local con Node 20.6+:
-// node --env-file=.env src/index.js
-const PORT = Number(process.env.PORT ?? 3000);
-const HOST = process.env.HOST ?? '0.0.0.0';</code></pre></div>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Si tu aplicación utiliza claves API, <code>DATABASE_URL</code> o <code>JWT_SECRET</code>, custódialos fuera de Git; solo comparte <code>.env.example</code> sin valores reales. El laboratorio nativo usa PORT, HOST y NODE_ENV, sin bases de datos ni JWT.</p>
+        <pre class="code-block"><code>// Contrato local de este laboratorio: no presupone bases de datos ni JWT.
+function validarConfig(env) {
+  const texto = env.PORT ?? '3000'; // Conserva texto para evitar coerciones como Number('').
+  if (typeof texto !== 'string' || !/^[0-9]+$/.test(texto)) {
+    return { ok: false, error: 'PORT debe contener dígitos' }; // No imprime entradas ni secretos.
+  }
+  const puerto = Number(texto); // Convierte solo después de validar el formato decimal.
+  if (!Number.isSafeInteger(puerto) || puerto &gt; 65535) {
+    return { ok: false, error: 'PORT fuera de rango (0–65535)' }; // 0 delega puerto al sistema.
+  }
+  const host = env.HOST ?? '127.0.0.1'; // En local no escucha todas las interfaces por defecto.
+  if (!['127.0.0.1', '0.0.0.0'].includes(host)) {
+    return { ok: false, error: 'HOST fuera del contrato local' }; // No acepta un host vacío.
+  }
+  const entorno = env.NODE_ENV ?? 'development'; // Variable convencional, no modo automático de Node.
+  if (!['development', 'test', 'production'].includes(entorno)) {
+    return { ok: false, error: 'NODE_ENV fuera del contrato local' }; // Valores de esta práctica.
+  }
+  return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales.
+}
+
+const config = validarConfig(process.env); // Lee valores de la terminal o del archivo .env.
+if (!config.ok) throw new RangeError(config.error); // Rechaza antes de iniciar cualquier servicio.
+console.log(config); // Resultado público de esta práctica, sin credenciales.</code></pre>
+                <p>Guarda como <code>config.mjs</code>. En Git Bash ejecuta <code>node config.mjs</code>, <code>PORT=0 node config.mjs</code> y <code>PORT=abc node config.mjs</code>. Espera puerto 3000 con entorno limpio, puerto 0 y error. Un archivo <code>.env</code> con PORT=8080 se carga con <code>node --env-file=.env config.mjs</code>; una variable heredada tiene prioridad. Los hosts y entornos permitidos son solo el contrato de esta práctica.</p></div>
         </section>
 
         <!-- SLIDE 4 -->
@@ -85,11 +106,88 @@ const HOST = process.env.HOST ?? '0.0.0.0';</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 4 · OBSERVABILIDAD</span>
                 <h2 class="slide-title">Endpoint de Salud (/health)</h2>
             </div>
-            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Las plataformas cloud consultan periódicamente <code>GET /health</code> para comprobar que el proceso responde antes de enviarle usuarios:</p>
-        <pre class="code-block"><code>if (req.url === '/health') {
-  res.writeHead(200, { 'Content-Type': 'application/json' });
-  return res.end(JSON.stringify({ ok: true, uptime: Math.round(process.uptime()) }));
-}</code></pre></div>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Un orquestador puede configurar GET /health para observar vida del proceso. No equivale a comprobar disponibilidad para tráfico nuevo; comprueba ruta y método. El programa nativo completo se ejecuta sin dependencias.</p>
+        <pre class="code-block"><code>import http from 'node:http'; // API nativa de HTTP, no necesita paquetes.
+
+// Contrato local de este laboratorio: no presupone bases de datos ni JWT.
+function validarConfig(env) {
+  const texto = env.PORT ?? '3000'; // Conserva texto para evitar coerciones como Number('').
+  if (typeof texto !== 'string' || !/^[0-9]+$/.test(texto)) {
+    return { ok: false, error: 'PORT debe contener dígitos' }; // No imprime entradas ni secretos.
+  }
+  const puerto = Number(texto); // Convierte solo después de validar el formato decimal.
+  if (!Number.isSafeInteger(puerto) || puerto &gt; 65535) {
+    return { ok: false, error: 'PORT fuera de rango (0–65535)' }; // 0 delega puerto al sistema.
+  }
+  const host = env.HOST ?? '127.0.0.1'; // En local no escucha todas las interfaces por defecto.
+  if (!['127.0.0.1', '0.0.0.0'].includes(host)) {
+    return { ok: false, error: 'HOST fuera del contrato local' }; // No acepta un host vacío.
+  }
+  const entorno = env.NODE_ENV ?? 'development'; // Variable convencional, no modo automático de Node.
+  if (!['development', 'test', 'production'].includes(entorno)) {
+    return { ok: false, error: 'NODE_ENV fuera del contrato local' }; // Valores de esta práctica.
+  }
+  return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales.
+}
+const config = validarConfig(process.env); // Recoge la configuración del proceso.
+if (!config.ok) throw new RangeError(config.error); // No abre puertos con configuración inválida.
+const { puerto, host } = config; // Limita por defecto la escucha a loopback.
+
+const server = http.createServer((req, res) =&gt; {
+  let ruta; // Separa el recurso de los parámetros de consulta.
+  try { ruta = new URL(req.url, 'http://localhost').pathname; }
+  catch {
+    res.writeHead(400); // No se pudo interpretar la URL.
+    return res.end('Solicitud inválida');
+  }
+  if (ruta !== '/health' &amp;&amp; ruta !== '/') {
+    res.writeHead(404); // No confunde una ruta inexistente con un proceso saludable.
+    return res.end('Ruta no encontrada');
+  }
+  if (req.method !== 'GET') {
+    res.writeHead(405, { Allow: 'GET' }); // Recurso conocido, pero método no admitido.
+    return res.end('Método no permitido');
+  }
+  if (ruta === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    return res.end(JSON.stringify({ ok: true, uptime: process.uptime() })); // Solo vida del proceso.
+  }
+  // Simula una petición ya admitida sin bloquear el event loop ni usar datos reales.
+  console.log('Trabajo en curso');
+  setTimeout(() =&gt; {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('API activa'); // La respuesta en curso puede terminar durante el cierre.
+    console.log('Trabajo terminado');
+  }, 1200); // Retardo artificial exclusivo de la práctica.
+});
+
+server.on('error', error =&gt; {
+  console.error('No se pudo iniciar el servidor:', error.code); // No imprime datos de entorno.
+  process.exitCode = 1; // EADDRINUSE, por ejemplo, no es una publicación exitosa.
+});
+
+let cerrando = false; // Evita iniciar otro cierre si llega una segunda señal.
+function apagar(signal) {
+  if (cerrando) return; // El primer cierre es responsable del resultado.
+  cerrando = true;
+  console.log(`Recibida señal ${signal}, cerrando servidor...`);
+  server.close(error =&gt; { // Deja de aceptar conexiones nuevas y espera las activas.
+    if (error) {
+      console.error('Fallo al cerrar:', error.code);
+      process.exitCode = 1; // Conserva la información de fallo y permite vaciar la salida.
+      return;
+    }
+    console.log('Servidor HTTP cerrado limpiamente.');
+    process.exitCode = 0; // No fuerza process.exit: Node termina si no quedan recursos activos.
+  });
+}
+
+process.on('SIGTERM', () =&gt; apagar('SIGTERM')); // Señal de terminación en sistemas POSIX.
+process.on('SIGINT', () =&gt; apagar('SIGINT')); // Ctrl+C en la terminal, también en Windows.
+server.listen(puerto, host, () =&gt; {
+  console.log(`Escuchando en ${host}:${server.address().port}`); // Puerto real incluso si PORT=0.
+});</code></pre>
+                <p>Guarda como <code>servidor.mjs</code> y ejecuta <code>PORT=0 node servidor.mjs</code> en Git Bash. Sustituye 3000 por el puerto que imprime. Desde otra terminal consulta <code>curl -i http://127.0.0.1:3000/health</code> (200), <code>curl -i -X POST http://127.0.0.1:3000/health</code> (405 con Allow), <code>curl -i http://127.0.0.1:3000/no-existe</code> (404) y la ruta raíz (200 tras 1,2 segundos). No expongas el servicio fuera del equipo.</p></div>
         </section>
 
         <!-- SLIDE 5 -->
@@ -98,13 +196,26 @@ const HOST = process.env.HOST ?? '0.0.0.0';</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 5 · APAGADO ELEGANTE</span>
                 <h2 class="slide-title">Graceful Shutdown (SIGTERM y SIGINT)</h2>
             </div>
-            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Al desplegar una nueva versión, el sistema envía <code>SIGTERM</code>. Cierra el servidor para dejar terminar las peticiones en curso antes de salir:</p>
-        <pre class="code-block"><code>function apagar(signal) {
-  console.log(`Señal ${signal} recibida, cerrando...`);
-  server.close(() => process.exit(0));
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Una plataforma puede pedir un cierre con SIGTERM. En Windows ensaya Ctrl+C (SIGINT), no el envío programático de SIGTERM. El siguiente bloque es la rutina del programa completo de la diapositiva 4, no un archivo independiente.</p>
+        <pre class="code-block"><code>let cerrando = false; // Evita iniciar otro cierre si llega una segunda señal.
+function apagar(signal) {
+  if (cerrando) return; // El primer cierre es responsable del resultado.
+  cerrando = true;
+  console.log(`Recibida señal ${signal}, cerrando servidor...`);
+  server.close(error =&gt; { // Deja de aceptar conexiones nuevas y espera las activas.
+    if (error) {
+      console.error('Fallo al cerrar:', error.code);
+      process.exitCode = 1; // Conserva la información de fallo y permite vaciar la salida.
+      return;
+    }
+    console.log('Servidor HTTP cerrado limpiamente.');
+    process.exitCode = 0; // No fuerza process.exit: Node termina si no quedan recursos activos.
+  });
 }
-process.on('SIGTERM', () => apagar('SIGTERM'));
-process.on('SIGINT', () => apagar('SIGINT'));</code></pre></div>
+
+process.on('SIGTERM', () =&gt; apagar('SIGTERM')); // Señal de terminación en sistemas POSIX.
+process.on('SIGINT', () =&gt; apagar('SIGINT'));</code></pre>
+                <p>Reutiliza <code>servidor.mjs</code> de la diapositiva anterior. Solicita la ruta raíz y pulsa Ctrl+C mientras el trabajo ya admitido está en curso: debería terminar y luego cerrar. El retardo es ficticio. Si no coincides con el intervalo, comprueba el cierre después de una petición. No hay plazo forzado en este ejemplo; planifica tiempos y otros recursos en producción.</p></div>
         </section>
 
         <!-- SLIDE 6 -->
@@ -113,14 +224,23 @@ process.on('SIGINT', () => apagar('SIGINT'));</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 6 · CONTENEDORES</span>
                 <h2 class="slide-title">Dockerfile Mínimo para Node.js</h2>
             </div>
-            <div class="glass-card"><pre class="code-block"><code>FROM node:22-alpine
+            <div class="glass-card"><pre class="code-block"><code># Imagen base de la versión de Node probada por el proyecto.
+FROM node:24-alpine
 WORKDIR /app
-COPY package*.json ./
+# Usa el manifiesto y un lockfile existente; falla si son inconsistentes.
+COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
-COPY . .
+# Copia solo el código de la aplicación; excluye secretos en .dockerignore.
+COPY src/ ./src/
 ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3000
+# Documenta el puerto interno; no lo publica al equipo anfitrión.
 EXPOSE 3000
-CMD ["node", "src/index.js"]</code></pre></div>
+USER node
+# Forma exec: Node recibe las señales del contenedor directamente.
+CMD ["node", "src/index.js"]</code></pre>
+                <p>Ampliación opcional: requiere Docker, un paquete con lockfile y una aplicación en src/index.js. Excluye archivos de entorno, secretos, .git y node_modules mediante .dockerignore. Usa la versión de Node probada (24 aquí; 22 si procede). USER node ejecuta sin root; EXPOSE no publica el puerto. La guía incluye un ensayo de construcción local; no se requiere Docker para terminar Node nativo.</p></div>
         </section>
 
         <!-- SLIDE 7 -->
@@ -132,7 +252,7 @@ CMD ["node", "src/index.js"]</code></pre></div>
             <div class="glass-card"><ul class="styled-list">
         <li>Emite logs en JSON (<code>{ nivel, ruta, status, ms }</code>) para poder filtrarlos en plataformas cloud.</li>
         <li>Sirve siempre por <strong>HTTPS</strong> usando un proxy inverso (Nginx, Cloudflare, Caddy o el balanceador de tu nube).</li>
-        <li>Ejecuta <code>npm ci --omit=dev</code> para instalar versiones exactas del lockfile sin dependencias de desarrollo.</li>
+        <li>Si tu proyecto usa npm y tiene manifiesto y lockfile coherentes, npm ci --omit=dev instala las dependencias de ejecución bloqueadas. Compila antes si necesita herramientas de desarrollo.</li>
         </ul></div>
         </section>
 
@@ -143,9 +263,9 @@ CMD ["node", "src/index.js"]</code></pre></div>
                 <h2 class="slide-title">Checklist Pre-Despliegue</h2>
             </div>
             <div class="glass-card"><ul class="styled-list">
-        <li><code>npm test</code> pasa al 100% y <code>npm audit</code> sin alertas críticas.</li>
+        <li>Ejecuta node --test o el script npm test si existe; revisa hallazgos de npm audit si hay dependencias. Ninguno sustituye la validación de disponibilidad y datos.</li>
         <li><code>.env</code> ignorado en <code>.gitignore</code> y <code>.env.example</code> actualizado.</li>
-        <li><code>package.json</code> incluye <code>"start"</code> y <code>"engines": { "node": "&gt;=20" }</code>.</li>
+        <li>Si existe package.json, declara start y engines con la versión realmente compatible. Un programa .mjs nativo puede iniciarse directamente con Node.</li>
         </ul></div>
         </section>
 
@@ -155,7 +275,7 @@ CMD ["node", "src/index.js"]</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 9 · CIERRE DEL BLOQUE</span>
                 <h2 class="slide-title">Próximo Paso: Proyectos Full Stack</h2>
             </div>
-            <div class="glass-card"><p class="academy-leading-165">Con HTML/CSS, JavaScript y los 17 módulos de Node.js ya tienes la base completa para diseñar, programar, probar, asegurar y desplegar aplicaciones web Full Stack de principio a fin.</p></div>
+            <div class="glass-card"><p class="academy-leading-165">Con HTML/CSS, JavaScript y los 17 módulos de Node.js tienes una ruta para integrar aplicaciones Full Stack. Acredita el dominio en ejercicios, proyectos, laboratorios y evaluaciones; visitar módulos o probar un servidor local no acredita un despliegue público ni seguridad completa.</p></div>
         </section>
 
         <!-- SLIDE 10: QUIZ -->
@@ -167,7 +287,7 @@ CMD ["node", "src/index.js"]</code></pre></div>
             <div class="quiz-container">
                 <div class="quiz-header"><span class="quiz-score">Puntaje: 0 / 3 (0 respondidas)</span><button class="quiz-reset-btn">↻ Reiniciar Quiz</button></div>
                 <div class="quiz-question" data-answer="b" data-ok="Correcto: 0.0.0.0 permite recibir tráfico externo dirigido al contenedor; 127.0.0.1 solo acepta conexiones locales." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
-                    <div class="quiz-q-title">1. ¿En qué dirección IP debe escuchar tu servidor Node.js dentro de un contenedor o plataforma en la nube?</div>
+                    <div class="quiz-q-title">1. ¿En qué dirección IPv4 puede escuchar un servidor en un contenedor autorizado que recibe tráfico por interfaces externas?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">127.0.0.1</button>
                         <button class="quiz-option" data-opt="b">0.0.0.0</button>
@@ -175,8 +295,8 @@ CMD ["node", "src/index.js"]</code></pre></div>
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Exacto: SIGTERM permite capturar la señal y ejecutar server.close() antes de salir." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
-                    <div class="quiz-q-title">2. ¿Qué señal envía el sistema operativo o plataforma cloud cuando pide a Node.js apagarse limpiamente?</div>
+                <div class="quiz-question" data-answer="a" data-ok="Exacto en POSIX: SIGTERM permite ejecutar server.close(); en Windows practica Ctrl+C (SIGINT)." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
+                    <div class="quiz-q-title">2. ¿Qué señal POSIX puede usar una plataforma para pedir el cierre a Node.js?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">SIGTERM</button>
                         <button class="quiz-option" data-opt="b">SIGKILL_FAST</button>
@@ -184,7 +304,7 @@ CMD ["node", "src/index.js"]</code></pre></div>
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="b" data-ok="Correcto: npm ci --omit=dev garantiza instalaciones reproducibles y ligeras para producción." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
+                <div class="quiz-question" data-answer="b" data-ok="Correcto: npm ci --omit=dev usa el lockfile coherente y omite dependencias de desarrollo." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
                     <div class="quiz-q-title">3. ¿Qué comando instala las dependencias exactas de package-lock.json omitiendo devDependencies en producción?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">npm init -y</button>
@@ -202,36 +322,83 @@ CMD ["node", "src/index.js"]</code></pre></div>
                 <span class="slide-kicker">DIAPOSITIVA 11 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Despliegue y Producción</h2>
             </div>
+            <p>Simulación de configuración en el navegador: no abre un servidor ni lee el entorno real. Predice qué casos son válidos; varía PORT a texto, 65535 o 65536 y HOST a cadena vacía. El programa de terminal usa el mismo validador. No pegues claves reales.</p>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
 &lt;script&gt;
-  // Validador rápido de variables de entorno requeridas al arrancar
-  function validarConfig(env) {
-    const req = ['PORT', 'DATABASE_URL', 'JWT_SECRET'];
-    const faltan = req.filter(k =&gt; !env[k]);
-    return faltan.length ? { ok: false, faltan } : { ok: true, puerto: Number(env.PORT) };
+// Contrato local de este laboratorio: no presupone bases de datos ni JWT.
+function validarConfig(env) {
+  const texto = env.PORT ?? &#x27;3000&#x27;; // Conserva texto para evitar coerciones como Number(&#x27;&#x27;).
+  if (typeof texto !== &#x27;string&#x27; || !/^[0-9]+$/.test(texto)) {
+    return { ok: false, error: &#x27;PORT debe contener dígitos&#x27; }; // No imprime entradas ni secretos.
   }
-  document.getElementById('out').textContent = JSON.stringify(
-    validarConfig({ PORT: '8080', DATABASE_URL: 'postgres://...', JWT_SECRET: 'secreto' }), null, 2
-  );
+  const puerto = Number(texto); // Convierte solo después de validar el formato decimal.
+  if (!Number.isSafeInteger(puerto) || puerto &gt; 65535) {
+    return { ok: false, error: &#x27;PORT fuera de rango (0–65535)&#x27; }; // 0 delega puerto al sistema.
+  }
+  const host = env.HOST ?? &#x27;127.0.0.1&#x27;; // En local no escucha todas las interfaces por defecto.
+  if (![&#x27;127.0.0.1&#x27;, &#x27;0.0.0.0&#x27;].includes(host)) {
+    return { ok: false, error: &#x27;HOST fuera del contrato local&#x27; }; // No acepta un host vacío.
+  }
+  const entorno = env.NODE_ENV ?? &#x27;development&#x27;; // Variable convencional, no modo automático de Node.
+  if (![&#x27;development&#x27;, &#x27;test&#x27;, &#x27;production&#x27;].includes(entorno)) {
+    return { ok: false, error: &#x27;NODE_ENV fuera del contrato local&#x27; }; // Valores de esta práctica.
+  }
+  return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales.
+}
+
+// Simula valores de entorno, no inicia Node ni solicita credenciales.
+const escenarios = [{}, { PORT: &#x27;0&#x27; }, { PORT: &#x27;abc&#x27; },
+  { PORT: &#x27;65536&#x27; }, { HOST: &#x27;&#x27; }, { PORT: &#x27;8080&#x27;, HOST: &#x27;127.0.0.1&#x27; }];
+const resultados = escenarios.map(env =&gt; ({ entrada: env, resultado: validarConfig(env) }));
+document.getElementById(&#x27;out&#x27;).textContent = JSON.stringify(resultados, null, 2);
 &lt;/script&gt;">Ejemplo Práctico</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;pre id=&quot;out&quot;&gt;&lt;/pre&gt;
 &lt;script&gt;
-  // Validador rápido de variables de entorno requeridas al arrancar
-  function validarConfig(env) {
-    const req = ['PORT', 'DATABASE_URL', 'JWT_SECRET'];
-    const faltan = req.filter(k =&gt; !env[k]);
-    return faltan.length ? { ok: false, faltan } : { ok: true, puerto: Number(env.PORT) };
+// Contrato local de este laboratorio: no presupone bases de datos ni JWT.
+function validarConfig(env) {
+  const texto = env.PORT ?? &#x27;3000&#x27;; // Conserva texto para evitar coerciones como Number(&#x27;&#x27;).
+  if (typeof texto !== &#x27;string&#x27; || !/^[0-9]+$/.test(texto)) {
+    return { ok: false, error: &#x27;PORT debe contener dígitos&#x27; }; // No imprime entradas ni secretos.
   }
-  document.getElementById('out').textContent = JSON.stringify(
-    validarConfig({ PORT: '8080', DATABASE_URL: 'postgres://...', JWT_SECRET: 'secreto' }), null, 2
-  );
+  const puerto = Number(texto); // Convierte solo después de validar el formato decimal.
+  if (!Number.isSafeInteger(puerto) || puerto &gt; 65535) {
+    return { ok: false, error: &#x27;PORT fuera de rango (0–65535)&#x27; }; // 0 delega puerto al sistema.
+  }
+  const host = env.HOST ?? &#x27;127.0.0.1&#x27;; // En local no escucha todas las interfaces por defecto.
+  if (![&#x27;127.0.0.1&#x27;, &#x27;0.0.0.0&#x27;].includes(host)) {
+    return { ok: false, error: &#x27;HOST fuera del contrato local&#x27; }; // No acepta un host vacío.
+  }
+  const entorno = env.NODE_ENV ?? &#x27;development&#x27;; // Variable convencional, no modo automático de Node.
+  if (![&#x27;development&#x27;, &#x27;test&#x27;, &#x27;production&#x27;].includes(entorno)) {
+    return { ok: false, error: &#x27;NODE_ENV fuera del contrato local&#x27; }; // Valores de esta práctica.
+  }
+  return { ok: true, puerto, host, entorno }; // Solo configuración pública, nunca credenciales.
+}
+
+// Simula valores de entorno, no inicia Node ni solicita credenciales.
+const escenarios = [{}, { PORT: &#x27;0&#x27; }, { PORT: &#x27;abc&#x27; },
+  { PORT: &#x27;65536&#x27; }, { HOST: &#x27;&#x27; }, { PORT: &#x27;8080&#x27;, HOST: &#x27;127.0.0.1&#x27; }];
+const resultados = escenarios.map(env =&gt; ({ entrada: env, resultado: validarConfig(env) }));
+document.getElementById(&#x27;out&#x27;).textContent = JSON.stringify(resultados, null, 2);
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
+            </div>
+        </section>
+        <!-- SLIDE 12: TRANSFERENCIA DE DISPONIBILIDAD -->
+        <section class="slide" data-slide="12" data-title="Disponibilidad y reversión">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · ENSAYO OPERATIVO</span>
+                <h2 class="slide-title">Salud, disponibilidad y reversión</h2></div>
+            <div class="glass-card">
+                <p>Un restaurante puede tener sus luces encendidas y la cocina cerrada a nuevos pedidos. GET /health indica vida; GET /ready representa disponibilidad. Una respuesta 503 anuncia que el proceso no debe recibir trabajo, pero no bloquea automáticamente sus rutas.</p>
+                <p>Desde la raíz del repositorio, en Git Bash:</p>
+                <pre class="code-block"><code>node --test NODE/Laboratorios/Avanzado/03-salud-y-disponibilidad/solucion.test.cjs</code></pre>
+                <p>Antes de ejecutar, predice /health y /ready antes y después de prepararCierre(). Espera 200/200 y 200/503; diagnostica también 404 y 405. Contrasta con el <a href="../../Laboratorios/Avanzado/03-salud-y-disponibilidad/index.html">laboratorio de salud y disponibilidad</a>.</p>
+                <p>Reto: una versión candidata responde salud, pero falla la lectura de datos. Registra SHA y estados, suspende nuevas entradas, comprueba compatibilidad del esquema antes de volver a la versión anterior. No sobrescribas escrituras posteriores. La guía separa ayudas, solución y evaluación.</p>
             </div>
         </section>
     </main>
