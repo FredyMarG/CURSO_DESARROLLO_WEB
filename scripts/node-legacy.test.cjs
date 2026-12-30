@@ -555,9 +555,50 @@ const testingBlocks = new Map([
     ]
 ]);
 
+// Equivalencias específicas M16: reproducibilidad, identidad y precisión de seguridad.
+const authBlocks = new Map([
+    [
+        "Inspecciona un JWT y valida rutas protegidas.",
+        "Inspecciona un JWT ficticio y prueba rutas protegidas con HTTP nativo."
+    ],
+    [
+        "import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'; import { promisify } from 'node:util'; const scryptAsync = promisify(scrypt); const salt = randomBytes(16).toString('hex'); const hash = (await scryptAsync(password, salt, 64)).toString('hex'); // Guarda `${salt}:${hash}` en la base de datos",
+        "import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto'; import { promisify } from 'node:util'; const scryptAsync = promisify(scrypt); // Permite esperar la derivación sin bloquear el hilo JS. // Límite de entrada del laboratorio, no una política universal de contraseñas. const entradaValida = p =&gt; typeof p === 'string' &amp;&amp; p.length &gt; 0 &amp;&amp; Buffer.byteLength(p) &lt;= 1024; export async function hashPassword(password) { if (!entradaValida(password)) throw new TypeError('Contraseña de práctica inválida'); const salt = randomBytes(16).toString('hex'); // Sal aleatoria; no es secreta. const derived = await scryptAsync(password, salt, 64); // Usa la sal hex como texto. return `${salt}:${derived.toString('hex')}`; // Formato de este ejemplo, no imprimir. } export async function verifyPassword(password, storedHash) { if (!entradaValida(password) || typeof storedHash !== 'string') return false; const parts = storedHash.split(':'); // Valida formato antes de derivar. if (parts.length !== 2) return false; const [salt, keyHex] = parts; if (!/^[a-f0-9]{32}$/i.test(salt) || !/^[a-f0-9]{128}$/i.test(keyHex)) return false; const keyBuf = Buffer.from(keyHex, 'hex'); // 64 bytes. const derived = await scryptAsync(password, salt, 64); // Misma sal y longitud. return timingSafeEqual(keyBuf, derived); // Compara buffers del mismo tamaño. } // Comprobación local, no imprime datos sensibles. const guardado = await hashPassword('secreto-ficticio'); console.log(await verifyPassword('secreto-ficticio', guardado)); console.log(await verifyPassword('otra', guardado));"
+    ],
+    [
+        "Un JWT tiene 3 partes en Base64URL separadas por puntos. ¡Ojo! El Payload NO está cifrado, cualquiera puede decodificarlo: solo la firma garantiza que no fue alterado.",
+        "Un JWT firmado en formato JWS compacto tiene 3 partes separadas por puntos. El payload no está cifrado: puede leerse. La firma debe verificarse con la clave y algoritmo esperados; los claims y permisos se validan aparte."
+    ],
+    [
+        "import { createHmac } from 'node:crypto'; const firma = createHmac('sha256', process.env.JWT_SECRET) .update(`${header}.${payload}`) .digest('base64url');",
+        "// Demostración de un único contrato JWS HS256; no es un verificador JWT general. import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'; import test from 'node:test'; import assert from 'node:assert/strict'; const secret = randomBytes(32); // Clave efímera de esta ejecución, nunca se imprime. const b64 = dato =&gt; Buffer.from(JSON.stringify(dato)).toString('base64url'); const header = b64({ alg: 'HS256', typ: 'JWT' }); // Encabezado fijo del laboratorio. const firma = dato =&gt; createHmac('sha256', secret).update(dato).digest(); const emitir = claims =&gt; { const dato = header + '.' + b64(claims); return dato + '.' + firma(dato).toString('base64url'); }; function verificar(token, ahora) { // Rechaza entradas grandes, formas no canónicas y algoritmos ajenos al contrato. if (typeof token !== 'string' || token.length &gt; 2048 || !Number.isSafeInteger(ahora)) return null; const partes = token.split('.'); if (partes.length !== 3 || partes[0] !== header) return null; if (!partes.every(p =&gt; /^[A-Za-z0-9_-]+$/.test(p) &amp;&amp; Buffer.from(p, 'base64url').toString('base64url') === p)) return null; const recibida = Buffer.from(partes[2], 'base64url'); const esperada = firma(partes[0] + '.' + partes[1]); if (recibida.length !== esperada.length || !timingSafeEqual(recibida, esperada)) return null; try { const c = JSON.parse(Buffer.from(partes[1], 'base64url').toString('utf8')); if (!c || c.iss !== 'aula' || c.aud !== 'tareas' || typeof c.sub !== 'string' || !c.sub || !Number.isSafeInteger(c.iat) || !Number.isSafeInteger(c.exp) || c.iat &gt; ahora || c.exp &lt;= ahora || c.exp - c.iat &gt; 600) return null; return c.sub; // Identidad comprobada; aún falta autorizar el recurso. } catch { return null; // JSON inválido: no se concede identidad. } } const claims = { iss: 'aula', aud: 'tareas', sub: 'ana', iat: 100, exp: 160 }; test('firma y claims válidos', () =&gt; assert.equal(verificar(emitir(claims), 101), 'ana')); test('firma alterada', () =&gt; { const [h, p, s] = emitir(claims).split('.'); const alterada = (s[0] === 'A' ? 'B' : 'A') + s.slice(1); assert.equal(verificar([h, p, alterada].join('.'), 101), null); }); test('expiración exacta, futura emisión y ausencia de exp', () =&gt; { assert.equal(verificar(emitir(claims), 160), null); assert.equal(verificar(emitir({ ...claims, iat: 102 }), 101), null); assert.equal(verificar(emitir({ ...claims, exp: undefined }), 101), null); }); test('contexto distinto y vigencia excesiva', () =&gt; { for (const cambio of [{ iss: 'otro' }, { aud: 'otra' }, { sub: '' }, { exp: 701 }]) { assert.equal(verificar(emitir({ ...claims, ...cambio }), 101), null); } }); test('formato y algoritmo no admitidos', () =&gt; { const [, p, s] = emitir(claims).split('.'); for (const token of [null, 'a.b', header + '.' + p + '.AA', b64({ alg: 'none', typ: 'JWT' }) + '.' + p + '.' + s]) { assert.equal(verificar(token, 101), null); } });"
+    ],
+    [
+        "Compara siempre la firma usando timingSafeEqual() y valida que exp no haya expirado.",
+        "Verifica algoritmo, firma con timingSafeEqual() sobre buffers del mismo tamaño, emisor, audiencia, identidad y vigencia. En producción usa una biblioteca mantenida; nunca confíes solo en decodificar."
+    ],
+    [
+        "function requerirAuth(req, res, next) { const auth = req.headers.authorization || ''; if (!auth.startsWith('Bearer ')) return res.status(401).json({ error: 'Token faltante' }); const token = auth.slice(7); req.user = verificarToken(token); // lanza error si es inválido o expiró next(); }",
+        "function estado(sesion, tarea, ahora) { // Rechaza también expiración ausente, no numérica o identidad vacía. if (!sesion || typeof sesion.usuario !== 'string' || !sesion.usuario || !Number.isSafeInteger(sesion.expira) || !Number.isSafeInteger(ahora) || sesion.expira &lt;= ahora) return 401; if (sesion.usuario !== tarea.propietario) return 403; // Identidad válida sin propiedad. return 200; // Identidad vigente y propietaria. } const tarea = { propietario: 'ana' }; console.log(estado(null, tarea, 100)); console.log(estado({ usuario: 'luis', expira: 101 }, tarea, 100)); console.log(estado({ usuario: 'ana', expira: 101 }, tarea, 100)); console.log(estado({ usuario: 'ana' }, tarea, 100));"
+    ],
+    [
+        "Secure: solo se envía por HTTPS.",
+        "Secure: restringe el envío a HTTPS, con excepciones locales del navegador."
+    ],
+    [
+        "SameSite=Lax o Strict: protege contra ataques CSRF desde otros sitios.",
+        "SameSite=Lax o Strict: reduce solicitudes entre sitios y el riesgo CSRF; no sustituye controles de cambio de estado."
+    ],
+    [
+        "&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt; &lt;script&gt; // Decodifica la parte Payload de un JWT de ejemplo (Base64URL) const payloadObj = { sub: 'usr_101', rol: 'estudiante', exp: 1893456000 }; const b64url = btoa(JSON.stringify(payloadObj)).replace(/=/g, '').replace(/\\+/g, '-').replace(/\\//g, '_'); const fakeJwt = `eyJhbGciOiJIUzI1NiJ9.${b64url}.firma_hmac`; const decoded = JSON.parse(atob(fakeJwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); document.getElementById('out').innerHTML = '&lt;b&gt;JWT:&lt;/b&gt; ' + fakeJwt + '&lt;br&gt;&lt;b&gt;Payload legible:&lt;/b&gt; ' + JSON.stringify(decoded); &lt;/script&gt;",
+        "&lt;div id=&quot;out&quot;&gt;&lt;/div&gt; &lt;script&gt; // Solo inspección de un JWS ficticio, sin firma válida ni autenticación. const payloadObj = { sub: &#x27;usr_101&#x27;, rol: &#x27;estudiante&#x27;, nombre: &#x27;Ana Gómez&#x27;, exp: 1893456000 }; const bytes = new TextEncoder().encode(JSON.stringify(payloadObj)); // JSON UTF-8. const b64url = btoa(Array.from(bytes, b =&gt; String.fromCharCode(b)).join(&#x27;&#x27;)) .replace(/=/g, &#x27;&#x27;).replace(/\\+/g, &#x27;-&#x27;).replace(/\\//g, &#x27;_&#x27;); const fakeJwt = `eyJhbGciOiJIUzI1NiJ9.${b64url}.firma_ficticia`; const parte = fakeJwt.split(&#x27;.&#x27;)[1].replace(/-/g, &#x27;+&#x27;).replace(/_/g, &#x27;/&#x27;); const binario = atob(parte.padEnd(Math.ceil(parte.length / 4) * 4, &#x27;=&#x27;)); const decoded = JSON.parse(new TextDecoder(&#x27;utf-8&#x27;, { fatal: true }) .decode(Uint8Array.from(binario, c =&gt; c.charCodeAt(0)))); const out = document.getElementById(&#x27;out&#x27;); out.textContent = &#x27;Payload legible (NO verificado): &#x27; + JSON.stringify(decoded); &lt;/script&gt;"
+    ]
+]);
+
 const digest = source => require('node:crypto').createHash('sha256').update(source).digest('hex');
 // Solo se sustituyen los conceptos incorrectos identificados, conservando los bloques restantes.
 function correctHistoricalBlock(name, text) {
+    if (name === '16. AutenticacionJWT') return authBlocks.get(text) || text;
     if (name === '11. Process') return processBlocks.get(text) || text;
     if (nativeBlocks.has(name)) return nativeBlocks.get(name).get(text) || text;
     if (name === '10. ArchivosNativos') return text.replace('RAM libre / total (MB):', 'RAM libre / total (MiB):');
@@ -609,6 +650,13 @@ for (const [i, name] of NAMES.entries()) {
                     text.includes('fs.writeFileSync') && text.includes('fs.appendFileSync') && text.includes('fs.unlinkSync')));
             }
             assert.equal(replacements.size, {'10. ArchivosNativos':13,'09. Asincronia':10,'01. Introduccion':7,'02. Fundamentos':5,'04. REPL':7,'05. JavaScriptModerno':12,'07. NPM':3,'08. JSON':9,'12. EventosStreams':3,'13. CryptoSeguridad':7,'14. HttpApi':5}[name]);
+        }
+        if (name === '16. AutenticacionJWT') {
+            for (const [from,to] of authBlocks) {
+                assert.ok(blocks(old).includes(from), 'Equivalencia M16 sin fuente histórica');
+                assert.ok(available.has(to), 'Equivalencia M16 sin destino corregido');
+            }
+            assert.equal(authBlocks.size, 9);
         }
         if (name === '15. Testing') {
             for (const [from,to] of testingBlocks) {

@@ -1512,3 +1512,77 @@ test('M15: opciones del simulador muestran programas reales y el preset del nave
     vm.runInNewContext(source.replace('equal(sumar(2, 2), 5)','equal(sumar(2, 2), 4)'),{document});
     assert.equal(lines.length,2); assert.ok(lines.every(line=>line.startsWith('✔')));
 });
+
+// M16: ejecuta el contenido publicado (no copias independientes de la guía).
+function fuentesAuth16() {
+    const pagina = leerLF(path.join(__dirname, '../NODE/Avanzado/16. AutenticacionJWT/index.html'));
+    const guia = leerLF(path.join(apuntes, 'AUTENTICACION Y JWT.md'));
+    const codigo = n => {
+        const seccion = pagina.match(new RegExp('<section[^>]*data-slide="' + n + '"[\\s\\S]*?</section>'))?.[0];
+        assert.ok(seccion, 'Diapositiva M16 ' + n);
+        return bloques(seccion)[0];
+    };
+    const programas = [...guia.matchAll(/```js\n([\s\S]*?)\n```/g)].map(m => m[1]);
+    return { pagina, guia, codigo, programas };
+}
+test('M16: contraseña literal, decisiones 401/403/200 y entradas inválidas', t => {
+    const { codigo, programas } = fuentesAuth16();
+    const dir = temporal(t);
+    const credenciales = programas.find(p => p.includes('export async function hashPassword'));
+    const identidad = programas.find(p => p.includes("'./credenciales.mjs'"));
+    assert.ok(credenciales && identidad);
+    assert.ok(codigo(3).includes(credenciales));
+    fs.writeFileSync(path.join(dir, 'credenciales.mjs'), credenciales);
+    fs.writeFileSync(path.join(dir, 'demo.mjs'), codigo(3));
+    fs.writeFileSync(path.join(dir, 'permisos.mjs'), codigo(7));
+    const demo = ejecutar('demo.mjs', dir);
+    assert.equal(demo.status, 0, demo.stderr);
+    assert.equal(demo.stdout.trim().replace(/\r/g, ''), 'true\nfalse');
+    const permisos = ejecutar('permisos.mjs', dir);
+    assert.equal(permisos.status, 0, permisos.stderr);
+    assert.equal(permisos.stdout.trim().replace(/\r/g, ''), '401\n403\n200\n401');
+    const r = corredorTesting15(dir, 'identidad.test.mjs', identidad);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /(?:# |ℹ )pass 4(?:\r?\n)/);
+    const mutante = corredorTesting15(dir, 'identidad-mutante.test.mjs', identidad.replace('sesion.expira <= ahora', 'sesion.expira < ahora'));
+    assert.equal(mutante.status, 1);
+    assert.match(mutante.stdout, /200 !== 401/);
+});
+test('M16: JWS del contrato fijo rechaza firma, claims y formato inválidos', t => {
+    const { codigo, programas } = fuentesAuth16();
+    const dir = temporal(t);
+    const source = codigo(6);
+    assert.ok(programas.includes(source));
+    const r = corredorTesting15(dir, 'jwt.test.mjs', source);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /(?:# |ℹ )pass 5(?:\r?\n)/);
+    const fallo = corredorTesting15(dir, 'jwt-mutante.test.mjs', source.replace('c.exp <= ahora', 'c.exp < ahora'));
+    assert.equal(fallo.status, 1);
+    assert.match(fallo.stdout, /AssertionError/);
+});
+test('M16: ruta HTTP literal verifica cuerpo, desafío y revocación', t => {
+    const { codigo, programas } = fuentesAuth16();
+    const dir = temporal(t);
+    const source = codigo(12);
+    assert.ok(programas.includes(source));
+    const r = corredorTesting15(dir, 'ruta-privada.test.mjs', source);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /(?:# |ℹ )pass 1(?:\r?\n)/);
+    const fallo = corredorTesting15(dir, 'ruta-mutante.test.mjs', source.replace('sesiones.delete(ana);', '/* revocación omitida */'));
+    assert.equal(fallo.status, 1);
+    assert.match(fallo.stdout, /200 !== 401/);
+});
+test('M16: preset y editor iguales; inspección UTF-8 sin insertar HTML ni autenticar', () => {
+    const { pagina } = fuentesAuth16();
+    const decode = s => s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#x27;|&#39;/g,"'").replace(/&amp;/g,'&');
+    const preset = decode(pagina.match(/data-code="([\s\S]*?)">Ejemplo Práctico/)[1]);
+    const editor = decode(pagina.match(/<textarea id="labEditor"[^>]*>([\s\S]*?)<\/textarea>/)[1]);
+    assert.equal(preset, editor);
+    const script = preset.match(/<script>([\s\S]*?)<\/script>/)[1];
+    const out = { set innerHTML(_) { throw new Error('No insertar HTML'); } };
+    const context = { TextEncoder, TextDecoder, Uint8Array, btoa, atob, document:{getElementById: () => out} };
+    vm.runInNewContext(script, context);
+    assert.match(out.textContent, /NO verificado.*Ana Gómez/);
+    vm.runInNewContext(script.replace('Ana Gómez','李明 <img>'), {...context});
+    assert.match(out.textContent, /NO verificado.*李明 <img>/);
+});

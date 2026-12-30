@@ -22,29 +22,32 @@ Al terminar podrás:
 
 ## 2. Registro y Verificación Segura de Contraseñas
 
-Nunca guardes contraseñas en texto plano ni con `SHA-256` simple. Usa `crypto.scrypt` con sal aleatoria por usuario y `crypto.timingSafeEqual` al verificar (como vimos en el Módulo 13):
+Nunca guardes contraseñas en texto plano ni con `SHA-256` simple. Usa `crypto.scrypt` con sal aleatoria por usuario y `crypto.timingSafeEqual` al verificar (como vimos en el Módulo 13). Guarda el ejemplo como `credenciales.mjs` y ejecútalo mediante el laboratorio de identidad posterior. El límite de 1024 bytes evita entradas desmesuradas en esta práctica; no trunca contraseñas ni sustituye una política de acceso:
 
 ```js
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 
-const scryptAsync = promisify(scrypt);
+const scryptAsync = promisify(scrypt); // Permite esperar la derivación sin bloquear el hilo JS.
+// Límite de entrada del laboratorio, no una política universal de contraseñas.
+const entradaValida = p => typeof p === 'string' && p.length > 0 && Buffer.byteLength(p) <= 1024;
 
 export async function hashPassword(password) {
-  const salt = randomBytes(16).toString('hex');
-  const derived = await scryptAsync(password, salt, 64);
-  return `${salt}:${derived.toString('hex')}`;
+  if (!entradaValida(password)) throw new TypeError('Contraseña de práctica inválida');
+  const salt = randomBytes(16).toString('hex'); // Sal aleatoria; no es secreta.
+  const derived = await scryptAsync(password, salt, 64); // Usa la sal hex como texto.
+  return `${salt}:${derived.toString('hex')}`; // Formato de este ejemplo, no imprimir.
 }
 
 export async function verifyPassword(password, storedHash) {
-  if (typeof storedHash !== 'string') return false;
-  const parts = storedHash.split(':');
+  if (!entradaValida(password) || typeof storedHash !== 'string') return false;
+  const parts = storedHash.split(':'); // Valida formato antes de derivar.
   if (parts.length !== 2) return false;
   const [salt, keyHex] = parts;
   if (!/^[a-f0-9]{32}$/i.test(salt) || !/^[a-f0-9]{128}$/i.test(keyHex)) return false;
-  const keyBuf = Buffer.from(keyHex, 'hex');
-  const derived = await scryptAsync(password, salt, 64);
-  return timingSafeEqual(keyBuf, derived);
+  const keyBuf = Buffer.from(keyHex, 'hex'); // 64 bytes.
+  const derived = await scryptAsync(password, salt, 64); // Misma sal y longitud.
+  return timingSafeEqual(keyBuf, derived); // Compara buffers del mismo tamaño.
 }
 ```
 
@@ -53,33 +56,86 @@ export async function verifyPassword(password, storedHash) {
 | Enfoque | Cómo funciona | Ventajas | Precauciones |
 | :--- | :--- | :--- | :--- |
 | **Sesiones + Cookie `HttpOnly`** | El servidor guarda el estado de sesión (memoria en un laboratorio; un almacén compartido si procede en producción) y envía un `session_id` en cookie | Fácil de revocar al instante; JS del navegador no puede leerla | Proteger contra CSRF; usar `SameSite=Lax` o `Strict` según el flujo, junto con controles de solicitudes de cambio de estado |
-| **JWT (JSON Web Token)** | Token firmado (`Header.Payload.Signature`) que viaja en `Authorization: Bearer <token>` | Sin estado en servidor (*stateless*); ideal para APIs móviles/microservicios | Expiración corta (`exp`); nunca guardar secretos en el Payload |
+| **JWT (JSON Web Token)** | Token JWS compacto (`Header.Payload.Signature`) que puede viajar en `Authorization: Bearer <token>` | Puede evitar guardar cada sesión, pero aún requiere verificar identidad y permisos | Expiración corta (`exp`); nunca guardar secretos en el Payload |
+
+Un JWT y una sesión opaca son tipos de credencial; una cookie y la cabecera Authorization son mecanismos de transporte. El JWT también puede viajar en cookie; las precauciones dependen del transporte y almacenamiento. La revocación puede requerir estado incluso si el token es autocontenido.
 
 ## 4. Anatomía de un JWT y Verificación
 
 El siguiente ejemplo de JWT firmado con HMAC (JWS compacto) tiene 3 partes separadas por puntos (`header.payload.signature`) codificadas en Base64URL:
 - **Header:** algoritmo (`HS256`) y tipo (`JWT`).
 - **Payload:** *claims* como `sub` (ID usuario), `rol`, `iat` (emitido) y `exp` (expiración). **El payload NO está cifrado, solo codificado** — cualquiera puede leerlo.
-- **Signature:** firma HMAC con `process.env.JWT_SECRET` para garantizar que nadie alteró el token.
+- **Signature:** valor de autenticación HMAC calculado con una clave secreta compartida; verifica integridad y autenticidad frente a quien no posee la clave, no confidencialidad.
 
 ```js
-import { createHmac } from 'node:crypto';
+// Demostración de un único contrato JWS HS256; no es un verificador JWT general.
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import test from 'node:test';
+import assert from 'node:assert/strict';
 
-function base64url(input) {
-  return Buffer.from(input).toString('base64url');
+const secret = randomBytes(32); // Clave efímera de esta ejecución, nunca se imprime.
+const b64 = dato => Buffer.from(JSON.stringify(dato)).toString('base64url');
+const header = b64({ alg: 'HS256', typ: 'JWT' }); // Encabezado fijo del laboratorio.
+const firma = dato => createHmac('sha256', secret).update(dato).digest();
+const emitir = claims => {
+  const dato = header + '.' + b64(claims);
+  return dato + '.' + firma(dato).toString('base64url');
+};
+
+function verificar(token, ahora) {
+  // Rechaza entradas grandes, formas no canónicas y algoritmos ajenos al contrato.
+  if (typeof token !== 'string' || token.length > 2048 || !Number.isSafeInteger(ahora)) return null;
+  const partes = token.split('.');
+  if (partes.length !== 3 || partes[0] !== header) return null;
+  if (!partes.every(p => /^[A-Za-z0-9_-]+$/.test(p) &&
+      Buffer.from(p, 'base64url').toString('base64url') === p)) return null;
+  const recibida = Buffer.from(partes[2], 'base64url');
+  const esperada = firma(partes[0] + '.' + partes[1]);
+  if (recibida.length !== esperada.length || !timingSafeEqual(recibida, esperada)) return null;
+  try {
+    const c = JSON.parse(Buffer.from(partes[1], 'base64url').toString('utf8'));
+    if (!c || c.iss !== 'aula' || c.aud !== 'tareas' || typeof c.sub !== 'string' || !c.sub ||
+        !Number.isSafeInteger(c.iat) || !Number.isSafeInteger(c.exp) ||
+        c.iat > ahora || c.exp <= ahora || c.exp - c.iat > 600) return null;
+    return c.sub; // Identidad comprobada; aún falta autorizar el recurso.
+  } catch {
+    return null; // JSON inválido: no se concede identidad.
+  }
 }
 
-export function firmarJWT(payload, secret, ttlSeg = 3600) {
-  const header = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
-  const body = base64url(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + ttlSeg }));
-  const firma = createHmac('sha256', secret).update(`${header}.${body}`).digest('base64url');
-  return `${header}.${body}.${firma}`;
-}
+const claims = { iss: 'aula', aud: 'tareas', sub: 'ana', iat: 100, exp: 160 };
+test('firma y claims válidos', () => assert.equal(verificar(emitir(claims), 101), 'ana'));
+test('firma alterada', () => {
+  const [h, p, s] = emitir(claims).split('.');
+  const alterada = (s[0] === 'A' ? 'B' : 'A') + s.slice(1);
+  assert.equal(verificar([h, p, alterada].join('.'), 101), null);
+});
+test('expiración exacta, futura emisión y ausencia de exp', () => {
+  assert.equal(verificar(emitir(claims), 160), null);
+  assert.equal(verificar(emitir({ ...claims, iat: 102 }), 101), null);
+  assert.equal(verificar(emitir({ ...claims, exp: undefined }), 101), null);
+});
+test('contexto distinto y vigencia excesiva', () => {
+  for (const cambio of [{ iss: 'otro' }, { aud: 'otra' }, { sub: '' }, { exp: 701 }]) {
+    assert.equal(verificar(emitir({ ...claims, ...cambio }), 101), null);
+  }
+});
+test('formato y algoritmo no admitidos', () => {
+  const [, p, s] = emitir(claims).split('.');
+  for (const token of [null, 'a.b', header + '.' + p + '.AA',
+    b64({ alg: 'none', typ: 'JWT' }) + '.' + p + '.' + s]) {
+    assert.equal(verificar(token, 101), null);
+  }
+});
 ```
 
-**Límite del ejemplo:** firmar no equivale a verificar. En producción utiliza una biblioteca mantenida que valide la firma, algoritmos permitidos, expiración, emisor y audiencia según el contrato de la aplicación. Un token válido no sustituye la autorización sobre cada recurso. No despliegues este ejemplo como sistema de autenticación completo.
+**Ejecución:** en una carpeta local guarda el bloque como `jwt.test.mjs` y ejecuta `node --test jwt.test.mjs`. Espera cinco pruebas aprobadas. Predice qué caso falla si la comprobación `c.exp <= ahora` cambia a `c.exp < ahora`; restaura después. El reloj y la clave son ficticios/efímeros; no se emiten credenciales reutilizables.
 
-## 5. Flujo de Protección de Rutas (Middleware)
+**Límite del ejemplo:** firmar no equivale a verificar. Este laboratorio acepta únicamente el encabezado exacto emitido por él mismo; comprueba firma antes de leer claims, emisor, audiencia, sujeto y vigencia con reloj en segundos. No es un verificador general de JWT (no admite otros encabezados equivalentes, algoritmos, rotación ni otras formas JOSE). En producción utiliza una biblioteca mantenida con algoritmos permitidos y reglas específicas de la aplicación según RFC 8725. Un token válido no sustituye autorizar cada recurso. No despliegues este ejemplo como sistema de autenticación completo.
+
+## 5. Flujo de Protección de Rutas
+
+La responsabilidad es independiente del framework: primero verifica la credencial, después la autorización del recurso, y finalmente responde. En HTTP nativo puede ser una función llamada por `createServer`; Express la organiza como middleware en una práctica complementaria. Un 401 debe incluir el desafío de autenticación apropiado (en el laboratorio, `WWW-Authenticate: Bearer`).
 
 ```mermaid
 sequenceDiagram
@@ -92,7 +148,11 @@ sequenceDiagram
         M-->>C: 401 Unauthorized
     else Token válido
         M->>R: Adjuntar req.user y continuar
-        R-->>C: 200 OK + Datos del usuario
+        alt Sin permiso sobre el recurso
+            R-->>C: 403 Forbidden
+        else Con permiso
+            R-->>C: 200 OK + Datos del usuario
+        end
     end
 ```
 
@@ -106,12 +166,12 @@ sequenceDiagram
 | Una sesión vencida sigue autorizando | Se omitió comprobar su vigencia antes de consultar el recurso | Compara la expiración con el reloj actual; prueba el instante exacto del vencimiento. |
 | Se imprime la contraseña, el token o el hash almacenado | Se expone material sensible a los registros | Registra resultado y motivo general sin credenciales ni secretos. |
 
-`HttpOnly` evita que JavaScript lea el valor de la cookie, pero no evita que el navegador envíe la cookie en una solicitud; por eso se evalúan CSRF y XSS por separado. Valida tipos y límites de los datos antes de derivar claves. En producción se requiere además limitar intentos, proteger el transporte y gestionar sesiones y secretos; este módulo no implementa un sistema de acceso completo.
+`HttpOnly` evita que JavaScript lea el valor de la cookie, pero no evita que el navegador envíe la cookie en una solicitud; por eso se evalúan CSRF y XSS por separado. `Secure` limita el envío a HTTPS (los navegadores contemplan excepciones locales); `SameSite` reduce CSRF, pero no reemplaza controles de cambio de estado. Valida tipos y límites de los datos antes de derivar claves. En producción se requiere además limitar intentos, proteger el transporte y gestionar sesiones y secretos; este módulo no implementa un sistema de acceso completo.
 
 ## 7. Checklist de Seguridad Auth
 
 - [ ] Contraseñas hasheadas con `scrypt` / `argon2` / `bcrypt` y sal única.
-- [ ] Tokens con expiración corta (`15m`–`1h`) y `JWT_SECRET` largo en variable de entorno.
+- [ ] Tokens con vigencia ajustada al riesgo y clave HMAC aleatoria de suficiente entropía, custodiada fuera del repositorio; plan de rotación y revocación.
 - [ ] Cookies de sesión con `HttpOnly; Secure; SameSite=Lax`.
 - [ ] Devolver siempre `401` si falta autenticación y `403` si falta permiso/rol.
 
@@ -177,18 +237,29 @@ test('rechaza contraseña equivocada y formato inválido', async () => {
   const guardado = await hashPassword('secreto-ficticio'); // Prepara un hash válido.
   assert.equal(await verifyPassword('otra', guardado), false); // La clave derivada no coincide.
   assert.equal(await verifyPassword('otra', 'formato-invalido'), false); // No compara buffers inválidos.
+  for (const entrada of [null, 42, '', 'a'.repeat(1025)]) {
+    assert.equal(await verifyPassword(entrada, guardado), false); // No deriva tipos inválidos.
+    await assert.rejects(hashPassword(entrada), TypeError); // Tampoco crea hashes inválidos.
+  }
 });
 
 function estado(sesion, tarea, ahora) {
-  if (!sesion || sesion.expira <= ahora) return 401; // Sin identidad vigente no se consulta el permiso.
+  // Rechaza también expiración ausente, no numérica o identidad vacía.
+  if (!sesion || typeof sesion.usuario !== 'string' || !sesion.usuario ||
+      !Number.isSafeInteger(sesion.expira) || !Number.isSafeInteger(ahora) ||
+      sesion.expira <= ahora) return 401;
   if (sesion.usuario !== tarea.propietario) return 403; // Identidad válida sin propiedad.
-  return 200; // La identidad vigente es propietaria.
+  return 200; // Identidad vigente y propietaria.
 }
 
 test('identidad ausente y expiración exacta', () => {
   const tarea = { propietario: 'ana' }; // Recurso ficticio compartido por los casos.
   assert.equal(estado(null, tarea, 100), 401); // Sesión inexistente.
   assert.equal(estado({usuario: 'ana', expira: 100}, tarea, 100), 401); // En el instante final ya venció.
+  for (const sesion of [{usuario: 'ana'}, {usuario: 'ana', expira: NaN},
+      {usuario: 'ana', expira: '101'}, {usuario: '', expira: 101}]) {
+    assert.equal(estado(sesion, tarea, 100), 401); // No concede identidad por coerción.
+  }
 });
 
 test('identidad ajena frente al titular', () => {
@@ -202,6 +273,75 @@ test('identidad ajena frente al titular', () => {
 4. Cambia temporalmente `expira <= ahora` por `expira < ahora`. Predice qué prueba falla y por qué. Ejecuta, observa la diferencia y restaura la condición. Vuelve a ejecutar hasta obtener cuatro aciertos.
 5. Explica por qué recibir `usuario: 'ana'` en un cuerpo JSON no crea una sesión autenticada. La función presupone que el servidor ya verificó la credencial y comparó los permisos del recurso.
 
+## Laboratorio de integración HTTP nativo — Proteger una ruta real
+
+Completa M14 y M15 antes de este laboratorio. Abre Git Bash en una carpeta local vacía. Copia el siguiente archivo como `ruta-privada.test.mjs` y ejecuta `node --test ruta-privada.test.mjs`. La prueba abre y cierra un servidor local en un puerto asignado por el sistema; no requiere red externa, Express ni paquetes npm. Usa un identificador opaco emitido dentro de la prueba (no JWT, login ni cookie real).
+
+```js
+// HTTP real en loopback, sin login, Express, bases ni credenciales externas.
+import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { once } from 'node:events';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('ruta privada: ausencia, permiso, expiración y revocación', async t => {
+  let ahora = 100; // Reloj ficticio, en segundos.
+  const sesiones = new Map(); // El estado dura solo esta prueba.
+  const emitir = usuario => {
+    const token = randomBytes(32).toString('base64url'); // Identificador opaco.
+    sesiones.set(token, { usuario, expira: 101 });
+    return token;
+  };
+  const ana = emitir('ana');
+  const luis = emitir('luis');
+  const tarea = { propietario: 'ana', titulo: 'Práctica' };
+  const servidor = createServer((req, res) => {
+    let estado = 404, cuerpo = { error: 'Ruta no encontrada' };
+    const headers = { 'Content-Type': 'application/json; charset=utf-8' };
+    if (req.method === 'GET' && req.url === '/tarea') {
+      const token = /^Bearer ([A-Za-z0-9_-]{43})$/i.exec(req.headers.authorization || '')?.[1];
+      const sesion = sesiones.get(token);
+      if (!sesion || !Number.isSafeInteger(sesion.expira) || sesion.expira <= ahora) {
+        estado = 401; cuerpo = { error: 'Credencial inválida' };
+        headers['WWW-Authenticate'] = 'Bearer'; // Desafío HTTP al faltar autenticación.
+      } else if (sesion.usuario !== tarea.propietario) {
+        estado = 403; cuerpo = { error: 'Sin permiso' }; // No expone el recurso.
+      } else {
+        estado = 200; cuerpo = tarea; // Identidad vigente y titular.
+      }
+    }
+    res.writeHead(estado, headers);
+    res.end(JSON.stringify(cuerpo));
+  });
+  servidor.listen(0, '127.0.0.1'); // Puerto temporal y solo local.
+  t.after(() => new Promise((resolve, reject) => {
+    servidor.close(error => error ? reject(error) : resolve());
+  }));
+  await once(servidor, 'listening');
+  const url = 'http://127.0.0.1:' + servidor.address().port + '/tarea';
+  async function consulta(token, esperado, cuerpo) {
+    const headers = token ? { Authorization: 'Bearer ' + token } : {};
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(5000) });
+    assert.equal(res.status, esperado);
+    assert.equal(res.headers.get('www-authenticate'), esperado === 401 ? 'Bearer' : null);
+    assert.deepEqual(await res.json(), cuerpo);
+  }
+  await consulta(null, 401, { error: 'Credencial inválida' });
+  await consulta(luis, 403, { error: 'Sin permiso' });
+  await consulta(ana, 200, tarea);
+  ahora = 101;
+  await consulta(ana, 401, { error: 'Credencial inválida' });
+  ahora = 100;
+  sesiones.delete(ana); // Simula cierre de sesión en servidor.
+  await consulta(ana, 401, { error: 'Credencial inválida' });
+});
+```
+
+**Salida esperada:** una prueba aprobada con cinco solicitudes: 401 sin credencial, 403 para otro usuario, 200 para el titular, 401 al vencer y 401 al retirar sesión. Comprueba también el desafío HTTP y la ausencia del recurso en respuestas rechazadas.
+
+**Reto semiguiado:** antes de ver la solución, predice qué ocurre si se elimina `sesiones.delete(ana)`. Ejecuta en una copia y restaura. Pista 1: el reloj ficticio vuelve a 100 antes de revocar. Pista 2: el identificador opaco solo identifica si sigue en el servidor. Solución: la última petición daría 200 en lugar de 401; la aserción fallaría. Reto autónomo: incorpora otra tarea y prueba que una sesión válida no accede a recursos ajenos. No aceptes el propietario enviado por el cliente.
+
 ## Transferencia, evaluación y hoja de referencia nativa
 
 **Ejercicios progresivos:** (1) identifica qué corresponde a AuthN y qué a AuthZ en una consulta autenticada; (2) predice si un JWT legible pero con firma inválida debe autorizar; (3) añade una prueba para la misma identidad que solicita dos tareas con propietarios distintos. Para el reto autónomo, describe cómo se invalidaría una sesión cerrada y qué cambiaría para credenciales firmadas con expiración.
@@ -210,7 +350,7 @@ test('identidad ajena frente al titular', () => {
 
 **Solucionario separado:** (1) verificar la sesión es AuthN y comprobar propiedad es AuthZ; (2) no debe aceptarse: sin verificación válida se responde 401; (3) espera 200 cuando es propietaria y 403 para la otra tarea. Una sesión de servidor se puede retirar de su almacén; un JWT emitido necesita expirar o un mecanismo explícito de revocación adicional.
 
-**Criterios de evaluación:** presenta la salida de las cuatro pruebas, el fallo de la mutación y su restauración; explica los tres estados HTTP y el límite de la simulación; identifica al menos dos errores de protección de credenciales y su corrección. No se evalúa aquí la instalación ni el despliegue de frameworks o motores de base de datos.
+**Criterios de evaluación:** presenta la salida de las cuatro pruebas de identidad, cinco de JWS y una de integración HTTP, el fallo de las mutaciones y su restauración; explica los tres estados HTTP y el límite de la simulación; identifica al menos dos errores de protección de credenciales y su corrección. No se evalúa aquí la instalación ni el despliegue de frameworks o motores de base de datos.
 
 | Referencia | Uso |
 | --- | --- |
@@ -254,6 +394,8 @@ npm run comprobar -- mongo
 
 ### Práctica 2. Autorizar una operación
 
+Contrasta primero el laboratorio HTTP nativo con el middleware de `permisos.ts`: Express ofrece `req`, `res.status(...).json(...)` y `next()` como abstracciones del flujo HTTP. Si falla la verificación, el middleware termina la respuesta 401; solo una identidad verificada se adjunta a la solicitud y permite continuar. La autorización de propiedad/rol corresponde a una decisión posterior. No es necesario instalar Express para entender ni verificar el flujo nativo.
+
 La demostración modela un único comercio. Para una aplicación con varias cuentas habría que restringir las consultas por propietario. Con npm test, abre permisos.test.ts y compara cuatro solicitudes. Falta de credencial o credencial vencida da 401, otro sujeto válido da 403, el titular crea con 201 y consulta con 200. La identidad de prueba se emite en el propio proceso y no se imprime.
 
 Para levantar el servidor local conectado a una base ya preparada, usa el motor elegido y una clave efímera. Deja la terminal abierta y detén con Ctrl+C. Desde otra terminal, una consulta sin autorización a /pedidos/demo debe dar 401. El ejemplo de uso sin cuentas corresponde únicamente al modo de memoria sin CLAVE_AULA.
@@ -296,3 +438,6 @@ Estas fuentes complementan el material local; no se requiere conexión para leer
 
 - [Especificación JWT (RFC 7519)](https://www.rfc-editor.org/rfc/rfc7519)
 - [API Crypto: operaciones criptográficas](https://nodejs.org/docs/latest-v24.x/api/crypto.html)
+- [RFC 8725: buenas prácticas de JWT](https://www.rfc-editor.org/rfc/rfc8725.html)
+- [RFC 9110: semántica HTTP](https://www.rfc-editor.org/rfc/rfc9110.html)
+- [MDN: Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)

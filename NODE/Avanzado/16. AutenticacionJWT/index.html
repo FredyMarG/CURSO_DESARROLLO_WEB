@@ -31,7 +31,7 @@
         </div>
         <div class="nav-progress-container">
             <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
-            <div class="progress-label" id="slideIndicator">1 / 11</div>
+            <div class="progress-label" id="slideIndicator">1 / 12</div>
         </div>
         <div class="nav-actions"><a class="nav-btn" href="../../index.html">Curso</a><span data-academy-slide-actions></span></div></header>
 
@@ -46,9 +46,9 @@
                 <p class="hero-subtitle">Protege tus APIs backend de principio a fin: hashea contraseñas con scrypt, compara Sesiones con cookies HttpOnly frente a JWT y crea middlewares de autorización.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">🔐</div><h3>1. AuthN vs AuthZ</h3><p>Diferencia entre verificar identidad (401) y permisos (403).</p></div>
-                    <div class="hero-card" data-jump="4"><div class="hero-card-icon">🧂</div><h3>2. scrypt y Sal</h3><p>Almacenamiento seguro de contraseñas con timingSafeEqual.</p></div>
+                    <div class="hero-card" data-jump="3"><div class="hero-card-icon">🧂</div><h3>2. scrypt y Sal</h3><p>Almacenamiento seguro de contraseñas con timingSafeEqual.</p></div>
                     <div class="hero-card" data-jump="6"><div class="hero-card-icon">🪪</div><h3>3. Sesiones vs JWT</h3><p>Cookies HttpOnly frente a tokens stateless Bearer.</p></div>
-                    <div class="hero-card" data-jump="11"><div class="hero-card-icon">🧪</div><h3>4. Quiz y Lab</h3><p>Inspecciona un JWT y valida rutas protegidas.</p></div>
+                    <div class="hero-card" data-jump="11"><div class="hero-card-icon">🧪</div><h3>4. Quiz y Lab</h3><p>Inspecciona un JWT ficticio y prueba rutas protegidas con HTTP nativo.</p></div>
                 </div>
             </div>
         </section>
@@ -74,11 +74,34 @@
             <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Nunca guardes contraseñas en texto plano ni con <code>SHA-256</code> simple. Usa <code>scrypt</code> con una sal aleatoria por usuario:</p>
         <pre class="code-block"><code>import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-const scryptAsync = promisify(scrypt);
 
-const salt = randomBytes(16).toString('hex');
-const hash = (await scryptAsync(password, salt, 64)).toString('hex');
-// Guarda `${salt}:${hash}` en la base de datos</code></pre></div>
+const scryptAsync = promisify(scrypt); // Permite esperar la derivación sin bloquear el hilo JS.
+// Límite de entrada del laboratorio, no una política universal de contraseñas.
+const entradaValida = p =&gt; typeof p === 'string' &amp;&amp; p.length &gt; 0 &amp;&amp; Buffer.byteLength(p) &lt;= 1024;
+
+export async function hashPassword(password) {
+  if (!entradaValida(password)) throw new TypeError('Contraseña de práctica inválida');
+  const salt = randomBytes(16).toString('hex'); // Sal aleatoria; no es secreta.
+  const derived = await scryptAsync(password, salt, 64); // Usa la sal hex como texto.
+  return `${salt}:${derived.toString('hex')}`; // Formato de este ejemplo, no imprimir.
+}
+
+export async function verifyPassword(password, storedHash) {
+  if (!entradaValida(password) || typeof storedHash !== 'string') return false;
+  const parts = storedHash.split(':'); // Valida formato antes de derivar.
+  if (parts.length !== 2) return false;
+  const [salt, keyHex] = parts;
+  if (!/^[a-f0-9]{32}$/i.test(salt) || !/^[a-f0-9]{128}$/i.test(keyHex)) return false;
+  const keyBuf = Buffer.from(keyHex, 'hex'); // 64 bytes.
+  const derived = await scryptAsync(password, salt, 64); // Misma sal y longitud.
+  return timingSafeEqual(keyBuf, derived); // Compara buffers del mismo tamaño.
+}
+
+// Comprobación local, no imprime datos sensibles.
+const guardado = await hashPassword('secreto-ficticio');
+console.log(await verifyPassword('secreto-ficticio', guardado));
+console.log(await verifyPassword('otra', guardado));</code></pre>
+                <p>Guarda como <code>credenciales-demo.mjs</code> y ejecuta <code>node credenciales-demo.mjs</code> en Git Bash. Espera <code>true</code> y <code>false</code>. En la guía, guarda solo las funciones como <code>credenciales.mjs</code> para las cuatro pruebas de identidad.</p></div>
         </section>
 
         <!-- SLIDE 4 -->
@@ -88,10 +111,10 @@ const hash = (await scryptAsync(password, salt, 64)).toString('hex');
                 <h2 class="slide-title">Sesiones con Cookies HttpOnly vs JWT</h2>
             </div>
             <div class="glass-card"><table class="compare-table"><thead><tr><th>Criterio</th><th>Sesiones + Cookie HttpOnly</th><th>JWT (Bearer Token)</th></tr></thead><tbody>
-        <tr><td>Dónde vive el estado</td><td>En el servidor (BD / Redis)</td><td>En el propio token firmado (stateless)</td></tr>
+        <tr><td>Dónde vive el estado</td><td>En el servidor (BD / Redis)</td><td>Claims en el token firmado; el servidor aún valida permisos</td></tr>
         <tr><td>Revocación inmediata</td><td>Sí (borras la sesión en servidor)</td><td>Difícil hasta que expire (usa TTL corto)</td></tr>
-        <tr><td>Acceso desde JS navegador</td><td>Bloqueado si lleva <code>HttpOnly</code></td><td>Si va en memoria/header, cuidado con XSS</td></tr>
-        </tbody></table></div>
+        <tr><td>Acceso desde JS navegador</td><td>Bloqueado si lleva <code>HttpOnly</code></td><td>Depende del almacenamiento; Bearer es un esquema HTTP, no un almacén</td></tr>
+        </tbody></table><p>Sesión opaca y JWT describen la credencial; cookie y cabecera describen el transporte. Un JWT también puede transportarse en cookie. Elige según revocación, riesgo XSS/CSRF y contexto.</p></div>
         </section>
 
         <!-- SLIDE 5 -->
@@ -100,7 +123,7 @@ const hash = (await scryptAsync(password, salt, 64)).toString('hex');
                 <span class="slide-kicker">DIAPOSITIVA 5 · JSON WEB TOKEN</span>
                 <h2 class="slide-title">Anatomía de un JWT (Header.Payload.Signature)</h2>
             </div>
-            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Un JWT tiene 3 partes en Base64URL separadas por puntos. <strong>¡Ojo! El Payload NO está cifrado</strong>, cualquiera puede decodificarlo: solo la firma garantiza que no fue alterado.</p>
+            <div class="glass-card"><p class="academy-leading-165 academy-mb-10">Un JWT firmado en formato JWS compacto tiene 3 partes separadas por puntos. <strong>El payload no está cifrado</strong>: puede leerse. La firma debe verificarse con la clave y algoritmo esperados; los claims y permisos se validan aparte.</p>
         <pre class="code-block"><code>// Header.Payload.Signature
 // Payload típico:
 { "sub": "usr_42", "rol": "admin", "iat": 1730000000, "exp": 1730003600 }</code></pre></div>
@@ -112,11 +135,67 @@ const hash = (await scryptAsync(password, salt, 64)).toString('hex');
                 <span class="slide-kicker">DIAPOSITIVA 6 · INTEGRIDAD CRIPTOGRÁFICA</span>
                 <h2 class="slide-title">Firmar y Verificar Tokens con HMAC</h2>
             </div>
-            <div class="glass-card"><pre class="code-block"><code>import { createHmac } from 'node:crypto';
-const firma = createHmac('sha256', process.env.JWT_SECRET)
-  .update(`${header}.${payload}`)
-  .digest('base64url');</code></pre>
-        <p class="academy-mt-10">Compara siempre la firma usando <code>timingSafeEqual()</code> y valida que <code>exp</code> no haya expirado.</p></div>
+            <div class="glass-card"><pre class="code-block"><code>// Demostración de un único contrato JWS HS256; no es un verificador JWT general.
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const secret = randomBytes(32); // Clave efímera de esta ejecución, nunca se imprime.
+const b64 = dato =&gt; Buffer.from(JSON.stringify(dato)).toString('base64url');
+const header = b64({ alg: 'HS256', typ: 'JWT' }); // Encabezado fijo del laboratorio.
+const firma = dato =&gt; createHmac('sha256', secret).update(dato).digest();
+const emitir = claims =&gt; {
+  const dato = header + '.' + b64(claims);
+  return dato + '.' + firma(dato).toString('base64url');
+};
+
+function verificar(token, ahora) {
+  // Rechaza entradas grandes, formas no canónicas y algoritmos ajenos al contrato.
+  if (typeof token !== 'string' || token.length &gt; 2048 || !Number.isSafeInteger(ahora)) return null;
+  const partes = token.split('.');
+  if (partes.length !== 3 || partes[0] !== header) return null;
+  if (!partes.every(p =&gt; /^[A-Za-z0-9_-]+$/.test(p) &amp;&amp;
+      Buffer.from(p, 'base64url').toString('base64url') === p)) return null;
+  const recibida = Buffer.from(partes[2], 'base64url');
+  const esperada = firma(partes[0] + '.' + partes[1]);
+  if (recibida.length !== esperada.length || !timingSafeEqual(recibida, esperada)) return null;
+  try {
+    const c = JSON.parse(Buffer.from(partes[1], 'base64url').toString('utf8'));
+    if (!c || c.iss !== 'aula' || c.aud !== 'tareas' || typeof c.sub !== 'string' || !c.sub ||
+        !Number.isSafeInteger(c.iat) || !Number.isSafeInteger(c.exp) ||
+        c.iat &gt; ahora || c.exp &lt;= ahora || c.exp - c.iat &gt; 600) return null;
+    return c.sub; // Identidad comprobada; aún falta autorizar el recurso.
+  } catch {
+    return null; // JSON inválido: no se concede identidad.
+  }
+}
+
+const claims = { iss: 'aula', aud: 'tareas', sub: 'ana', iat: 100, exp: 160 };
+test('firma y claims válidos', () =&gt; assert.equal(verificar(emitir(claims), 101), 'ana'));
+test('firma alterada', () =&gt; {
+  const [h, p, s] = emitir(claims).split('.');
+  const alterada = (s[0] === 'A' ? 'B' : 'A') + s.slice(1);
+  assert.equal(verificar([h, p, alterada].join('.'), 101), null);
+});
+test('expiración exacta, futura emisión y ausencia de exp', () =&gt; {
+  assert.equal(verificar(emitir(claims), 160), null);
+  assert.equal(verificar(emitir({ ...claims, iat: 102 }), 101), null);
+  assert.equal(verificar(emitir({ ...claims, exp: undefined }), 101), null);
+});
+test('contexto distinto y vigencia excesiva', () =&gt; {
+  for (const cambio of [{ iss: 'otro' }, { aud: 'otra' }, { sub: '' }, { exp: 701 }]) {
+    assert.equal(verificar(emitir({ ...claims, ...cambio }), 101), null);
+  }
+});
+test('formato y algoritmo no admitidos', () =&gt; {
+  const [, p, s] = emitir(claims).split('.');
+  for (const token of [null, 'a.b', header + '.' + p + '.AA',
+    b64({ alg: 'none', typ: 'JWT' }) + '.' + p + '.' + s]) {
+    assert.equal(verificar(token, 101), null);
+  }
+});</code></pre>
+                <p>Guarda como <code>jwt.test.mjs</code> y ejecuta <code>node --test jwt.test.mjs</code>. Espera cinco pruebas aprobadas. Solo demuestra el contrato fijo de esta práctica; no es un verificador general ni un sistema de acceso para producción.</p>
+        <p class="academy-mt-10">Verifica algoritmo, firma con <code>timingSafeEqual()</code> sobre buffers del mismo tamaño, emisor, audiencia, identidad y vigencia. En producción usa una biblioteca mantenida; nunca confíes solo en decodificar.</p></div>
         </section>
 
         <!-- SLIDE 7 -->
@@ -125,13 +204,20 @@ const firma = createHmac('sha256', process.env.JWT_SECRET)
                 <span class="slide-kicker">DIAPOSITIVA 7 · CONTROL DE ACCESO</span>
                 <h2 class="slide-title">Middleware de Protección de Rutas</h2>
             </div>
-            <div class="glass-card"><pre class="code-block"><code>function requerirAuth(req, res, next) {
-  const auth = req.headers.authorization || '';
-  if (!auth.startsWith('Bearer ')) return res.status(401).json({ error: 'Token faltante' });
-  const token = auth.slice(7);
-  req.user = verificarToken(token); // lanza error si es inválido o expiró
-  next();
-}</code></pre></div>
+            <div class="glass-card"><pre class="code-block"><code>function estado(sesion, tarea, ahora) {
+  // Rechaza también expiración ausente, no numérica o identidad vacía.
+  if (!sesion || typeof sesion.usuario !== 'string' || !sesion.usuario ||
+      !Number.isSafeInteger(sesion.expira) || !Number.isSafeInteger(ahora) ||
+      sesion.expira &lt;= ahora) return 401;
+  if (sesion.usuario !== tarea.propietario) return 403; // Identidad válida sin propiedad.
+  return 200; // Identidad vigente y propietaria.
+}
+const tarea = { propietario: 'ana' };
+console.log(estado(null, tarea, 100));
+console.log(estado({ usuario: 'luis', expira: 101 }, tarea, 100));
+console.log(estado({ usuario: 'ana', expira: 101 }, tarea, 100));
+console.log(estado({ usuario: 'ana' }, tarea, 100));</code></pre>
+                <p>Guarda como <code>permisos.mjs</code> y ejecuta <code>node permisos.mjs</code>. Espera 401, 403, 200, 401. La sesión debe venir del servidor, no del cuerpo enviado por el cliente. El servidor HTTP de la diapositiva 12 aplica estas decisiones en una ruta real. Express organiza el mismo flujo como middleware: la credencial inválida responde 401 y termina; al verificar identidad se adjunta al objeto de solicitud y se continúa con <code>next()</code>, antes de comprobar el permiso. Es práctica complementaria posterior.</p></div>
         </section>
 
         <!-- SLIDE 8 -->
@@ -142,8 +228,8 @@ const firma = createHmac('sha256', process.env.JWT_SECRET)
             </div>
             <div class="glass-card"><ul class="styled-list">
         <li><code>HttpOnly</code>: impide que <code>document.cookie</code> lea la cookie (mitiga robo por XSS).</li>
-        <li><code>Secure</code>: solo se envía por HTTPS.</li>
-        <li><code>SameSite=Lax</code> o <code>Strict</code>: protege contra ataques CSRF desde otros sitios.</li>
+        <li><code>Secure</code>: restringe el envío a HTTPS, con excepciones locales del navegador.</li>
+        <li><code>SameSite=Lax</code> o <code>Strict</code>: reduce solicitudes entre sitios y el riesgo CSRF; no sustituye controles de cambio de estado.</li>
         </ul></div>
         </section>
 
@@ -178,7 +264,7 @@ const firma = createHmac('sha256', process.env.JWT_SECRET)
                     <div class="quiz-feedback"></div>
                 </div>
                 <div class="quiz-question" data-answer="b" data-ok="Exacto: un JWT firmado (JWS) garantiza integridad, no confidencialidad del payload." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
-                    <div class="quiz-q-title">2. ¿El Payload de un JWT está cifrado por defecto?</div>
+                    <div class="quiz-q-title">2. ¿El payload de un JWT firmado (JWS compacto) está cifrado?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">Sí, nadie puede leerlo</button>
                         <button class="quiz-option" data-opt="b">No, solo está codificado en Base64URL y es legible públicamente</button>
@@ -186,7 +272,7 @@ const firma = createHmac('sha256', process.env.JWT_SECRET)
                     </div>
                     <div class="quiz-feedback"></div>
                 </div>
-                <div class="quiz-question" data-answer="a" data-ok="Correcto: HttpOnly oculta la cookie a JavaScript para proteger sesiones frente a XSS." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
+                <div class="quiz-question" data-answer="a" data-ok="Correcto: HttpOnly impide leer la cookie con document.cookie; no evita que XSS realice peticiones autenticadas." data-err="Revisa las diapositivas anteriores e inténtalo de nuevo.">
                     <div class="quiz-q-title">3. ¿Qué atributo de cookie impide que JavaScript del navegador la lea con document.cookie?</div>
                     <div class="quiz-options">
                         <button class="quiz-option" data-opt="a">HttpOnly</button>
@@ -204,30 +290,110 @@ const firma = createHmac('sha256', process.env.JWT_SECRET)
                 <span class="slide-kicker">DIAPOSITIVA 11 · PRÁCTICA INMEDIATA</span>
                 <h2 class="slide-title">🧪 Laboratorio en Vivo: Autenticación y JWT</h2>
             </div>
+            <p>Simulación de navegador: decodificar Base64URL no verifica la firma. Cambia el nombre a texto con acentos o caracteres de otros alfabetos y comprueba que sigue siendo legible. No pegues tokens reales.</p>
             <div class="lab-panel">
                 <div class="lab-presets">
-                    <button class="preset-btn active" data-code="&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt;
+                    <button class="preset-btn active" data-code="&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  // Decodifica la parte Payload de un JWT de ejemplo (Base64URL)
-  const payloadObj = { sub: 'usr_101', rol: 'estudiante', exp: 1893456000 };
-  const b64url = btoa(JSON.stringify(payloadObj)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-  const fakeJwt = `eyJhbGciOiJIUzI1NiJ9.${b64url}.firma_hmac`;
-  const decoded = JSON.parse(atob(fakeJwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-  document.getElementById('out').innerHTML = '&lt;b&gt;JWT:&lt;/b&gt; ' + fakeJwt + '&lt;br&gt;&lt;b&gt;Payload legible:&lt;/b&gt; ' + JSON.stringify(decoded);
+  // Solo inspección de un JWS ficticio, sin firma válida ni autenticación.
+  const payloadObj = { sub: &#x27;usr_101&#x27;, rol: &#x27;estudiante&#x27;, nombre: &#x27;Ana Gómez&#x27;, exp: 1893456000 };
+  const bytes = new TextEncoder().encode(JSON.stringify(payloadObj)); // JSON UTF-8.
+  const b64url = btoa(Array.from(bytes, b =&gt; String.fromCharCode(b)).join(&#x27;&#x27;))
+    .replace(/=/g, &#x27;&#x27;).replace(/\+/g, &#x27;-&#x27;).replace(/\//g, &#x27;_&#x27;);
+  const fakeJwt = `eyJhbGciOiJIUzI1NiJ9.${b64url}.firma_ficticia`;
+  const parte = fakeJwt.split(&#x27;.&#x27;)[1].replace(/-/g, &#x27;+&#x27;).replace(/_/g, &#x27;/&#x27;);
+  const binario = atob(parte.padEnd(Math.ceil(parte.length / 4) * 4, &#x27;=&#x27;));
+  const decoded = JSON.parse(new TextDecoder(&#x27;utf-8&#x27;, { fatal: true })
+    .decode(Uint8Array.from(binario, c =&gt; c.charCodeAt(0))));
+  const out = document.getElementById(&#x27;out&#x27;);
+  out.textContent = &#x27;Payload legible (NO verificado): &#x27; + JSON.stringify(decoded);
 &lt;/script&gt;">Ejemplo Práctico</button>
                 </div>
                 <div class="lab-split">
-                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id='out' style='font-family:monospace;padding:14px;line-height:1.6'&gt;&lt;/div&gt;
+                    <textarea id="labEditor" aria-label="Editor de código del laboratorio" class="lab-editor" spellcheck="false">&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
-  // Decodifica la parte Payload de un JWT de ejemplo (Base64URL)
-  const payloadObj = { sub: 'usr_101', rol: 'estudiante', exp: 1893456000 };
-  const b64url = btoa(JSON.stringify(payloadObj)).replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
-  const fakeJwt = `eyJhbGciOiJIUzI1NiJ9.${b64url}.firma_hmac`;
-  const decoded = JSON.parse(atob(fakeJwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-  document.getElementById('out').innerHTML = '&lt;b&gt;JWT:&lt;/b&gt; ' + fakeJwt + '&lt;br&gt;&lt;b&gt;Payload legible:&lt;/b&gt; ' + JSON.stringify(decoded);
+  // Solo inspección de un JWS ficticio, sin firma válida ni autenticación.
+  const payloadObj = { sub: &#x27;usr_101&#x27;, rol: &#x27;estudiante&#x27;, nombre: &#x27;Ana Gómez&#x27;, exp: 1893456000 };
+  const bytes = new TextEncoder().encode(JSON.stringify(payloadObj)); // JSON UTF-8.
+  const b64url = btoa(Array.from(bytes, b =&gt; String.fromCharCode(b)).join(&#x27;&#x27;))
+    .replace(/=/g, &#x27;&#x27;).replace(/\+/g, &#x27;-&#x27;).replace(/\//g, &#x27;_&#x27;);
+  const fakeJwt = `eyJhbGciOiJIUzI1NiJ9.${b64url}.firma_ficticia`;
+  const parte = fakeJwt.split(&#x27;.&#x27;)[1].replace(/-/g, &#x27;+&#x27;).replace(/_/g, &#x27;/&#x27;);
+  const binario = atob(parte.padEnd(Math.ceil(parte.length / 4) * 4, &#x27;=&#x27;));
+  const decoded = JSON.parse(new TextDecoder(&#x27;utf-8&#x27;, { fatal: true })
+    .decode(Uint8Array.from(binario, c =&gt; c.charCodeAt(0))));
+  const out = document.getElementById(&#x27;out&#x27;);
+  out.textContent = &#x27;Payload legible (NO verificado): &#x27; + JSON.stringify(decoded);
 &lt;/script&gt;</textarea>
                     <iframe id="labPreview" class="lab-preview" title="Vista previa" sandbox="allow-scripts"></iframe>
                 </div>
+            </div>
+        </section>
+        <!-- SLIDE 12: HTTP NATIVO -->
+        <section class="slide" data-slide="12" data-title="Ruta privada HTTP nativa">
+            <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 12 · INTEGRACIÓN NATIVA</span>
+                <h2 class="slide-title">Verificar acceso en una API local</h2></div>
+            <div class="glass-card">
+                <p>Prerrequisitos: M14 HTTP y M15 pruebas. Guarda en una carpeta de práctica como <code>ruta-privada.test.mjs</code> y ejecuta <code>node --test ruta-privada.test.mjs</code>. El servidor escucha solo en loopback y usa sesiones ficticias, no JWT ni cuentas reales.</p>
+                <pre class="code-block"><code>// HTTP real en loopback, sin login, Express, bases ni credenciales externas.
+import { createServer } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { once } from 'node:events';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('ruta privada: ausencia, permiso, expiración y revocación', async t =&gt; {
+  let ahora = 100; // Reloj ficticio, en segundos.
+  const sesiones = new Map(); // El estado dura solo esta prueba.
+  const emitir = usuario =&gt; {
+    const token = randomBytes(32).toString('base64url'); // Identificador opaco.
+    sesiones.set(token, { usuario, expira: 101 });
+    return token;
+  };
+  const ana = emitir('ana');
+  const luis = emitir('luis');
+  const tarea = { propietario: 'ana', titulo: 'Práctica' };
+  const servidor = createServer((req, res) =&gt; {
+    let estado = 404, cuerpo = { error: 'Ruta no encontrada' };
+    const headers = { 'Content-Type': 'application/json; charset=utf-8' };
+    if (req.method === 'GET' &amp;&amp; req.url === '/tarea') {
+      const token = /^Bearer ([A-Za-z0-9_-]{43})$/i.exec(req.headers.authorization || '')?.[1];
+      const sesion = sesiones.get(token);
+      if (!sesion || !Number.isSafeInteger(sesion.expira) || sesion.expira &lt;= ahora) {
+        estado = 401; cuerpo = { error: 'Credencial inválida' };
+        headers['WWW-Authenticate'] = 'Bearer'; // Desafío HTTP al faltar autenticación.
+      } else if (sesion.usuario !== tarea.propietario) {
+        estado = 403; cuerpo = { error: 'Sin permiso' }; // No expone el recurso.
+      } else {
+        estado = 200; cuerpo = tarea; // Identidad vigente y titular.
+      }
+    }
+    res.writeHead(estado, headers);
+    res.end(JSON.stringify(cuerpo));
+  });
+  servidor.listen(0, '127.0.0.1'); // Puerto temporal y solo local.
+  t.after(() =&gt; new Promise((resolve, reject) =&gt; {
+    servidor.close(error =&gt; error ? reject(error) : resolve());
+  }));
+  await once(servidor, 'listening');
+  const url = 'http://127.0.0.1:' + servidor.address().port + '/tarea';
+  async function consulta(token, esperado, cuerpo) {
+    const headers = token ? { Authorization: 'Bearer ' + token } : {};
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(5000) });
+    assert.equal(res.status, esperado);
+    assert.equal(res.headers.get('www-authenticate'), esperado === 401 ? 'Bearer' : null);
+    assert.deepEqual(await res.json(), cuerpo);
+  }
+  await consulta(null, 401, { error: 'Credencial inválida' });
+  await consulta(luis, 403, { error: 'Sin permiso' });
+  await consulta(ana, 200, tarea);
+  ahora = 101;
+  await consulta(ana, 401, { error: 'Credencial inválida' });
+  ahora = 100;
+  sesiones.delete(ana); // Simula cierre de sesión en servidor.
+  await consulta(ana, 401, { error: 'Credencial inválida' });
+});</code></pre>
+                <p>Espera una prueba con cinco solicitudes: 401, 403, 200, 401 por vencimiento y 401 por revocación. Predice qué pasa al omitir <code>sesiones.delete(ana)</code>, comprueba la diferencia y restaura. Solo después, si eliges ampliar, consulta la integración complementaria de la guía.</p>
             </div>
         </section>
     </main>
