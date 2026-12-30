@@ -808,6 +808,21 @@ test('Node: evaluación nativa y ampliación avanzada no calificable', () => {
     const extension = portal.indexOf('Ampliación opcional · Extensión de pedidos');
     const extensionTest = portal.indexOf('En la extensión de pedidos ejecuta npm ci y npm test');
     assert.ok(nativeHttp >= 0 && nativeHttp < laterAdapter);
+    // La práctica de npm y la solución HTTP del itinerario no deben depender de paquetes externos.
+    const restart = portal.match(/<li><strong>Reinicio y argumentos<\/strong>[\s\S]*?<\/details><\/li>/)?.[0]; // Aísla el ejercicio de npm, no otras ramas de la portada.
+    const http = portal.match(/<li><strong>HTTP nativo y adaptadores<\/strong>[\s\S]*?<\/details><\/li>/)?.[0]; // Aísla el ejercicio de HTTP, incluidas sus ayudas.
+    assert.ok(restart && http, 'Se conservan ambas actividades del itinerario'); // Detecta si se pierde alguno de los dos bloques.
+    const watch = restart.indexOf('npm pkg set &quot;scripts.dev=node --watch app.cjs&quot;'); // Localiza el script sin paquetes externos.
+    const optionalNodemon = restart.indexOf('Variante complementaria opcional con Nodemon'); // Exige la etiqueta de opcionalidad.
+    const installNodemon = restart.indexOf('npm install -D nodemon'); // Localiza la orden que sí instala un paquete.
+    assert.ok(watch >= 0 && watch < optionalNodemon && optionalNodemon < installNodemon); // Impide colocar esa instalación en el núcleo obligatorio.
+    assert.ok(restart.slice(0, optionalNodemon).includes('npm run dev -- --cantidad 3')); // Comprueba que el ejercicio nativo usa el separador de npm.
+    assert.ok(http.includes('comparación voluntaria, complementaria')); // La comparación no puede convertirse en prerrequisito.
+    const nativeSolution = http.indexOf('Solución nativa:'); // Identifica la respuesta del recorrido sin paquetes.
+    const nativeChallenge = http.indexOf('Reto nativo:'); // Identifica su reto de aplicación autónoma.
+    const complementarySolution = http.indexOf('Solución complementaria:'); // Identifica la respuesta de la variante externa.
+    const complementaryChallenge = http.indexOf('Reto complementario opcional:'); // Identifica su reto explícitamente opcional.
+    assert.ok(nativeSolution >= 0 && nativeSolution < nativeChallenge && nativeChallenge < complementarySolution && complementarySolution < complementaryChallenge); // Exige que el núcleo quede completo antes de ampliar.
     assert.ok(nativeTest >= 0 && nativeTest < extension && extension < extensionTest);
 });
 

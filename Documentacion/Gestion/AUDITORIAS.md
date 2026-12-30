@@ -1,5 +1,18 @@
 # REGISTRO CENTRALIZADO DE AUDITORÍAS Y HALLAZGOS
 
+## NODE-PORTADA-NUCLEO-01 · 2026-12-30
+
+Base remota exacta `7dcfa5c5e4d7f28dd2b7f6b83e20a6fe87cd9cde`, [CI push 52762969447](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52762969447) (5/5 trabajos) y [Pages 52762969324](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52762969324) (2/2) exitosos. Se contrastaron los blobs vigentes antes de preparar el ajuste; es una intervención acotada para no duplicar la de otras tareas.
+
+Roles: IA pedagógica, auditora y ejecutora. Incumplimiento de progresión y alcance nativo: la [portada](../../NODE/index.html) M07 exigía `npm install -D nodemon`, mientras la [guía NPM](../../NODE/Documentacion/apuntes/NPM.md) ya distingue ejercicio guiado nativo y variante complementaria. En M14 la práctica de adaptadores no se etiquetaba expresamente como voluntaria y la solución y el reto visibles correspondían solo a la CLI externa, pese a la [guía HTTP](../../NODE/Documentacion/apuntes/HTTP%20Y%20APIS.md). Se alinea la portada con las guías: M07 usa `npm init -y`, `npm pkg set "scripts.dev=node --watch app.cjs"`, `npm run dev -- --cantidad 3`, guardado, reinicio y Ctrl+C; conserva Nodemon como ampliación opcional y Yargs/Winston. M14 conserva las órdenes nativas y comparación Fetch/Axios como voluntaria, diferencia Fetch nativo de la CLI con paquetes, y separa las soluciones y retos nativos de los complementarios. Se conserva todo el contenido previo, rutas, plantilla, claves de progreso y distribución 8/6/3. No se modifican las tres actividades de la [acta humana Node](ACTA_VALIDACION_HUMANA_NODE.md) ni se invalida evidencia previa por este ajuste.
+
+Pruebas focalizadas **ejecutadas** en copia parcial temporal del SHA, en Bash del entorno Linux (no Git Bash de Windows), Node v24.24.0 y npm 11.21.3:
+- M07: manifiesto y script exactos, salida `[ '--cantidad', '3' ]`, cambio y reinicio con `guardado [ '--cantidad', '3' ]`, detención por SIGINT, sin `node_modules`; npm emitió advertencia de configuración http-proxy del entorno, no un fallo del ejercicio.
+- M14: servidor nativo original y catálogo original, peticiones literales desde la raíz: ID 1 → 200 Cuaderno; ID 999 y 1abc → 404 Recurso no encontrado; servidor detenido → `fetch failed`, no un 404. No se instalaron paquetes.
+- Comparación de HTML: 210 elementos con atributos idénticos y 69 referencias de enlaces/scripts/estilos idénticas; sintaxis del test válida. Se amplía la aserción existente en [node-legacy.test.cjs](../../scripts/node-legacy.test.cjs), no el estándar ni cantidad de tests: `node --test --test-name-pattern='Node: evaluación nativa y ampliación avanzada no calificable' scripts/node-legacy.test.cjs`. La aserción de orden nativo falla en la portada anterior y el caso focal pasa 1/1 en la corregida. Resto de pruebas y despliegue sujetos a CI del nuevo SHA; la CI de la base no se presenta como CI del ajuste.
+
+Conservar cierres administrativos Git/HTML/CSS y confirmación humana JS. La aprobación general «Aprobado node» continúa registrada; no se ha recibido resultado humano individual nuevo. No se solicita repetir comprobaciones ya realizadas, ni se acredita V1.0 por inventario o pruebas automatizadas.
+
 ## ACEPTACION-GENERAL-NODE-01 · 2026-12-30
 
 Base remota exacta `b1ec4029290b0c30bb889b030d4b5608fd3497eb`. [CI push 52734625016](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625016) y [Pages 52734625159](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625159) completados exitosamente. Se comprueban los siete trabajos individuales de esa base, y se conserva la conciliación CONCILIACION-V1-HUMANA-NODE-01.

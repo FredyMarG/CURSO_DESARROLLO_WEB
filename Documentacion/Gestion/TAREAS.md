@@ -1,5 +1,15 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## NODE-PORTADA-NUCLEO-01 · 2026-12-30
+
+Base remota exacta `7dcfa5c5e4d7f28dd2b7f6b83e20a6fe87cd9cde`, [CI push 52762969447](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52762969447) (5/5 trabajos) y [Pages 52762969324](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52762969324) (2/2) exitosos. Se contrastaron los blobs vigentes antes de preparar el ajuste; es una intervención acotada para no duplicar la de otras tareas.
+
+- [x] Conciliar M07/M14 de la portada con las guías: práctica nativa primero, Nodemon y comparación Fetch/Axios opcionales, conservar todas las ayudas.
+- [x] Reproducir órdenes nativas y prueba focal que detecta la regresión anterior; [evidencia](AUDITORIAS.md#node-portada-nucleo-01--2026-12-30).
+- [ ] Verificar resultados CI/Pages del SHA que publique este ajuste y las confirmaciones humanas del acta antes de cerrar V1.0.
+
+Conservar cierres administrativos Git/HTML/CSS y confirmación humana JS. La aprobación general «Aprobado node» continúa registrada; no se ha recibido resultado humano individual nuevo. No se solicita repetir comprobaciones ya realizadas, ni se acredita V1.0 por inventario o pruebas automatizadas.
+
 ## ACEPTACION-GENERAL-NODE-01 · 2026-12-30
 
 Base remota exacta `b1ec4029290b0c30bb889b030d4b5608fd3497eb`. [CI push 52734625016](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625016) y [Pages 52734625159](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625159) completados exitosamente. Se comprueban los siete trabajos individuales de esa base, y se conserva la conciliación CONCILIACION-V1-HUMANA-NODE-01.
