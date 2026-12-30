@@ -62,23 +62,78 @@ module.exports = async function visitCompatibility({go,page,browser,frame,check,
         guide.click();
         check('Node: cierre accesible del lector ' + name, guide.getAttribute('aria-expanded') === 'false');
         if (name === '17. DespliegueProduccion') {
-            // M17 incorpora ejemplos largos y una nueva lámina de transferencia; comprobar cada una, no solo portada.
-            check('Node M17: doce láminas e índice completo', panes.length === 12 && choices.length === 12);
-            for (let n = 1; n < panes.length; n++) {
+            // La plantilla convierte la portada en cabecera y separa laboratorio y quiz del carrusel.
+            // Recorre las nueve láminas teóricas por su título, incluida la transferencia nueva de M17.
+            const titles = [
+                'Localhost vs Servidor en Producción', 'Variables de Entorno (.env y --env-file)',
+                'Endpoint de Salud (/health)', 'Graceful Shutdown (SIGTERM y SIGINT)',
+                'Dockerfile Mínimo para Node.js', 'Logging Estructurado y HTTPS',
+                'Checklist Pre-Despliegue', 'Próximo Paso: Proyectos Full Stack', 'Disponibilidad y reversión'
+            ];
+            check('Node M17: nueve láminas teóricas e índice exacto',
+                panes.length === titles.length && choices.length === titles.length &&
+                choices.every((choice, position) => choice.textContent === titles[position]));
+            // Las otras tres secciones de la fuente deben seguir visibles fuera del índice, no desaparecer.
+            const hero = doc.querySelector('.jr-app-shell > .jr-hero');
+            const editor = doc.querySelector('.jr-main-grid #labEditor');
+            const lab = editor?.closest('.jr-card');
+            const quiz = doc.querySelector('.jr-main-grid .quiz-container');
+            const quizCard = quiz?.closest('.jr-card');
+            const visible = element => !!element?.getClientRects().length && !element.closest('[inert],[aria-hidden="true"]');
+            check('Node M17: portada, laboratorio y autoevaluación fuera de teoría',
+                visible(hero) && hero.querySelector('h1')?.textContent.includes('Producción') &&
+                visible(lab) && visible(quizCard) && lab !== quizCard &&
+                lab.querySelector('h2')?.textContent.includes('Despliegue y Producción') &&
+                quizCard.querySelector('h2')?.textContent.includes('Despliegue y Producción') &&
+                quiz.querySelectorAll('.quiz-question').length === 3);
+            for (let n = 0; n < titles.length; n++) {
                 frame.style.width = '1366px';
                 await waitFor('Node M17 viewport índice', () => browser().innerWidth === 1366);
                 indexButton.focus();
                 indexButton.click();
                 choices[n].click();
                 await waitFor('Node M17 índice y foco ' + (n + 1), () => !index.open && doc.activeElement === indexButton);
-                check('Node M17: lámina e inercia ' + (n + 1), current() === n && accessibleState(n) && choices[n].getAttribute('aria-current') === 'step');
+                check('Node M17: teoría, título e inercia ' + (n + 1),
+                    current() === n && accessibleState(n) && choices[n].getAttribute('aria-current') === 'step' &&
+                    !!panes[n].querySelector('h2')?.textContent.trim());
                 for (const width of [320,375,390,768,1024,1366,1920]) {
                     frame.style.width = width + 'px';
-                    await waitFor('Node M17 lámina ' + (n + 1) + ' viewport ' + width, () => browser().innerWidth === width);
-                    check('Node M17: lámina ' + (n + 1) + ' sin desbordamiento a ' + width, doc.documentElement.scrollWidth <= width + 1);
+                    await waitFor('Node M17 teoría ' + (n + 1) + ' viewport ' + width, () => browser().innerWidth === width);
+                    check('Node M17: teoría ' + (n + 1) + ' y regiones activas sin desbordamiento a ' + width,
+                        doc.documentElement.scrollWidth <= width + 1 && visible(panes[n]) &&
+                        visible(hero) && visible(lab) && visible(quizCard));
                 }
             }
             frame.style.width = '1366px';
+            await waitFor('Node M17 viewport laboratorio', () => browser().innerWidth === 1366);
+            // El laboratorio conserva editor, acción real e iframe aislado; la suite nativa contrasta la salida literal.
+            const preview = lab.querySelector('#labPreview');
+            const preset = lab.querySelector('.preset-btn[data-code]');
+            preset.click();
+            lab.querySelector('.lab-run-btn').click();
+            check('Node M17: ejecutar preset en marco aislado',
+                preview.getAttribute('sandbox') === 'allow-scripts' && editor.value === preset.dataset.code &&
+                preview.srcdoc.includes(editor.value) && lab.querySelector('.lab-run-status').textContent.includes('Ejecutado'));
+            // Comprueba feedback y restablecimiento sin guardar un resultado completo de evaluación.
+            const question = quiz.querySelector('.quiz-question');
+            const firstWrong = [...question.querySelectorAll('.quiz-option')].find(option => option.dataset.opt !== question.dataset.answer);
+            const correct = [...question.querySelectorAll('.quiz-option')].find(option => option.dataset.opt === question.dataset.answer);
+            const reset = quiz.querySelector('.quiz-reset-btn');
+            firstWrong.click();
+            check('Node M17: error con retroalimentación y marcador',
+                question.querySelector('.quiz-feedback').classList.contains('err') &&
+                !!question.querySelector('.quiz-feedback').textContent.trim() &&
+                quiz.querySelector('.quiz-score').textContent.includes('0 / 3 (1 respondidas)'));
+            reset.click();
+            correct.click();
+            check('Node M17: acierto con retroalimentación y marcador',
+                question.querySelector('.quiz-feedback').classList.contains('ok') &&
+                !!question.querySelector('.quiz-feedback').textContent.trim() &&
+                quiz.querySelector('.quiz-score').textContent.includes('1 / 3 (1 respondidas)'));
+            reset.click();
+            check('Node M17: reinicio de autoevaluación',
+                !correct.disabled && !question.querySelector('.quiz-feedback').textContent &&
+                quiz.querySelector('.quiz-score').textContent.includes('0 / 3 (0 respondidas)'));
         }
         if (name === '06. Modulos') {
             // Entrada de texto inocua con marcado y caracteres que antes rompían el ejemplo.
