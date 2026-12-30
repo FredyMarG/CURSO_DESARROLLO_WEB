@@ -1,5 +1,15 @@
 # BACKLOG Y TAREAS POR FASES — GIT Y GITHUB
 
+## CONCILIACION-V1-HUMANA-NODE-01 · 2026-12-30
+
+Base remota exacta `6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b` (árbol `d56419651a5c9b4e56d88061c461a964f11c351a`, 2010 entradas, sin truncamiento). [CI push 52724996053](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996053) y [Pages 52724996046](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996046) exitosos para ese SHA, incluidos los trabajos individuales. Se concilia JS-M53-COMPLEMENTO-API-01. Se conservan los cierres administrativos Git/HTML/CSS y la [confirmación humana JS del 21 de diciembre](ACTA_VALIDACION_HUMANA_JS.md#confirmación-del-propietario--21-de-diciembre-de-2026). No se transfiere a Node.
+
+- [x] Conciliar marcas históricas de cobertura: 22 filas/24 celdas contrastadas con fuentes y actividades; 129 rutas y 364 IDs/rutas de catálogo. Evidencias individuales, Windows/Ubuntu, Chrome real, Node y Pages en [la auditoría](AUDITORIAS.md#conciliacion-v1-humana-node-01--2026-12-30).
+- [ ] Verificar CI y Pages del commit documental resultante y solicitar exclusivamente las tres comprobaciones de la lista única Node.
+- [ ] Registrar resultados reales del propietario y resolver únicamente posibles incidencias concretas; certificar V1.0 y comunicar pull definitivo solo si se satisfacen requisitos vigentes.
+
+La conciliación de hallazgos técnicos conocidos y registros individuales de los cinco cursos permite pasar a la aceptación humana específica de Node. No se identifica un incumplimiento obligatorio técnico concreto pendiente en los registros contrastados; las mejoras opcionales y los materiales complementarios no bloquean. No se presume una certificación pedagógica por inventario o CI. **V1.0 abierta:** Narrador en Windows, depurador físico/real y dominio por nivel de Node deben acreditarse en la [lista única de validaciones](ACTA_VALIDACION_HUMANA_NODE.md). Antes de comunicarla, verificar CI y Pages del nuevo SHA exclusivamente documental. No acreditar el pull definitivo hasta comprobar las tres evidencias y el SHA de cierre. No reabrir cierres ni ampliar V1.0 sin regresión demostrada.
+
 ## JS-M53-COMPLEMENTO-API-01 · 2026-12-30
 
 Roles: IA auditora, pedagógica, técnica y ejecutora. Base exacta `4d66dc118f3a970123e400dbe38b6b6ea7fec2d7` (árbol `76a4bc243d7005f0f60500673383537c60a34c37`, 2010 entradas, sin truncar). [CI push 52715377254](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52715377254) y [Pages 52715377223](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52715377223) completados con éxito para ese commit.

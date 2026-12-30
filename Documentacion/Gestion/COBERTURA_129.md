@@ -1,5 +1,11 @@
 # Cobertura de los cinco cursos · 17 de diciembre de 2026
 
+## CONCILIACION-V1-HUMANA-NODE-01 · 2026-12-30
+
+Base remota exacta `6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b` (árbol `d56419651a5c9b4e56d88061c461a964f11c351a`, 2010 entradas, sin truncamiento). [CI push 52724996053](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996053) y [Pages 52724996046](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996046) exitosos para ese SHA, incluidos los trabajos individuales. Se concilia JS-M53-COMPLEMENTO-API-01. Se conservan los cierres administrativos Git/HTML/CSS y la [confirmación humana JS del 21 de diciembre](ACTA_VALIDACION_HUMANA_JS.md#confirmación-del-propietario--21-de-diciembre-de-2026). No se transfiere a Node.
+
+Se concilian 22 filas y 24 marcas históricas de localización, con evidencia por cada guía en [AUDITORIAS](AUDITORIAS.md#conciliacion-v1-humana-node-01--2026-12-30). La marca «Sí» solo acredita presencia localizada; en HTML M15 el código completo está en la actividad enlazada. Los 129 módulos están en árbol y registro; las 146 guías en catálogo; JS 60 presentaciones y Node 8/6/3. Las referencias externas se comprueban aquí como referencias presentes, no como respuestas HTTP remotas. La conciliación de hallazgos técnicos conocidos y registros individuales de los cinco cursos permite pasar a la aceptación humana específica de Node. No se identifica un incumplimiento obligatorio técnico concreto pendiente en los registros contrastados; las mejoras opcionales y los materiales complementarios no bloquean. No se presume una certificación pedagógica por inventario o CI. **V1.0 abierta:** Narrador en Windows, depurador físico/real y dominio por nivel de Node deben acreditarse en la [lista única de validaciones](ACTA_VALIDACION_HUMANA_NODE.md). Antes de comunicarla, verificar CI y Pages del nuevo SHA exclusivamente documental. No acreditar el pull definitivo hasta comprobar las tres evidencias y el SHA de cierre. No reabrir cierres ni ampliar V1.0 sin regresión demostrada.
+
 ## JS-M53-COMPLEMENTO-API-01 · 2026-12-30
 
 Base exacta `4d66dc118f3a970123e400dbe38b6b6ea7fec2d7` (árbol `76a4bc243d7005f0f60500673383537c60a34c37`, 2010 entradas, sin truncar). [CI push 52715377254](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52715377254) y [Pages 52715377223](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52715377223) completados con éxito para ese commit. Conciliada intervención JS-M22-COMPLEMENTOS-01; evidencia individual en AUDITORIAS.md. Se corrige el complemento activo M53 con laboratorio literal, seguridad contextual, alternativas y solución razonada sin modificar la presentación ni introducir requisitos. 2/2 pruebas focales y lector 70, solo una entrada actualizada; regresión Chrome preparada y aún pendiente de ejecución remota. Conserva identidad, rutas, inventario y aprobaciones previas; cierre V1.0 pendiente. Detalle: [JS-M53-COMPLEMENTO-API-01](AUDITORIAS.md#js-m53-complemento-api-01--2026-12-30).
@@ -331,7 +337,7 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [03. Repositorios Remotos y GitHub](../../GIT%20y%20GITHUB/Fundamentos/03-repositorios-remotos-y-github/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/REMOTOS%20Y%20GITHUB.md) | Sí | Sí | Sí | Sí | Sí |
 | [04. Ramas y Merge](../../GIT%20y%20GITHUB/Fundamentos/04-ramas-y-merge/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/RAMAS%20Y%20MERGE.md) | Sí | Sí | Sí | Sí | Sí |
 | [05. Resolución de Conflictos](../../GIT%20y%20GITHUB/Intermedio/05-resolucion-de-conflictos/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/RESOLUCION%20DE%20CONFLICTOS.md) | Sí | Sí | Sí | Sí | Sí |
-| [06. Deshacer Cambios y Stash](../../GIT%20y%20GITHUB/Intermedio/06-deshacer-cambios-y-stash/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/DESHACER%20Y%20STASH.md) | Sí | Sí | Revisar | Sí | Sí |
+| [06. Deshacer Cambios y Stash](../../GIT%20y%20GITHUB/Intermedio/06-deshacer-cambios-y-stash/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/DESHACER%20Y%20STASH.md) | Sí | Sí | Sí | Sí | Sí |
 | [07. Rebase e Historial Limpio](../../GIT%20y%20GITHUB/Intermedio/07-rebase-e-historial-limpio/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/REBASE%20E%20HISTORIAL.md) | Sí | Sí | Sí | Sí | Sí |
 | [08. Pull Requests y Colaboración](../../GIT%20y%20GITHUB/Intermedio/08-pull-requests-y-colaboracion/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/PULL%20REQUESTS.md) | Sí | Sí | Sí | Sí | Sí |
 | [09. Flujos de Trabajo y Versionado](../../GIT%20y%20GITHUB/Intermedio/09-flujos-de-trabajo-y-versionado/index.html) | [Guía](../../GIT%20y%20GITHUB/Documentacion/apuntes/FLUJOS%20Y%20VERSIONADO.md) | Sí | Sí | Sí | Sí | Sí |
@@ -358,7 +364,7 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [12. Accesibilidad integral](../../HTML/Avanzado/12-accesibilidad-integral/index.html) | [Guía](../../HTML/Documentacion/apuntes/12-accesibilidad-integral.md) | Sí | Sí | Sí | Sí | Sí |
 | [13. Metadatos y SEO](../../HTML/Avanzado/13-metadatos-y-seo/index.html) | [Guía](../../HTML/Documentacion/apuntes/13-metadatos-y-seo.md) | Sí | Sí | Sí | Sí | Sí |
 | [14. Rendimiento y buenas prácticas](../../HTML/Avanzado/14-rendimiento-y-buenas-practicas/index.html) | [Guía](../../HTML/Documentacion/apuntes/14-rendimiento-y-buenas-practicas.md) | Sí | Sí | Sí | Sí | Sí |
-| [15. Validación y publicación web](../../HTML/Avanzado/15-validacion-y-publicacion-web/index.html) | [Guía](../../HTML/Documentacion/apuntes/15-validacion-y-publicacion-web.md) | Sí | Revisar | Sí | Sí | Sí |
+| [15. Validación y publicación web](../../HTML/Avanzado/15-validacion-y-publicacion-web/index.html) | [Guía](../../HTML/Documentacion/apuntes/15-validacion-y-publicacion-web.md) | Sí | Sí (actividad enlazada) | Sí | Sí | Sí |
 
 ## CSS
 
@@ -393,10 +399,10 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 
 | Módulo | Fuente | Requisitos previos | Código | Diagnóstico | Actividad | URL externa |
 |---|---|---|---|---|---|---|
-| [01. Variables, scope y tipos](../../JAVASCRIPT/Fundamentos/01.%20Variables/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/VARIABLES.md) | Revisar | Sí | Sí | Sí | Sí |
-| [02. Operadores](../../JAVASCRIPT/Fundamentos/02.%20Operadores/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADORES.md) | Revisar | Sí | Sí | Sí | Sí |
-| [03. Concatenación](../../JAVASCRIPT/Fundamentos/03.%20Concatenacion/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONCATENACION.md) | Revisar | Sí | Sí | Sí | Sí |
-| [04. Consola y depuración](../../JAVASCRIPT/Fundamentos/12.%20Console.log/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONSOLE.LOG.md) | Revisar | Sí | Sí | Sí | Sí |
+| [01. Variables, scope y tipos](../../JAVASCRIPT/Fundamentos/01.%20Variables/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/VARIABLES.md) | Sí | Sí | Sí | Sí | Sí |
+| [02. Operadores](../../JAVASCRIPT/Fundamentos/02.%20Operadores/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OPERADORES.md) | Sí | Sí | Sí | Sí | Sí |
+| [03. Concatenación](../../JAVASCRIPT/Fundamentos/03.%20Concatenacion/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONCATENACION.md) | Sí | Sí | Sí | Sí | Sí |
+| [04. Consola y depuración](../../JAVASCRIPT/Fundamentos/12.%20Console.log/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONSOLE.LOG.md) | Sí | Sí | Sí | Sí | Sí |
 | [05. Modo estricto](../../JAVASCRIPT/Fundamentos/01.%20Modo%20Estricto/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/MODO%20ESTRICTO.md) | Sí | Sí | Sí | Sí | Sí |
 | [06. Condicionales](../../JAVASCRIPT/Fundamentos/04.%20Condicionales/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/CONDICIONALES.md) | Sí | Sí | Sí | Sí | Sí |
 | [07. Switch](../../JAVASCRIPT/Fundamentos/07.%20Switch/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/SWITCH.md) | Sí | Sí | Sí | Sí | Sí |
@@ -436,23 +442,23 @@ Se buscó una mención de prerrequisitos, ejemplos de código delimitados por tr
 | [41. Memoización](../../JAVASCRIPT/Avanzado/05.%20Memoization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MEMOIZATION.md) | Sí | Sí | Sí | Sí | Sí |
 | [42. matchMedia](../../JAVASCRIPT/Avanzado/09.%20Matchmedia/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/MATCHMEDIA.md) | Sí | Sí | Sí | Sí | Sí |
 | [43. Visibility Change](../../JAVASCRIPT/Avanzado/10.%20Visibility%20Change/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/VISIBILITY%20CHANGE.md) | Sí | Sí | Sí | Sí | Sí |
-| [44. Historial](../../JAVASCRIPT/Avanzado/11.%20Historial/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/HISTORIAL.md) | Revisar | Sí | Sí | Sí | Sí |
-| [45. Geolocalización](../../JAVASCRIPT/Avanzado/12.%20Geolocalization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/GEOLOCALIZACI%C3%93N.md) | Revisar | Sí | Sí | Sí | Sí |
-| [46. Drag & Drop](../../JAVASCRIPT/Avanzado/13.%20Drag%20%26%20Drop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/DRAG%20%26%20DROP.md) | Revisar | Sí | Sí | Sí | Sí |
-| [47. File Reader](../../JAVASCRIPT/Avanzado/14.%20File%20Reader/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/FILE%20READER.md) | Revisar | Sí | Sí | Sí | Sí |
+| [44. Historial](../../JAVASCRIPT/Avanzado/11.%20Historial/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/HISTORIAL.md) | Sí | Sí | Sí | Sí | Sí |
+| [45. Geolocalización](../../JAVASCRIPT/Avanzado/12.%20Geolocalization/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/GEOLOCALIZACI%C3%93N.md) | Sí | Sí | Sí | Sí | Sí |
+| [46. Drag & Drop](../../JAVASCRIPT/Avanzado/13.%20Drag%20%26%20Drop/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/DRAG%20%26%20DROP.md) | Sí | Sí | Sí | Sí | Sí |
+| [47. File Reader](../../JAVASCRIPT/Avanzado/14.%20File%20Reader/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/FILE%20READER.md) | Sí | Sí | Sí | Sí | Sí |
 | [48. Canvas](../../JAVASCRIPT/Avanzado/15.%20Canvas/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/CANVAS.md) | Sí | Sí | Sí | Sí | Sí |
-| [49. Local Storage](../../JAVASCRIPT/Avanzado/16.%20Local%20Storage/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/LOCALSTORAGE.md) | Revisar | Sí | Sí | Sí | Revisar |
-| [50. Cookies](../../JAVASCRIPT/Avanzado/17.%20Cookies/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/COOKIES.md) | Revisar | Sí | Sí | Sí | Revisar |
-| [51. IndexedDB](../../JAVASCRIPT/Avanzado/18.%20IndexedDB/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/INDEXEDDB.md) | Revisar | Sí | Sí | Sí | Sí |
-| [52. Intersection Observer](../../JAVASCRIPT/Avanzado/19.%20Intersection%20Observer/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/INTERSECTION%20OBSERVER.md) | Revisar | Sí | Sí | Sí | Sí |
-| [53. APIs](../../JAVASCRIPT/Avanzado/20.%20Apis/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/APIs.md) | Revisar | Sí | Sí | Sí | Sí |
-| [54. Notifications](../../JAVASCRIPT/Avanzado/22.%20Notifications/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/NOTIFICATIONS.md) | Revisar | Sí | Sí | Sí | Sí |
-| [55. Web Workers](../../JAVASCRIPT/Avanzado/23.%20Web%20Workers/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/WEB%20WORKERS.md) | Revisar | Sí | Sí | Sí | Sí |
-| [56. Cache](../../JAVASCRIPT/Avanzado/21.%20Cache/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/CACHE.md) | Revisar | Sí | Sí | Sí | Sí |
-| [57. Service Workers](../../JAVASCRIPT/Avanzado/24.%20Service%20Workers/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/SERVICE%20WORKERS.md) | Revisar | Sí | Sí | Sí | Sí |
-| [58. Actualización inmutable de objetos](../../JAVASCRIPT/Avanzado/58.%20Copias%20y%20referencias/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OBJETOS%20Y%20DESESTRUCTURACION.md) | Sí | Sí | Sí | Sí | Revisar |
-| [59. Módulos ES y cierres léxicos](../../JAVASCRIPT/Avanzado/59.%20Modulos%20y%20cierres/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/MODULOS%20ES%20Y%20ESTADO.md) | Sí | Sí | Sí | Sí | Revisar |
-| [60. Pruebas de comportamiento y dependencias](../../JAVASCRIPT/Avanzado/60.%20Pruebas%20de%20comportamiento/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TESTING%20Y%20ARQUITECTURA.md) | Sí | Sí | Sí | Sí | Revisar |
+| [49. Local Storage](../../JAVASCRIPT/Avanzado/16.%20Local%20Storage/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/LOCALSTORAGE.md) | Sí | Sí | Sí | Sí | Sí |
+| [50. Cookies](../../JAVASCRIPT/Avanzado/17.%20Cookies/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/COOKIES.md) | Sí | Sí | Sí | Sí | Sí |
+| [51. IndexedDB](../../JAVASCRIPT/Avanzado/18.%20IndexedDB/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/INDEXEDDB.md) | Sí | Sí | Sí | Sí | Sí |
+| [52. Intersection Observer](../../JAVASCRIPT/Avanzado/19.%20Intersection%20Observer/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/INTERSECTION%20OBSERVER.md) | Sí | Sí | Sí | Sí | Sí |
+| [53. APIs](../../JAVASCRIPT/Avanzado/20.%20Apis/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/APIs.md) | Sí | Sí | Sí | Sí | Sí |
+| [54. Notifications](../../JAVASCRIPT/Avanzado/22.%20Notifications/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/NOTIFICATIONS.md) | Sí | Sí | Sí | Sí | Sí |
+| [55. Web Workers](../../JAVASCRIPT/Avanzado/23.%20Web%20Workers/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/WEB%20WORKERS.md) | Sí | Sí | Sí | Sí | Sí |
+| [56. Cache](../../JAVASCRIPT/Avanzado/21.%20Cache/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/CACHE.md) | Sí | Sí | Sí | Sí | Sí |
+| [57. Service Workers](../../JAVASCRIPT/Avanzado/24.%20Service%20Workers/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Avanzado/SERVICE%20WORKERS.md) | Sí | Sí | Sí | Sí | Sí |
+| [58. Actualización inmutable de objetos](../../JAVASCRIPT/Avanzado/58.%20Copias%20y%20referencias/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Fundamentos/OBJETOS%20Y%20DESESTRUCTURACION.md) | Sí | Sí | Sí | Sí | Sí |
+| [59. Módulos ES y cierres léxicos](../../JAVASCRIPT/Avanzado/59.%20Modulos%20y%20cierres/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/MODULOS%20ES%20Y%20ESTADO.md) | Sí | Sí | Sí | Sí | Sí |
+| [60. Pruebas de comportamiento y dependencias](../../JAVASCRIPT/Avanzado/60.%20Pruebas%20de%20comportamiento/index.html) | [Guía](../../JAVASCRIPT/Documentacion/apuntes/Intermedio/TESTING%20Y%20ARQUITECTURA.md) | Sí | Sí | Sí | Sí | Sí |
 
 ## NODE
 
@@ -533,7 +539,7 @@ La ausencia de un encabezado en la guía no implica falta de ruta. El catálogo 
 | 47. File Reader | 46. Drag & Drop, 22. Try/catch y errores |
 | 48. Canvas | 18. DOM, 19. Eventos |
 | 49. Local Storage | 35. Datos estructurados (JSON), 22. Try/catch y errores |
-| 50. Cookies | 36. Peticiones HTTP |
+| 50. Cookies | 36. Peticiones HTTP, 49. Local Storage, 21. Objeto Date |
 | 51. IndexedDB | 34. Async y await, 35. Datos estructurados (JSON), 49. Local Storage |
 | 52. Intersection Observer | 18. DOM, 19. Eventos, 26. Screen y Scroll |
 | 53. APIs | 37. Fetch, 28. Navigator |

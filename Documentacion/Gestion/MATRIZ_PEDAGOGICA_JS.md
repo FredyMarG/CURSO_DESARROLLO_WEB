@@ -1,5 +1,11 @@
 # Matriz pedagógica — JavaScript
 
+## CONCILIACION-V1-HUMANA-NODE-01 · 2026-12-30
+
+Base remota exacta `6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b` (árbol `d56419651a5c9b4e56d88061c461a964f11c351a`, 2010 entradas, sin truncamiento). [CI push 52724996053](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996053) y [Pages 52724996046](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996046) exitosos para ese SHA, incluidos los trabajos individuales. Se concilia JS-M53-COMPLEMENTO-API-01. Se conservan los cierres administrativos Git/HTML/CSS y la [confirmación humana JS del 21 de diciembre](ACTA_VALIDACION_HUMANA_JS.md#confirmación-del-propietario--21-de-diciembre-de-2026). No se transfiere a Node.
+
+Se concilia la última intervención M53 (220/220 JS en Windows y Ubuntu, 2080/2080 Chrome, 60 presentaciones). Se contrastaron las 17 marcas históricas de prerrequisitos y cinco referencias de JS, incluida la secuencia explícita M58→M59→M60 y los prerrequisitos de catálogo M50. Los registros individuales de módulos y actividades permanecen en la matriz e [informe central](AUDITORIAS.md#conciliacion-v1-humana-node-01--2026-12-30); no se exige repetir las aprobaciones humanas de JS. Cualquier revisión futura necesita una regresión o incumplimiento concreto, no la existencia de una anotación histórica.
+
 ## JS-M53-COMPLEMENTO-API-01 · 2026-12-30
 
 Base exacta `4d66dc118f3a970123e400dbe38b6b6ea7fec2d7` (árbol `76a4bc243d7005f0f60500673383537c60a34c37`, 2010 entradas, sin truncar). [CI push 52715377254](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52715377254) y [Pages 52715377223](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52715377223) completados con éxito para ese commit. Conciliada intervención JS-M22-COMPLEMENTOS-01; evidencia individual en AUDITORIAS.md. Se corrige el complemento activo M53 con laboratorio literal, seguridad contextual, alternativas y solución razonada sin modificar la presentación ni introducir requisitos. 2/2 pruebas focales y lector 70, solo una entrada actualizada; regresión Chrome preparada y aún pendiente de ejecución remota. Conserva identidad, rutas, inventario y aprobaciones previas; cierre V1.0 pendiente. Detalle: [JS-M53-COMPLEMENTO-API-01](AUDITORIAS.md#js-m53-complemento-api-01--2026-12-30).
