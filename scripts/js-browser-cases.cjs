@@ -1488,6 +1488,69 @@ module.exports = async function visitJavaScript({ go, page, browser, frame, chec
   }
 
 
+  // M53 complemento: archivos copiados literalmente de la guía, APIs DOM y crypto del navegador.
+  // El portapapeles se sustituye por un doble explícito solo aquí; no lee ni escribe el sistema.
+  frame.style.width='1366px';
+  await go('__m53_complemento__/index.html');
+  {
+    const d=page(),w=browser(),by=id=>d.getElementById(id);
+    const status=by('estado'),output=by('resultado'),field=by('texto'),measure=by('medida'),changes=by('cambio');
+    const ready=()=>({medida:measure.textContent,cambio:changes.textContent,estado:status.textContent,resultado:output.textContent});
+    await esperarCambioNativo('M53 complemento · observación inicial',()=>/^\d+ px$/.test(measure.textContent),ready);
+    const first=Number.parseInt(measure.textContent,10);
+    by('lienzo').focus();by('lienzo').click(); // Activación programática sin puntero; no afirma pulsación física.
+    check('JS M53 complemento: acción nativa sin puntero y foco',by('puntero').textContent==='Activación sin puntero'&&d.activeElement===by('lienzo'));
+    by('lienzo').dispatchEvent(new w.PointerEvent('pointercancel',{pointerId:1,bubbles:true}));
+    check('JS M53 complemento: respuesta a cancelación simulada',by('puntero').textContent==='Puntero cancelado');
+    by('ancho').click();
+    await esperarCambioNativo('M53 complemento · tamaño real',()=>Number.parseInt(measure.textContent,10)===Math.round(first/2),ready);
+    check('JS M53 complemento: ResizeObserver nativo y CSS de ancho',d.querySelector('.panel-observado').classList.contains('compacto')&&measure.dataset.compacto==='false');
+    frame.style.width='768px';
+    await esperarCambioNativo('M53 complemento · umbral de caja',()=>w.innerWidth===768&&measure.dataset.compacto==='true',ready);
+    check('JS M53 complemento: la caja compacta se clasifica por medición real',Number.parseInt(measure.textContent,10)<420);
+    frame.style.width='1366px';
+    await esperarCambioNativo('M53 complemento · recuperar ancho',()=>w.innerWidth===1366&&measure.dataset.compacto==='false',ready);
+    by('agregar').click();
+    await esperarCambioNativo('M53 complemento · mutación real',()=>changes.textContent==='Registros: 1',ready);
+    check('JS M53 complemento: MutationObserver nativo',d.querySelector('.panel-observado').children.length===2);
+    measure.textContent='Medición detenida';changes.textContent='Mutaciones detenidas';
+    by('desmontar').click();by('ancho').click();by('agregar').click();
+    for(let turn=0;turn<4;turn++)await fetch('/__render_tick__',{cache:'no-store'});
+    check('JS M53 complemento: desconexión real de ambos observadores',measure.textContent==='Medición detenida'&&changes.textContent==='Mutaciones detenidas'&&d.querySelector('.panel-observado').children.length===3&&status.textContent==='Observación detenida');
+    field.value='<b>literal M53</b>';by('mostrar').click();
+    check('JS M53 complemento: markup no evaluado',by('vista').textContent===field.value&&!by('vista').querySelector('b'));
+    for(const value of ['=1+2','  +1','＝1+2','\ttexto','-1','@dato','a\nb']){
+      field.value=value;by('csv').click();
+      check('JS M53 complemento: rechazo CSV '+JSON.stringify(value),status.textContent.startsWith('Texto no admitido')&&output.textContent===''&&field.value===value);
+    }
+    field.value='Ana,"Luis"';by('csv').click();
+    check('JS M53 complemento: serializa comillas y separador',output.textContent==='"Ana,""Luis"""');
+    field.value='abc';by('hash').click();
+    await esperarCambioNativo('M53 complemento · WebCrypto',()=>output.textContent==='ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',ready);
+    check('JS M53 complemento: huella SHA256 nativa sin identidad',status.textContent==='Huella calculada, no identidad verificada');
+    const original=Object.getOwnPropertyDescriptor(w.navigator,'clipboard');
+    let copies=[];
+    try{
+      Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:async value=>{copies.push(value);}}});
+      check('JS M53 complemento: no solicita copia al instalar el doble',copies.length===0);
+      by('copiar').click();
+      await esperarCambioNativo('M53 complemento · copia modelada',()=>status.textContent==='Texto copiado',ready);
+      check('JS M53 complemento: copia modelada tras acción',copies.length===1&&copies[0]==='abc');
+      Object.defineProperty(w.navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new w.DOMException('Permiso de prueba denegado','NotAllowedError');}}});
+      by('copiar').click();
+      await esperarCambioNativo('M53 complemento · denegación modelada',()=>status.textContent.includes('Ctrl+C'),ready);
+      check('JS M53 complemento: alternativa de copia modelada y foco',d.activeElement===field&&field.selectionStart===0&&field.selectionEnd===field.value.length&&field.value==='abc'&&status.getAttribute('role')==='status');
+    }finally{
+      if(original)Object.defineProperty(w.navigator,'clipboard',original);else delete w.navigator.clipboard;
+    }
+    field.value='abc';by('hash').click();
+    await esperarCambioNativo('M53 complemento · huella larga',()=>output.textContent.length===64,ready);
+    for(const width of [320,375,390,768,1024,1366,1920]){
+      frame.style.width=width+'px';await waitFor('M53 complemento ancho '+width,()=>w.innerWidth===width);
+      check('JS M53 complemento: sin desbordamiento a '+width,d.documentElement.scrollWidth<=width+1);
+    }
+  }
+
   // M54: la interfaz se prueba con inyección explícita de API, sin solicitar permiso real.
   frame.style.width='1366px';
   await go('JAVASCRIPT/Avanzado/22. Notifications/index.html');

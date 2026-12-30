@@ -3852,3 +3852,67 @@ test('M22 complementos: excepciones deliberadas, causa, rechazo agrupado y final
     const unexpected = await m22run(lab,'RangeError','retirar = () => { throw new RangeError("fallo ajeno"); }; intentarRetiro(100,20);');
     assert.deepEqual(unexpected.output.at(-1),['fin del intento']);
 });
+
+// M53 material complementario: usa los archivos literales; DOM/Clipboard son dobles explícitos,
+// el digest usa la implementación WebCrypto de Node. La prueba del navegador queda separada.
+test('M53 complemento: solución literal, límites CSV, observadores, permisos y huella', async()=>{
+    const raw=read('JAVASCRIPT/Documentacion/apuntes/Avanzado/APIS MODERNAS Y SEGURIDAD.md');
+    const parts=[...raw.matchAll(/^\x60{3}(html|css|javascript)\n([\s\S]*?)^\x60{3}$/gm)];
+    assert.deepEqual(parts.map(p=>p[1]),['html','css','javascript']);
+    const [html,css,script]=parts.map(p=>p[2]);
+    assert.match(html,/href="estilos.css"/);assert.match(html,/src="app.js" defer/);
+    assert.match(html,/label for="texto"/);assert.match(css,/overflow-wrap: anywhere/);
+    const refs=[...script.matchAll(/querySelector\("#([^"]+)"\)/g)].map(m=>m[1]);
+    for(const id of refs)assert.ok(html.includes('id="'+id+'"'),id);
+    const entries=new Map(),observers=[];let clipboardCalls=[],denied=false,active=null,resolveDigest;
+    function element(){
+        const classes=new Set();
+        return {textContent:'',value:'abc',handlers:{},children:[],dataset:{},selected:false,
+            classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);},contains:name=>classes.has(name)},
+            addEventListener(kind,cb){this.handlers[kind]=cb;},setPointerCapture(id){this.captured=id;},
+            focus(){active=this;},select(){this.selected=true;},append(child){this.children.push(child);}};
+    }
+    const document={querySelector(selector){if(!entries.has(selector))entries.set(selector,element());return entries.get(selector);},createElement:element};
+    const by=id=>document.querySelector('#'+id);
+    const click=async(id,event={detail:0})=>by(id).handlers.click(event);
+    class Observer{constructor(callback){this.callback=callback;observers.push(this);}observe(node,options){this.node=node;this.options=options;this.active=true;}disconnect(){this.active=false;}}
+    const nativeCrypto=require('node:crypto').webcrypto;
+    const crypto={subtle:{digest:(...args)=>resolveDigest===null?nativeCrypto.subtle.digest(...args):new Promise(resolve=>{resolveDigest=resolve;})}};
+    resolveDigest=null;
+    const window={ResizeObserver:Observer,MutationObserver:Observer};
+    const clipboard={writeText:async value=>{clipboardCalls.push(value);if(denied)throw Error('denegado');}};
+    const context=vm.createContext({document,window,ResizeObserver:Observer,MutationObserver:Observer,crypto,navigator:{clipboard},TextEncoder,Uint8Array,console:{log(){}}});
+    vm.runInContext(script,context);
+    assert.equal(clipboardCalls.length,0);
+    by('lienzo').handlers.pointerdown({pointerId:4,pointerType:'pen',clientX:100,pressure:.5});
+    assert.equal(by('lienzo').captured,4);assert.equal(by('puntero').textContent,'Puntero: pen');
+    by('lienzo').handlers.pointercancel();assert.equal(by('puntero').textContent,'Puntero cancelado');
+    await click('lienzo');assert.equal(by('puntero').textContent,'Activación sin puntero');
+    observers[0].callback([{contentRect:{width:419.6}}]);assert.equal(by('medida').textContent,'420 px');assert.equal(by('medida').dataset.compacto,'false');
+    observers[0].callback([{contentRect:{width:419}}]);assert.equal(by('medida').dataset.compacto,'true');
+    observers[1].callback([{},{}]);assert.equal(by('cambio').textContent,'Registros: 2');
+    await click('ancho');assert.ok(document.querySelector('.panel-observado').classList.contains('compacto'));
+    await click('agregar');assert.equal(document.querySelector('.panel-observado').children[0].textContent,'Elemento añadido');
+    await click('desmontar');assert.ok(observers.every(o=>!o.active));
+    const field=by('texto'),output=by('resultado'),status=by('estado');
+    field.value='<b>literal</b>';await click('mostrar');assert.equal(by('vista').textContent,field.value);
+    for(const value of ['=1+2','  +1','＝1+2','\ttexto','-1','@dato','a\nb','\u200b=1']){
+        field.value=value;await click('csv');assert.match(status.textContent,/Texto no admitido/);assert.equal(output.textContent,'');assert.equal(field.value,value);
+    }
+    field.value='Ana,"Luis"';await click('csv');assert.equal(output.textContent,'"Ana,""Luis"""');
+    field.value='abc';await click('hash');assert.equal(output.textContent,'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    await click('copiar');assert.deepEqual(clipboardCalls,['abc']);assert.equal(status.textContent,'Texto copiado');
+    denied=true;await click('copiar');assert.equal(active,field);assert.equal(field.selected,true);assert.match(status.textContent,/Ctrl\+C/);
+    // El digest lento no puede sobrescribir el último resultado, incluso si acaba después.
+    resolveDigest=undefined;
+    const pending=click('hash');
+    field.value='literal';await click('csv');
+    resolveDigest(new Uint8Array(32).buffer);await pending;
+    assert.equal(output.textContent,'"literal"');
+    assert.equal(status.textContent,'Celda preparada');
+    // Ausencia de ambas capacidades y de Clipboard/SubtleCrypto: alternativas visibles.
+    vm.runInNewContext(script,{document,window:{},navigator:{},crypto:{},TextEncoder,Uint8Array,console:{log(){}}});
+    assert.match(by('medida').textContent,/no disponible/);assert.match(by('cambio').textContent,/no disponible/);
+    await click('copiar');assert.match(status.textContent,/Ctrl\+C/);
+    await click('hash');assert.equal(status.textContent,'No se pudo calcular la huella');
+});

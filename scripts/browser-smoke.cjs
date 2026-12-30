@@ -1397,6 +1397,16 @@ async function evalPracticeFile(target) {
   })[entity]);
   return { content, ext: path.extname(match[1]) };
 }
+// Reconstruye exclusivamente las tres cercas del complemento M53 en el servidor de pruebas.
+async function m53ComplementFile(target) {
+  const match = /^__m53_complemento__\/(index\.html|estilos\.css|app\.js)$/.exec(target);
+  if (!match) return null;
+  const language = {'index.html':'html','estilos.css':'css','app.js':'javascript'}[match[1]];
+  const source = (await readFile(path.join(ROOT, 'JAVASCRIPT/Documentacion/apuntes/Avanzado/APIS MODERNAS Y SEGURIDAD.md'), 'utf8')).replace(/\r\n/g, '\n');
+  const blocks = [...source.matchAll(/^\x60{3}(html|css|javascript)\n([\s\S]*?)^\x60{3}$/gm)].filter(item => item[1] === language);
+  if (blocks.length !== 1) throw new Error('Falta o está duplicado el archivo literal M53: ' + match[1]);
+  return {content:blocks[0][2], ext:path.extname(match[1])};
+}
 async function serve(request, response, failures) {
   try {
     const { pathname, searchParams } = new URL(request.url, 'http://localhost');
@@ -1440,7 +1450,7 @@ async function serve(request, response, failures) {
     }
     // Solo el servidor efímero del recorrido JS expone estos archivos; Pages sigue siendo estático.
     if (jsChecks && !fromReference) {
-      const practice = await evalPracticeFile(target);
+      const practice = await evalPracticeFile(target) || await m53ComplementFile(target);
       if (practice) {
         const body = practice.ext === '.html'
           ? practice.content.replace(/<head\b[^>]*>/i, head => head + '<script>(' + capturePageErrors.toString() + ')()</script>')
