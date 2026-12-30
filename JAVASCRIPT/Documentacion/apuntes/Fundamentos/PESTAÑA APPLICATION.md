@@ -4,6 +4,8 @@
 **Prerrequisitos:** Variables, strings y objetos (M01–M16). Storage, cookies, bases de datos locales y Service Workers se profundizan después.  
 **Objetivos:** Distinguir almacenamiento persistente y de sesión, inspeccionar pares clave/valor sin afectar otros datos.
 
+**Entorno de práctica (HTTP):** abre el [laboratorio Application](../../../Fundamentos/20.%20Pestañas%20DevTools/Application/index.html) mediante HTTP local o Pages. Ejecuta los ejemplos de Storage de esta guía solo en DevTools de esa pestaña. El origen (protocolo, host y puerto) es compartido por los cursos: escribe únicamente claves `academy_devtools_demo:` y usa **Borrar solo práctica**. No uses `Clear site data`, `Clear all` ni `Storage.clear()` en ese origen. Inspecciona cookies, cachés y Service Workers sin modificarlos; las limpiezas globales se estudian solo en un origen desechable propio.
+
 ---
 
 
@@ -45,11 +47,11 @@ Las páginas modernas pueden guardar información dentro del navegador.
 
 Ejemplo:
 
-✅ Tokens.
-✅ Configuraciones.
-✅ Preferencias.
-✅ Sesiones.
+✅ Configuraciones y preferencias ficticias.
 ✅ Datos offline.
+✅ Datos de sesión, según la estrategia de la aplicación y el servidor.
+
+Los tokens pueden aparecer en una inspección, pero no son datos de práctica ni se recomienda guardarlos en Web Storage.
 
 ---
 
@@ -64,7 +66,8 @@ Modo oscuro
 Muchas páginas guardan:
 
 ```javascript
-localStorage.setItem("theme", "dark")
+// Guarda una preferencia de demostración, no el tema de la academia.
+localStorage.setItem("academy_devtools_demo:theme", "dark");
 ```
 
 ---
@@ -124,7 +127,7 @@ Storage significa:
 Almacenamiento
 ```
 
-Aquí puedes ver todos los datos que la página guarda.
+Aquí inspeccionas los almacenamientos accesibles al origen o marco seleccionado; no todos los datos del servidor.
 
 ---
 
@@ -149,7 +152,8 @@ Local Storage es un sistema de almacenamiento clave-valor persistente del navega
 # 🧪 EJEMPLO
 
 ```javascript
-localStorage.setItem("usuario", "Fredy")
+// Utiliza un nombre ficticio para observar un valor de tipo string.
+localStorage.setItem("academy_devtools_demo:usuario", "Estudiante");
 ```
 
 ---
@@ -157,9 +161,10 @@ localStorage.setItem("usuario", "Fredy")
 # 🔥 ¿QUÉ PUEDE GUARDARSE?
 
 ✅ Temas.
-✅ Tokens.
 ✅ Configuraciones.
 ✅ Preferencias.
+
+No guardes tokens ni contraseñas: un script que se ejecute en el origen puede leer Web Storage.
 
 ---
 
@@ -167,8 +172,8 @@ localStorage.setItem("usuario", "Fredy")
 
 Local Storage:
 
-✅ Persiste.
-❌ No se elimina al cerrar navegador.
+✅ Normalmente persiste entre sesiones del navegador.
+⚠️ Puede perderse por limpieza, políticas de privacidad, fin de una sesión privada o restricciones de almacenamiento. No sustituye una copia de seguridad.
 
 ---
 
@@ -183,7 +188,7 @@ Muy parecido a Local Storage.
 Session Storage:
 
 ```text
-Se elimina al cerrar la pestaña
+Termina con la sesión de la pestaña; sobrevive a una recarga.
 ```
 
 ---
@@ -191,7 +196,8 @@ Se elimina al cerrar la pestaña
 # 🧪 EJEMPLO
 
 ```javascript
-sessionStorage.setItem("temp", "123")
+// Esta clave de demostración permanece al recargar la pestaña.
+sessionStorage.setItem("academy_devtools_demo:temp", "123");
 ```
 
 ---
@@ -219,7 +225,8 @@ Las cookies son fragmentos de datos enviados entre servidor y navegador utilizad
 Cuando haces login:
 
 ```text
-El servidor guarda una cookie de sesión
+El servidor envía Set-Cookie; el navegador la guarda y la incluye
+en las peticiones que coinciden con sus atributos.
 ```
 
 ---
@@ -248,7 +255,7 @@ Base de datos interna del navegador.
 
 # 🧠 DEFINICIÓN SIMPLE
 
-IndexedDB permite guardar grandes cantidades de datos.
+IndexedDB permite guardar datos estructurados e indexarlos dentro de los límites de cuota del navegador.
 
 ---
 
@@ -269,15 +276,13 @@ IndexedDB es una base de datos NoSQL integrada en el navegador que permite almac
 
 # 🧪 EJEMPLO REAL
 
-Spotify Web puede guardar información temporal usando IndexedDB.
+Una aplicación de notas offline puede usar IndexedDB para guardar objetos de notas e índices. La cuota y disponibilidad dependen del navegador.
 
 ---
 
 # 🗄️ WEB SQL
 
-Tecnología antigua.
-
-Actualmente casi no se usa.
+Referencia histórica: Web SQL se retiró de Chromium 119 y su sección desapareció de DevTools en Chrome 124. No es una API disponible para nuevas prácticas en Chrome. Se conserva su explicación para reconocer código antiguo; IndexedDB se estudia en M51.
 
 ---
 
@@ -289,7 +294,7 @@ Una de las secciones más importantes para performance.
 
 # 🧠 ¿QUÉ ES EL CACHE?
 
-El cache guarda archivos temporalmente para cargarlos más rápido.
+El caché HTTP del navegador puede reutilizar respuestas según sus cabeceras y vigencia. Cache Storage es otra API: la aplicación decide qué respuestas guarda, consulta y elimina.
 
 ---
 
@@ -337,7 +342,7 @@ Cache Storage almacena recursos web para usarlos offline.
 
 # 🧠 DEFINICIÓN PROFESIONAL
 
-Cache Storage es una API de almacenamiento de recursos HTTP utilizada principalmente por Service Workers para implementar aplicaciones offline y estrategias avanzadas de cache.
+Cache Storage almacena pares de solicitud y respuesta. La página o un Service Worker puede gestionarlos; guardar una respuesta no garantiza que se use offline. La estrategia de entrega y vigencia debe implementarse explícitamente (M56–M57).
 
 ---
 
@@ -361,7 +366,7 @@ Muy importantes en aplicaciones modernas.
 
 # 🧠 DEFINICIÓN SIMPLE
 
-Son scripts que funcionan en segundo plano.
+Son scripts activados por eventos, fuera del DOM de la página; el navegador puede detenerlos cuando no hay trabajo.
 
 ---
 
@@ -382,7 +387,7 @@ Un Service Worker es un script ejecutado independientemente de la página princi
 
 # 🧪 EJEMPLO REAL
 
-YouTube puede seguir funcionando parcialmente sin internet gracias al cache.
+Una aplicación que precarga HTML, CSS y JavaScript y cuyo Service Worker responde desde Cache Storage puede abrir su interfaz sin red. No garantiza acceso a contenido remoto no guardado.
 
 ---
 
@@ -403,7 +408,7 @@ Procesos ejecutados en segundo plano.
 ✅ Push notifications.
 ✅ Background sync.
 ✅ Periodic sync.
-✅ Fetches automáticos.
+✅ Eventos de red y sincronización admitidos por el navegador (no una tarea permanente).
 
 ---
 
@@ -428,14 +433,14 @@ Un frame es un contexto independiente de renderizado dentro de la página.
 # 🧪 EJEMPLO
 
 ```html
-<iframe src="https://youtube.com"></iframe>
+<iframe title="Marco de demostración" sandbox srcdoc="&lt;p&gt;Contenido local&lt;/p&gt;"></iframe>
 ```
 
 ---
 
 # 🌳 ¿QUÉ MUESTRA FRAMES?
 
-Muestra:
+Pega el ejemplo en el editor HTML del laboratorio (sin JavaScript) y ejecútalo. `srcdoc` no requiere red ni un sitio externo que autorice la integración. Abre Frames y distingue el marco superior, el editor y este marco aislado. El panel muestra, según el recurso y la versión:
 
 ✅ Origen.
 ✅ Recursos.
@@ -471,7 +476,7 @@ Archivo que describe la aplicación web.
 ✅ Nombre.
 ✅ Iconos.
 ✅ Tema.
-✅ Modo fullscreen.
+✅ Preferencia de presentación (`display`, por ejemplo `standalone` o `fullscreen`).
 
 ---
 
@@ -484,28 +489,21 @@ Application permite revisar datos fácilmente.
 # 🧪 EJEMPLO LOCAL STORAGE
 
 ```javascript
-localStorage.setItem("modo", "dark")
+// Esta clave también usa el prefijo del laboratorio.
+localStorage.setItem("academy_devtools_demo:modo", "dark");
 ```
 
 Application mostrará:
 
 ```text
-modo → dark
+academy_devtools_demo:modo → dark
 ```
 
 ---
 
 # ✏️ MODIFICAR DATOS MANUALMENTE
 
-Puedes cambiar valores directamente.
-
-Ejemplo:
-
-```text
-isAdmin = true
-```
-
-Muy útil para testing.
+Puedes cambiar valores directamente **solo en tu práctica**. Por ejemplo, edita `academy_devtools_demo:modo` de `dark` a `light`, recarga y comprueba el valor. Un dato cliente como `isAdmin = true` no acredita permisos: la autorización real debe verificarse en el servidor. Nunca modifiques credenciales o roles de otra aplicación.
 
 ---
 
@@ -540,13 +538,14 @@ Muy útil cuando:
 
 # 🧪 SIMULAR LIMPIEZA DE SESIÓN
 
-Borra:
+En el laboratorio de la academia, simula la pérdida de un dato de sesión borrando únicamente su clave de prueba:
 
-✅ Cookies.
-✅ Tokens.
-✅ Session Storage.
+```javascript
+// Quita solo el dato creado por el ejemplo de Session Storage.
+sessionStorage.removeItem("academy_devtools_demo:temp");
+```
 
-Y la aplicación actuará como usuario nuevo.
+Recarga la pestaña: la clave local sigue presente y la de sesión eliminada ya no aparece. Para estudiar cierre de sesión real usa un servidor y origen desechables propios; borrar datos del navegador no revoca necesariamente una sesión del servidor.
 
 ---
 
@@ -558,11 +557,11 @@ Y la aplicación actuará como usuario nuevo.
 
 Proceso:
 
-1. Revisar cookies.
-2. Revisar tokens.
-3. Revisar Local Storage.
-4. Limpiar datos.
-5. Probar nuevamente.
+1. Inspeccionar atributos de cookies sin copiar sus valores ni capturar tokens.
+2. Comprobar si la sesión expiró, si se envía la cookie y si el servidor rechaza la petición.
+3. Revisar preferencias de prueba en Local Storage sin exponer datos reales.
+4. Reproducir el fallo con una cuenta y origen desechables propios; utilizar el cierre de sesión previsto por la aplicación.
+5. Probar nuevamente y registrar resultados no sensibles.
 
 ---
 
@@ -570,10 +569,10 @@ Proceso:
 
 Proceso:
 
-1. Revisar cache.
-2. Revisar Service Worker.
-3. Borrar Cache Storage.
-4. Hard reload.
+1. Inspeccionar caché HTTP y Cache Storage por separado.
+2. Revisar estado y ámbito del Service Worker, si existe.
+3. En un origen desechable propio, eliminar únicamente la caché de prueba creada.
+4. Recargar y comprobar el resultado; una recarga forzada no equivale a eliminar todas las cachés ni a desregistrar un Service Worker.
 
 ---
 
@@ -608,7 +607,7 @@ Sesiones
 
 # ⚠️ IMPORTANCIA
 
-Nunca debes exponer datos sensibles inseguramente.
+No copies tokens a la consola, capturas ni registros. No almacenes credenciales en Web Storage. Un servidor puede gestionar sesiones mediante cookies `HttpOnly`, `Secure` y `SameSite` adecuadas; estos atributos no sustituyen autorización, validación ni protección frente a CSRF/XSS.
 
 ---
 
@@ -616,9 +615,9 @@ Nunca debes exponer datos sensibles inseguramente.
 
 ---
 
-# ❌ OLVIDAR LIMPIAR CACHE
+# ❌ CONFUNDIR CACHÉ CON CÓDIGO ACTUAL
 
-Puede causar bugs falsos.
+Una respuesta antigua puede ocultar una corrección; diagnostica primero su procedencia y evita eliminar cachés ajenas.
 
 ---
 
@@ -658,7 +657,7 @@ Son esenciales profesionalmente.
 
 ## ✅ Limpia solo datos de un origen desechable
 
-Muy útil.
+En la academia retira únicamente las claves de práctica prefijadas. Para probar una limpieza global, usa un origen propio sin datos valiosos.
 
 ---
 
@@ -704,7 +703,7 @@ Revisar Service Workers.
 
 ## PASO 6
 
-Limpiar datos si es necesario.
+Repetir el experimento con claves prefijadas; si requiere limpiar almacenamiento completo, trasladarlo a un origen desechable.
 
 ---
 
@@ -720,9 +719,7 @@ Probar nuevamente.
 
 # 🧪 EJERCICIO 1
 
-Entra a cualquier página.
-
-Revisa:
+Entra al laboratorio Application del curso en HTTP local o Pages. Inspecciona sin modificar datos ajenos y predice qué ocurre al recargar. Revisa:
 
 ✅ Cookies.
 ✅ Local Storage.
@@ -734,7 +731,9 @@ Revisa:
 Guarda un dato:
 
 ```javascript
-localStorage.setItem("test", "123")
+// Guarda texto de prueba sin reemplazar una clave de otro ejercicio.
+localStorage.setItem("academy_devtools_demo:test", "123");
+console.log(localStorage.getItem("academy_devtools_demo:test")); // «123» (string).
 ```
 
 Revísalo en Application.
@@ -743,15 +742,13 @@ Revísalo en Application.
 
 # 🧪 EJERCICIO 3
 
-Borra Session Storage.
-
-Recarga página.
+Crea `academy_devtools_demo:temp` con el ejemplo de Session Storage. Selecciona solo esa fila y bórrala con Delete. Recarga la misma pestaña. Predice y comprueba qué queda en ambos almacenamientos; nunca pulses Clear all.
 
 ---
 
 # 🧪 EJERCICIO 4
 
-Revisa Cache Storage.
+Inspecciona Cache Storage sin eliminar nada. Si no hay entradas, registra ese resultado; no se exige tener un Service Worker instalado en Fundamentos.
 
 ---
 
@@ -759,7 +756,7 @@ Revisa Cache Storage.
 
 Explora Frames.
 
-Busca iframes.
+Busca los marcos del laboratorio (incluido el editor aislado); distingue origen y ámbito del documento superior. No necesitas entrar en otro sitio.
 
 ---
 
@@ -813,8 +810,8 @@ Dominarla significa:
 
 # 🚀 Funciones Modernas en Chrome DevTools (Application)
 
-* **Storage Overview & Quota:** Gráfico de uso de almacenamiento por origen y botón **Clear site data** (incluye cookies de terceros y caché).
-* **Manifest & PWA Checks:** Verifica en tiempo real si el `manifest.json`, iconos y Service Worker cumplen los requisitos de instalabilidad.
+* **Storage Overview & Quota:** resumen de cuota y opción **Clear site data** para limpiar los tipos seleccionados del origen. Solo para un origen de prueba desechable, nunca el curso.
+* **Manifest & PWA Checks:** informa sobre el manifiesto, iconos y requisitos de instalabilidad según la plataforma. Un manifiesto no garantiza una PWA offline.
 * **Service Workers:** Permite activar *Update on reload*, *Bypass for network* y simular eventos *Push* o *Sync* sin servidor.
 * **Cookies particionadas (CHIPS):** Inspección de atributos `SameSite`, `HttpOnly`, `Secure` y `Partition Key`.
 
@@ -829,7 +826,7 @@ Dominarla significa:
 | **Cookies** | `Name`, `Value`, `Domain`, `SameSite`, `HttpOnly`. | Depurar autenticación y expiración de sesión. |
 | **Service Workers** | Estado, actualización forzada y simulación offline. | Probar PWAs y estrategias de caché. |
 | **Cache Storage** | Respuestas HTTP cacheadas por Service Workers. | Auditar recursos guardados para modo offline. |
-| **Storage (Clear site data)** | Limpia todo el almacenamiento del origen en 1 clic. | Solo para un origen de prueba desechable; nunca para el origen compartido de la academia. |
+| **Storage (Clear site data)** | Elimina los tipos de almacenamiento seleccionados del origen. | Solo para un origen de prueba desechable; nunca para el origen compartido de la academia. |
 
 
 ## Laboratorio paso a paso y evaluación
@@ -839,8 +836,15 @@ Dominarla significa:
 3. Pulsa Borrar solo práctica y comprueba que las demás claves del origen se conservan. Prueba una clave vacía; debe aparecer un mensaje.
 4. El editor aislado presenta una simulación en memoria: no almacena valores reales. No uses Clear site data ni clear() en el origen de la academia.
 
+### Ayudas progresivas
+
+1. **Conceptual:** persistencia no equivale a identidad ni autorización; una recarga no termina la sesión de la pestaña.
+2. **Herramienta:** usa Application → Local Storage / Session Storage y el filtro `academy_devtools_demo:`.
+3. **Procedimiento:** guarda valores distintos, predice qué persiste, recarga, elimina una sola fila del ejemplo y verifica las otras. No copies credenciales. Si Storage no está disponible, utiliza HTTP local y comprueba la política del navegador.
+4. **Solucionario razonado:** consulta la solución siguiente después de registrar tu predicción y resultado.
+
 ### Solución razonada
 
 localStorage es por origen y normalmente se conserva entre sesiones; sessionStorage es por origen y contexto de navegación superior, sobrevive a una recarga de la misma pestaña y termina al cerrar la sesión de la pestaña. Una nueva pestaña puede heredar una copia inicial si tiene opener. Ambos almacenan strings; JSON es una forma de serializar datos, no un cifrado. La política de privacidad puede bloquear o limitar la API. La práctica elimina solo las claves prefijadas; no se borran claves de progreso ni evaluaciones. No guardes contraseñas, credenciales ni datos personales en este ejercicio.
 
-**Referencia oficial de la herramienta:** <https://developer.chrome.com/docs/devtools/storage/localstorage/>.
+**Referencias oficiales:** [Local Storage](https://developer.chrome.com/docs/devtools/storage/localstorage/), [Session Storage](https://developer.chrome.com/docs/devtools/storage/sessionstorage/), [retirada de Web SQL](https://developer.chrome.com/blog/web-sql-deprecation-timeline-updated/), [cambios en Chrome 124](https://developer.chrome.com/blog/new-in-devtools-124).

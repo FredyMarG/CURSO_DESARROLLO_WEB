@@ -29,7 +29,7 @@
             <div class="hero-slide">
                 <div class="hero-badges"><span class="badge badge-cyan">Chrome DevTools</span><span class="badge badge-emerald">Depuración Profesional</span></div>
                 <h1 class="hero-title">DevTools:<br /><span class="gradient-text">Pestaña Application</span></h1>
-                <p class="hero-subtitle">Inspecciona y edita LocalStorage, SessionStorage, Cookies, IndexedDB, Cache API y Service Workers.</p>
+                <p class="hero-subtitle">Inspecciona Local Storage, Session Storage, Cookies, IndexedDB, Cache API y Service Workers. Edita solo datos ficticios del laboratorio.</p>
                 <div class="hero-grid">
                     <div class="hero-card" data-jump="2"><div class="hero-card-icon">💾</div><h3>1. Guía Práctica</h3><p>Herramientas clave paso a paso.</p></div>
                     <div class="hero-card" data-jump="6"><div class="hero-card-icon">🧠</div><h3>2. Quiz</h3><p>Comprueba tu dominio.</p></div>
@@ -39,19 +39,19 @@
         </section>
         <section class="slide" data-slide="2" data-title="Almacenamiento en el navegador">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 2 · DEVTOOLS</span><h2 class="slide-title">Almacenamiento en el navegador</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;">Desde <strong>Application → Storage</strong> puedes ver, editar y eliminar claves de <code>localStorage</code>, <code>sessionStorage</code>, <code>Cookies</code> e <code>IndexedDB</code> en tiempo real.</p></div>
+            <div class="glass-card"><p class="academy-leading-165">Desde <strong>Application → Storage</strong> inspeccionas <code>localStorage</code>, <code>sessionStorage</code>, cookies e IndexedDB del origen seleccionado. Ambos Web Storage conservan strings; localStorage normalmente dura entre sesiones, sessionStorage sobrevive a recargas de la pestaña y termina con su sesión. Edita solo claves <code>academy_devtools_demo:</code>.</p></div>
         </section>
         <section class="slide" data-slide="3" data-title="Inspección de Cookies">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 3 · DEVTOOLS</span><h2 class="slide-title">Inspección de Cookies</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;">Muestra nombre, valor, dominio, expiración y banderas de seguridad (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>).</p></div>
+            <div class="glass-card"><p class="academy-leading-165">Muestra nombre, valor, dominio, expiración y atributos de seguridad (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>). Inspecciona sin copiar valores sensibles. No guardes credenciales ni tokens en Web Storage; un valor de rol cliente no otorga permisos del servidor.</p></div>
         </section>
         <section class="slide" data-slide="4" data-title="Service Workers y Cache Storage">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 4 · DEVTOOLS</span><h2 class="slide-title">Service Workers y Cache Storage</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;">Permite ver si hay un Service Worker registrado, forzar <em>Update on reload</em>, simular modo <em>Offline</em> y limpiar cachés.</p></div>
+            <div class="glass-card"><p class="academy-leading-165">Permite ver si hay un Service Worker registrado y simular <em>Offline</em>. Cache Storage y caché HTTP son mecanismos distintos. <em>Update on reload</em>, desregistrar trabajadores y borrar cachés son operaciones de diagnóstico solo en un origen de prueba desechable propio. Si no aparece un Service Worker, registra su ausencia; se estudia en M57.</p></div>
         </section>
         <section class="slide" data-slide="5" data-title="Clear Site Data">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 5 · DEVTOOLS</span><h2 class="slide-title">Clear Site Data</h2></div>
-            <div class="glass-card"><p style="line-height:1.65;"><strong>Clear site data</strong> elimina los almacenamientos seleccionados del origen. No lo uses en la academia: puede borrar el progreso, las evaluaciones y otras prácticas. Para experimentar, borra únicamente las claves que comienzan por <code>academy_devtools_demo:</code>.</p></div>
+            <div class="glass-card"><p class="academy-leading-165"><strong>Clear site data</strong> elimina los almacenamientos seleccionados del origen. No lo uses en la academia: puede borrar el progreso, las evaluaciones y otras prácticas. Para experimentar, borra únicamente las claves que comienzan por <code>academy_devtools_demo:</code>; usa Borrar solo práctica. No uses Clear all.</p></div>
         </section>
         <section class="slide" data-slide="6" data-title="Quiz: Pestaña Application">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 6 · AUTOEVALUACIÓN</span><h2 class="slide-title">🧠 Quiz Rápido</h2></div>
@@ -61,7 +61,7 @@
         <section class="slide" data-slide="7" data-lab="true" data-title="Laboratorio: Pestaña Application">
             <div class="slide-header"><span class="slide-kicker">DIAPOSITIVA 7 · PRÁCTICA INMEDIATA</span><h2 class="slide-title">🧪 Laboratorio en Vivo</h2></div>
             <div class="glass-card academy-js-simulator">
-  <p>Experimento real: guarda una clave de práctica en cada almacenamiento, recarga y comprueba Application → Storage. El prefijo <code>academy_devtools_demo:</code> protege el progreso y los datos del curso.</p>
+  <p>Experimento real: guarda una clave de práctica en cada almacenamiento, recarga y comprueba Application → Storage. El prefijo <code>academy_devtools_demo:</code> evita sobrescribir las demás claves en esta práctica; escribe únicamente datos ficticios. Predice qué ocurre al recargar y comprueba ambas áreas antes de borrar.</p>
   <div class="controls"><label for="keyInput">Clave</label><input id="keyInput" type="text" value="tema"><label for="valInput">Valor</label><input id="valInput" type="text" value="oscuro"></div>
   <div class="row"><button id="btnSaveLocal" type="button">Guardar localStorage</button><button id="btnSaveSession" type="button">Guardar sessionStorage</button><button id="btnClearStorage" type="button" class="secondary">Borrar solo práctica</button></div>
   <p id="storageStatus" role="status" aria-live="polite"></p><pre id="storageView" class="output" aria-live="polite"></pre>

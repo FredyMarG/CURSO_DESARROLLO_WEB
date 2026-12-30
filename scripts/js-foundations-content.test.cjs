@@ -491,6 +491,54 @@ test('M17: almacenamiento real acotado al prefijo, incluso claves constructor y 
     }
 });
 
+test('M17 Application: los ejemplos literales de la guía preservan las claves ajenas', () => {
+    const raw = read(docs + 'PESTAÑA APPLICATION.md');
+    const packed = vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js') + '\nwindow.DOCS_CONTENT;', {window:{}});
+    assert.equal(packed['PESTAÑA APPLICATION.md'].replace(/\r\n/g, '\n'), raw);
+    // El modelo Storage detecta escrituras o borrados fuera de la práctica; no representa cuotas ni ciclo de vida real.
+    const prefix = 'academy_devtools_demo:';
+    const aliases = {theme:'tema ajeno', usuario:'usuario ajeno', modo:'preferencia ajena', test:'otra prueba', temp:'otra sesión', js_progress:'progreso'};
+    const local = new Map(Object.entries(aliases)), session = new Map(Object.entries(aliases));
+    const operations = [];
+    const storage = (map, scope) => ({
+        setItem(key, value) {
+            assert.ok(key.startsWith(prefix), 'escritura no acotada: ' + key);
+            map.set(key, String(value)); operations.push([scope, 'set', key]);
+        },
+        getItem(key) {
+            assert.ok(key.startsWith(prefix), 'lectura no acotada: ' + key);
+            return map.get(key) ?? null;
+        },
+        removeItem(key) {
+            assert.ok(key.startsWith(prefix), 'borrado no acotado: ' + key);
+            map.delete(key); operations.push([scope, 'remove', key]);
+        },
+        clear() { assert.fail('limpieza global no permitida'); }
+    });
+    const logs = [];
+    const context = vm.createContext({localStorage:storage(local,'local'), sessionStorage:storage(session,'session'), console:{log:value=>logs.push(value)}});
+    const examples = fences(raw);
+    assert.equal(examples.length, 6);
+    for (const example of examples) vm.runInContext(example, context);
+    assert.deepEqual(Object.fromEntries(local), {...aliases,
+        [prefix+'theme']:'dark', [prefix+'usuario']:'Estudiante', [prefix+'modo']:'dark', [prefix+'test']:'123'});
+    assert.deepEqual(Object.fromEntries(session), aliases);
+    assert.deepEqual(operations, [
+        ['local','set',prefix+'theme'], ['local','set',prefix+'usuario'], ['session','set',prefix+'temp'],
+        ['local','set',prefix+'modo'], ['session','remove',prefix+'temp'], ['local','set',prefix+'test']
+    ]);
+    assert.deepEqual(logs,['123']);
+    assert.match(raw, /Chromium 119/);
+    assert.match(raw, /Chrome 124/);
+    assert.match(raw, /autorización real debe verificarse en el servidor/);
+    assert.doesNotMatch(raw, /Entra a cualquier página|Borra Session Storage|Borrar Cache Storage/);
+    const html = read(modulePath + '20. Pestañas DevTools/Application/index.html');
+    assert.doesNotMatch(html, /\sstyle="/);
+    assert.equal((html.match(/class="academy-leading-165"/g)||[]).length, 4);
+    assert.match(html, /No guardes credenciales ni tokens en Web Storage/);
+    assert.match(html, /sandbox="allow-scripts"/);
+});
+
 test('M19–M22: cuatro guías exactas en el lector offline, sin secciones de eventos vacías', () => {
     const packaged=vm.runInNewContext(read('JAVASCRIPT/Documentacion/docs-data.js')+'\nwindow.DOCS_CONTENT;', {window:{}});
     assert.equal(Object.keys(packaged).length,70);
