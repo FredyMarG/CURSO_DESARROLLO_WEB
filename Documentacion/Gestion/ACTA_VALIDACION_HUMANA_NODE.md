@@ -1,8 +1,14 @@
 # Acta de validación humana — Node.js · Estándar Maestro V1.0
 
-**Estado: pendiente de ejecución y confirmación por el propietario. No es certificación.**
+**Estado: aprobación general del propietario registrada; confirmación específica de ejecución/observaciones de las tres pruebas humanas pendiente. No es certificación.**
 
 Contenido técnico de referencia: [`6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b`](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/commit/6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b), CI y Pages comprobados en [la conciliación](AUDITORIAS.md#conciliacion-v1-humana-node-01--2026-12-30). El contenido de las actividades, rutas y progresión no se modifica con esta acta. Antes de efectuar las comprobaciones, confirmar el SHA vigente en main y los trabajos CI/Pages correspondientes; puede usarse una copia del SHA (sin necesidad de realizar un pull definitivo). Las tres validaciones proceden de la lista existente en la matriz Node, no de requisitos nuevos. Node nativo es el núcleo; no se exige instalar Express, TypeScript, PostgreSQL, Prisma, MongoDB, Mongoose ni Jest para acreditar estas tres validaciones.
+
+## ACEPTACION-GENERAL-NODE-01 · 2026-12-30
+
+El propietario respondió literalmente «Aprobado node» el 30 de diciembre de 2026 a las 07:29:46 (Colombia), en la conversación «Cierre Git a JavaScript», después de que se le solicitaran Narrador de Windows, depurador real con breakpoint y evidencia de dominio práctico por nivel. La respuesta acredita su aprobación general del curso. No identifica el SHA probado por él, no confirma separadamente la ejecución física ni describe resultados de esas tres comprobaciones. Por ello se registra la aprobación tal como fue expresada, sin convertirla en evidencia individual ni atribuir resultados que no comunicó.
+
+Base remota exacta `b1ec4029290b0c30bb889b030d4b5608fd3497eb`. [CI push 52734625016](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625016) y [Pages 52734625159](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625159) completados exitosamente. Se comprueban los siete trabajos individuales de esa base, y se conserva la conciliación CONCILIACION-V1-HUMANA-NODE-01. El contenido del curso no cambió entre la base técnica y el acta. [Detalle de trabajos y limitaciones](AUDITORIAS.md#aceptacion-general-node-01--2026-12-30). Las casillas de prueba permanecen sin marcar hasta confirmar la ejecución y los resultados; no se exige repetir pruebas ya realizadas, solo comunicar el resultado real.
 
 ## 1. Narrador de Windows
 
@@ -28,11 +34,12 @@ Poner un breakpoint en `console.log`, ejecutar con F5 y seleccionar Node.js. Ins
 
 Para el dominio, registrar entrada, resultado y explicación breve por nivel. No basta visitar la actividad ni indicar un porcentaje de quiz. No instalar servicios de terceros ni modificar material de la academia para realizar las pruebas.
 
-## Registro del propietario (sin rellenar hasta recibir confirmación)
+## Registro del propietario
 
 | Evidencia | Resultado / observación |
 |---|---|
-| SHA y fecha efectivamente verificados | Pendiente |
+| Aprobación general | «Aprobado node» — 2026-12-30 07:29:46 (Colombia) |
+| SHA y fecha efectivamente verificados por el propietario | Pendiente de confirmación específica |
 | Narrador y foco | Pendiente |
 | Depurador (versión, valor detenido, salida) | Pendiente |
 | Dominio Principiante | Pendiente |

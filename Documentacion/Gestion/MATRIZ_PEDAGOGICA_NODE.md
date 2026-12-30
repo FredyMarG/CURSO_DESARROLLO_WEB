@@ -1,5 +1,11 @@
 # Matriz pedagógica Node.js — inventario y seguimiento
 
+## ACEPTACION-GENERAL-NODE-01 · 2026-12-30
+
+Base remota exacta `b1ec4029290b0c30bb889b030d4b5608fd3497eb`. [CI push 52734625016](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625016) y [Pages 52734625159](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625159) completados exitosamente. Se comprueban los siete trabajos individuales de esa base, y se conserva la conciliación CONCILIACION-V1-HUMANA-NODE-01.
+
+El propietario expresa aprobación general del curso («Aprobado node»). Se conserva íntegra la distribución 8/6/3 y el registro de competencias. Para las tres comprobaciones específicas de Narrador, depuración real y dominio por nivel, consultar [acta](ACTA_VALIDACION_HUMANA_NODE.md) y [auditoría](AUDITORIAS.md#aceptacion-general-node-01--2026-12-30). Las pruebas automatizadas del núcleo, evaluaciones, proyectos y recorrido completo están acreditadas en la base; la aprobación general no demuestra por sí sola evidencia física ni certificación V1.0.
+
 ## CONCILIACION-V1-HUMANA-NODE-01 · 2026-12-30
 
 Base remota exacta `6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b` (árbol `d56419651a5c9b4e56d88061c461a964f11c351a`, 2010 entradas, sin truncamiento). [CI push 52724996053](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996053) y [Pages 52724996046](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52724996046) exitosos para ese SHA, incluidos los trabajos individuales. Se concilia JS-M53-COMPLEMENTO-API-01. Se conservan los cierres administrativos Git/HTML/CSS y la [confirmación humana JS del 21 de diciembre](ACTA_VALIDACION_HUMANA_JS.md#confirmación-del-propietario--21-de-diciembre-de-2026). No se transfiere a Node.
