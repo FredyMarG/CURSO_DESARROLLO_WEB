@@ -1,5 +1,13 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## NODE-CONFIRMACION-01 · 2027-01-01
+
+El propietario confirmó la ejecución de Narrador, depurador y dominio por nivel y añadió «todo funciona, avancemos». Se actualiza el [acta](ACTA_VALIDACION_HUMANA_NODE.md) sin atribuirle un SHA, una fecha de prueba o mediciones no comunicadas. Queda consignar esos detalles, sin pedir repetir las pruebas. Se conservan las aprobaciones anteriores.
+
+Base 8f70a841e1d08d8d19cfff1d1af1f32667d3186b. [CI](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/53175727612) aprobada en Ubuntu, Windows, navegador, inventario y complemento Pedidos. [Pages](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/53175727539) con build y deploy aprobados. Se verificaron los siete trabajos individualmente. El listado del conector estaba vacío y la API REST confirmó ambos flujos por SHA.
+
+En Linux con Node 24.24.0 pasaron catálogo, sintaxis, 8429 enlaces internos incluidos los de Node, 38 pruebas históricas tras recuperar las revisiones de referencia y 19 controles del gestor. La batería local de scripts y pruebas nativas registró 538 de 540, con fallo de reproducción HTML 07 y su suite contenedora en Chromium. Chrome Headless Shell mostró diferencias adicionales de accesibilidad y menú a 375 px según versión. El recorrido remoto pasó. No se modifica el contenido aprobado sin reproducir una regresión en el entorno de referencia. Las pruebas TypeScript opcionales de la extensión requieren su propio entorno Jest y se excluyen del recuento nativo. Pendiente comprobar CI y Pages del nuevo SHA antes de recomendar el pull definitivo.
+
 ## DOC-ALCANCE-V1-01 · 2027-01-01
 
 Base remota exacta `b6397886775023d91be1b55de1c3809cf2046bd1`. [CI push 52806284815](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52806284815) (5/5 trabajos: Ubuntu, Windows, browser, inventario y complemento Pedidos) y [Pages 52806284785](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52806284785) (build y deploy 2/2) exitosos. El log del deploy identifica el SHA exacto. Se confirma NODE-PORTADA-NUCLEO-01: M07 nativo antes de Nodemon y M14 comparación Fetch/Axios voluntaria con solución/reto nativos; no se vuelve a intervenir la portada.

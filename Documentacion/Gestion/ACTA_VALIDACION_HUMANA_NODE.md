@@ -1,6 +1,6 @@
 # Acta de validación humana — Node.js · Estándar Maestro V1.0
 
-**Estado: aprobación general del propietario registrada; confirmación específica de ejecución/observaciones de las tres pruebas humanas pendiente. No es certificación.**
+**Estado al 1 de enero de 2027.** El propietario confirmó la ejecución y el funcionamiento de las tres pruebas. Falta documentar los detalles del entorno y las observaciones por nivel.
 
 Contenido técnico de referencia: [`6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b`](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/commit/6a3cef1c8fb8f1ca970fe81b8f1258397e67d78b), CI y Pages comprobados en [la conciliación](AUDITORIAS.md#conciliacion-v1-humana-node-01--2026-12-30). El contenido de las actividades, rutas y progresión no se modifica con esta acta. Antes de efectuar las comprobaciones, confirmar el SHA vigente en main y los trabajos CI/Pages correspondientes; puede usarse una copia del SHA (sin necesidad de realizar un pull definitivo). Las tres validaciones proceden de la lista existente en la matriz Node, no de requisitos nuevos. Node nativo es el núcleo; no se exige instalar Express, TypeScript, PostgreSQL, Prisma, MongoDB, Mongoose ni Jest para acreditar estas tres validaciones.
 
@@ -36,14 +36,16 @@ Para el dominio, registrar entrada, resultado y explicación breve por nivel. No
 
 ## Registro del propietario
 
+El 1 de enero de 2027, al revisar las tres comprobaciones pendientes, el propietario indicó «confirma las evidencias humamans, ya lo probe» y después «todo funciona, avancemos». La fecha corresponde al mensaje. El SHA de la auditoría no se atribuye al equipo del propietario. Las casillas anteriores describen el protocolo y quedan pendientes de cotejo detallado. No hace falta repetir la ejecución para aportar las observaciones.
+
 | Evidencia | Resultado / observación |
 |---|---|
 | Aprobación general | «Aprobado node» — 2026-12-30 07:29:46 (Colombia) |
 | SHA y fecha efectivamente verificados por el propietario | Pendiente de confirmación específica |
-| Narrador y foco | Pendiente |
-| Depurador (versión, valor detenido, salida) | Pendiente |
-| Dominio Principiante | Pendiente |
-| Dominio Intermedio | Pendiente |
-| Dominio Avanzado | Pendiente |
+| Narrador y foco | Funcionamiento confirmado por el propietario. Falta detalle de la observación. |
+| Depurador (versión, valor detenido, salida) | Funcionamiento confirmado por el propietario. Falta detalle de la observación. |
+| Dominio Principiante | Funcionamiento confirmado por el propietario. Falta detalle de la observación. |
+| Dominio Intermedio | Funcionamiento confirmado por el propietario. Falta detalle de la observación. |
+| Dominio Avanzado | Funcionamiento confirmado por el propietario. Falta detalle de la observación. |
 
 El propietario puede responder por chat con las observaciones o salida textual/capturas sin secretos. Si alguna comprobación falla, especificar la ruta y el paso. Conservar acta JS y cierres previos independientes. No emitir «Haz el pull definitivo» por esta acta sin completar.
