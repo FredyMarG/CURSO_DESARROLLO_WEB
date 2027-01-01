@@ -1,5 +1,11 @@
 # ESTADO ACTUAL DEL REPOSITORIO
 
+## DOC-ALCANCE-V1-01 · 2027-01-01
+
+Base remota exacta `b6397886775023d91be1b55de1c3809cf2046bd1`. [CI push 52806284815](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52806284815) (5/5 trabajos: Ubuntu, Windows, browser, inventario y complemento Pedidos) y [Pages 52806284785](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52806284785) (build y deploy 2/2) exitosos. El log del deploy identifica el SHA exacto. Se confirma NODE-PORTADA-NUCLEO-01: M07 nativo antes de Nodemon y M14 comparación Fetch/Axios voluntaria con solución/reto nativos; no se vuelve a intervenir la portada.
+
+Corregida la contradicción de alcance histórico entre AGENTS.md §2 y ESTANDARES.md §1/prioridades de Auditoría 23. Registro de alcance vigente y evidencia de base en [AUDITORIAS.md](AUDITORIAS.md#doc-alcance-v1-01--2027-01-01). Se conserva V1.0 sin ampliar criterios, contenido educativo, rutas, claves, dependencias ni distribución. Git y HTML siguen como referencias, con cierres administrativos Git/HTML/CSS y confirmaciones humanas JS preservados. Node nativo es el núcleo y los complementos ya autorizados son opcionales; validadores/CI son infraestructura auxiliar. No se separan repositorios. La aprobación general «Aprobado node» se conserva sin atribuir resultados individuales; siguen pendientes las tres validaciones humanas del [acta](ACTA_VALIDACION_HUMANA_NODE.md), sin repetir solicitudes ni pruebas comunicadas. El CI y Pages del nuevo SHA se verifican por separado; no se declara cierre V1.0 ni pull definitivo.
+
 ## NODE-PORTADA-NUCLEO-01 · 2026-12-30
 
 Base remota exacta `7dcfa5c5e4d7f28dd2b7f6b83e20a6fe87cd9cde`, [CI push 52762969447](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52762969447) (5/5 trabajos) y [Pages 52762969324](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52762969324) (2/2) exitosos. Se contrastaron los blobs vigentes antes de preparar el ajuste; es una intervención acotada para no duplicar la de otras tareas.

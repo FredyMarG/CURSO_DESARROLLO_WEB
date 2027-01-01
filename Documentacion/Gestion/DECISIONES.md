@@ -1,5 +1,11 @@
 # REGISTRO DE DECISIONES TÉCNICAS Y PEDAGÓGICAS
 
+## DOC-ALCANCE-V1-01 · 2027-01-01
+
+Base remota exacta `b6397886775023d91be1b55de1c3809cf2046bd1`. [CI push 52806284815](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52806284815) (5/5 trabajos: Ubuntu, Windows, browser, inventario y complemento Pedidos) y [Pages 52806284785](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52806284785) (build y deploy 2/2) exitosos. El log del deploy identifica el SHA exacto. Se confirma NODE-PORTADA-NUCLEO-01: M07 nativo antes de Nodemon y M14 comparación Fetch/Axios voluntaria con solución/reto nativos; no se vuelve a intervenir la portada.
+
+Se concilian las condiciones históricas del piloto, la auditoría paralela HTML/CSS, la exclusión JS/Node y la suspensión temporal del cierre individual con la autorización del 4 de diciembre y CONCILIACION-V1-HUMANA-NODE-01. Se explicita el alcance vigente de cinco cursos en main en [AGENTS.md](../../AGENTS.md) y [ESTANDARES.md](ESTANDARES.md). Se conserva V1.0 sin ampliar criterios, contenido educativo, rutas, claves, dependencias ni distribución. Git y HTML siguen como referencias, con cierres administrativos Git/HTML/CSS y confirmaciones humanas JS preservados. Node nativo es el núcleo y los complementos ya autorizados son opcionales; validadores/CI son infraestructura auxiliar. No se separan repositorios. La aprobación general «Aprobado node» se conserva sin atribuir resultados individuales; siguen pendientes las tres validaciones humanas del [acta](ACTA_VALIDACION_HUMANA_NODE.md), sin repetir solicitudes ni pruebas comunicadas. El CI y Pages del nuevo SHA se verifican por separado; no se declara cierre V1.0 ni pull definitivo.
+
 ## ACEPTACION-GENERAL-NODE-01 · 2026-12-30
 
 Base remota exacta `b1ec4029290b0c30bb889b030d4b5608fd3497eb`. [CI push 52734625016](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625016) y [Pages 52734625159](https://github.com/FredyMarG/CURSO_DESARROLLO_WEB/actions/runs/52734625159) completados exitosamente. Se comprueban los siete trabajos individuales de esa base, y se conserva la conciliación CONCILIACION-V1-HUMANA-NODE-01.
